@@ -21,7 +21,11 @@ priority: 11011
 
 ## ID: BCPNFR9 - Inputs - Decorators
 
-Similar to [BCPNFR21]({{% siteparam base %}}/spec/BCPNFR21), input parameters MUST implement [decorators](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameters#use-decorators) such as `description` & `secure` (if sensitive).
+Input parameters MUST have a `@description()` [decorator](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameters#use-decorators). Sensitive string parameters and parameters whose entire object value is sensitive MUST have `@secure()`. For objects with a mix of sensitive and non-sensitive properties or arrays of objects with sensitive properties, follow [BCPNFR21]({{% siteparam base %}}/spec/BCPNFR21).
+
+When a module forwards an input to an `@secure()` child module parameter, an `@secure()` property of a child module input, or a secure resource property, the source parameter or property MUST be marked `@secure()`. This applies at every deployment boundary: securing only the last input leaves the value unprotected in earlier deployments. Conversely, values marked `@secure()` MUST NOT be passed to non-secure module or resource inputs. Keep non-sensitive values unmarked so they can be passed to non-secure inputs.
+
+The Bicep linter rules [`use-secure-value-for-secure-inputs`](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter-rule-use-secure-value-for-secure-inputs) and `no-secure-values-in-insecure-inputs` report these mismatches as warnings in Bicep versions that include the relevant checks. Apply this requirement even if the version used by AVM CI does not yet report a mismatch.
 
 Further, input parameters SHOULD implement decorators like `allowed`, `minValue`, `maxValue`, `minLength` & `maxLength` (and others if available) as they have a big positive impact on the module's usability.
 
