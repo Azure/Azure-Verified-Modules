@@ -23,13 +23,13 @@ priority: 11015
 
 User-defined types (UDTs) and each of their properties MUST have a `@description()` [decorator](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/user-defined-data-types#decorators).
 
-Apply the secure input requirements in [BCPNFR9]({{% siteparam base %}}/spec/BCPNFR9) to UDT properties as well as parameters. In a composite input that mixes sensitive and non-sensitive data, mark the sensitive `string` properties with `@secure()` at the leaves. An `object` property can also be marked `@secure()` if the entire object is sensitive. Do not mark an object type, property, or parameter that contains non-sensitive properties: marking the whole object also marks those properties as secure.
+Apply the secure input requirements in [BCPNFR9]({{% siteparam base %}}/spec/BCPNFR9) to UDT properties as well as parameters. If a UDT has both sensitive and non-sensitive properties, mark each sensitive `string` property with `@secure()`. You can mark an `object` property `@secure()` only if all of its properties are sensitive. Do not mark an object, property, or parameter `@secure()` if it contains any non-sensitive properties, because this marks everything inside it as secure too.
 
-`@secure()` is supported only on strings and objects, not arrays. For an array of objects, define the secure properties on the item type, not on the array.
+`@secure()` works only on strings and objects, not arrays. For an array of objects, mark the secure properties on the item type, not on the array.
 
-UDTs SHOULD also implement applicable constraints such as `minValue`, `maxValue`, `minLength`, and `maxLength` to improve usability.
+UDTs SHOULD also use constraints such as `minValue`, `maxValue`, `minLength`, and `maxLength` to improve usability.
 
-In this example, the parent marks the `password` property as secure and forwards it to the child's secure `accountPassword` parameter. The `name` property and `accountName` parameter both remain non-secure.
+In this example, the parent marks the `password` property as secure and passes it to the child's secure `accountPassword` parameter. The `name` property and `accountName` parameter both stay non-secure.
 
 Parent module:
 
@@ -48,10 +48,10 @@ type account = {
 @description('Required. The accounts to configure.')
 param accounts account[]
 
-module accountDeployments 'account.bicep' = [for entry in accounts: {
+module accountDeployments 'account.bicep' = [for account in accounts: {
   params: {
-    accountName: entry.name
-    accountPassword: entry.password
+    accountName: account.name
+    accountPassword: account.password
   }
 }]
 ```
