@@ -6736,7 +6736,7 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account",
           "registry": {
             "status": "available",
-            "currentVersion": "0.13.0",
+            "currentVersion": "0.14.0",
             "firstPublishedIn": "2024-02",
             "downloads": 1198866
           }
@@ -6815,10 +6815,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.30698d6",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.13.0/submodules/deployment",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0/submodules/deployment",
           "registry": {
             "status": "available",
-            "currentVersion": "0.13.0",
+            "currentVersion": "0.14.0",
             "firstPublishedIn": "2026-06",
             "downloads": null
           }
@@ -6876,7 +6876,7 @@
         {
           "ecosystem": "terraform",
           "moduleType": "resource",
-          "moduleStatus": "Proposed",
+          "moduleStatus": "Available",
           "moduleName": "avm-res-cognitiveservices-account//modules/project-connection",
           "modulePath": "modules/project-connection",
           "repository": "Azure/terraform-azurerm-avm-res-cognitiveservices-account",
@@ -6901,11 +6901,11 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.29d7355",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/submodules/project-connection",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0/submodules/project-connection",
           "registry": {
-            "status": "not-published",
-            "currentVersion": null,
-            "firstPublishedIn": null,
+            "status": "available",
+            "currentVersion": "0.14.0",
+            "firstPublishedIn": "2026-11",
             "downloads": null
           }
         }
@@ -6942,10 +6942,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.174e41e",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.13.0/submodules/rai_policy",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0/submodules/rai_policy",
           "registry": {
             "status": "available",
-            "currentVersion": "0.13.0",
+            "currentVersion": "0.14.0",
             "firstPublishedIn": "2026-06",
             "downloads": null
           }
