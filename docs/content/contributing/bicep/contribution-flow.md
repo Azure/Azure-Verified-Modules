@@ -381,6 +381,8 @@ Create the PR from your upstream branch to `main`.
 
 PR validation and applicable unit and integration tests run automatically. Review their results and update your branch if checks fail. No fork workflow setup is required for these upstream checks. If a test needs environment-specific inputs, coordinate [custom CI parameters]({{% siteparam base %}}/contributing/bicep/advanced/#custom-ci-parameters) with maintainers.
 
+For Azure Local examples, see [Azure Local module testing]({{% siteparam base %}}/contributing/azure-local/).
+
 Open a PR early and use these checks while iterating. When the contribution is ready for deployment tests, request an e2e label; delaying those tests avoids unnecessary cloud costs and runtime.
 
 An authorized maintainer must apply at least one of these labels to a same-repository PR to run its automatic e2e tests:

@@ -343,6 +343,8 @@ Coordinate credentialed CI runs with a module owner. Unit tests do not require A
 
 PR validation and applicable unit and integration tests run automatically. Automatic PR e2e tests require a label on a same-repository PR. A centrally managed Azure test subscription is provided for credentialed jobs, so contributors do not configure CI credentials themselves.
 
+For Azure Local examples, see [Azure Local module testing]({{% siteparam base %}}/contributing/azure-local/).
+
 Open a PR early and use these checks while iterating. When the contribution is ready for deployment tests, request an e2e label; delaying those tests avoids unnecessary cloud costs and runtime.
 
 ### What CI runs
