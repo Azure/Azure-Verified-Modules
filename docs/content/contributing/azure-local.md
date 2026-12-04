@@ -5,10 +5,6 @@ description: Guidance for module authors testing against the shared Azure Local 
 
 The shared Azure Local fixture provides a reserved environment for supported module examples. Coordinate fixture access and repository configuration with the AVM maintainers.
 
-{{% notice style="warning" %}}
-Automated Bicep Azure Local E2E requires a stable `Avm.Authoring` package with `BicepWorkflowE2eRuntime` capability 2 or later. Version 1.5.3 provides capability 2.
-{{% /notice %}}
-
 ## Bicep examples
 
 In `Azure/bicep-registry-modules`, the central [`pr-check.yml`](https://github.com/Azure/bicep-registry-modules/blob/main/.github/workflows/pr-check.yml) workflow routes selected tests for modules listed as `Azure Local` in `.reserved-test-subscriptions.json` to the shared fixture. Coordinate additions to that mapping with maintainers and ensure **every selected E2E test template** is wired to consume the fixture:
@@ -21,27 +17,15 @@ The workflow checks fixture readiness, acquires a consumer lease, and passes the
 
 ## Terraform examples
 
-For a supported consumer repository, define the inputs your examples need and publish the repository variable `AVM_AZURE_LOCAL_ENVIRONMENT_ADAPTER`. This version-1 JSON maps Terraform input names to fields in the shared environment projection. For example:
+For a supported consumer repository, declare the inputs your examples need. The centrally managed [`terraform-module.yml`](https://github.com/Azure/azure-verified-modules-tools/blob/main/.github/workflows/terraform-module.yml) E2E workflow uses `AVM_AZURE_LOCAL_ENVIRONMENT_ADAPTER` to map those inputs to shared environment fields and supplies the values as `TF_VAR_*` environment variables. Declare each mapped input in every selected example. Supported projection fields are `subscriptionId`, `tenantId`, `location`, `imageVersionResourceId`, `clusterResourceId`, `customLocationResourceId`, `logicalNetworkResourceId`, `vSwitchName`, and `kubernetesVersion`.
 
-```json
-{
-  "schemaVersion": 1,
-  "terraformVariables": {
-    "cluster_resource_id": "clusterResourceId",
-    "custom_location_resource_id": "customLocationResourceId"
-  }
-}
-```
-
-Declare each mapped input in every selected example. The centrally managed [`terraform-module.yml`](https://github.com/Azure/azure-verified-modules-tools/blob/main/.github/workflows/terraform-module.yml) E2E workflow checks the declarations and supplies the mapped values as `TF_VAR_*` environment variables. Supported projection fields are `subscriptionId`, `tenantId`, `location`, `imageVersionResourceId`, `clusterResourceId`, `customLocationResourceId`, `logicalNetworkResourceId`, `vSwitchName`, and `kubernetesVersion`.
-
-Repository sync activates supported consumers after the adapter and centrally managed `AVM_AZURE_LOCAL_ENVIRONMENT_LOCK` configuration and permissions are available. It publishes the lock and `AVM_AZURE_LOCAL_ENVIRONMENT_MODE` as `consumer`; coordinate this activation with maintainers rather than constructing the lock yourself. Lifecycle and migration repositories retain their existing E2E path; their shared-fixture integration is not yet implemented.
+Adapter provisioning is planned for automation; coordinate its availability with AVM maintainers. Repository sync activates supported consumers after the adapter and centrally managed `AVM_AZURE_LOCAL_ENVIRONMENT_LOCK` configuration and permissions are available. It publishes the lock and `AVM_AZURE_LOCAL_ENVIRONMENT_MODE` as `consumer`; coordinate this activation with maintainers rather than constructing the lock yourself. Lifecycle and migration repositories retain their existing E2E path; their shared-fixture integration is not yet implemented.
 
 ## Validation and end-to-end testing
 
 Follow the [Bicep contribution flow]({{% siteparam base %}}/contributing/bicep/contribution-flow/) or [Terraform contribution flow]({{% siteparam base %}}/contributing/terraform/contribution-flow/) for local validation and the central PR checks. E2E deployments are separate from local `avm pr-check`; use the relevant PR labels to select required or all E2E examples.
 
-For a manual Bicep run, open **Actions > .Module - PR Check**, select the module path, set `runE2E` to `true`, and leave `keepResources` as `false`. Azure Local tests require cleanup. Automatic E2E needs the stable runtime capability described above and a prepared fixture in the reserved subscription.
+For a manual Bicep run, open **Actions > .Module - PR Check**, select the module path, set `runE2E` to `true`, and leave `keepResources` as `false`. Azure Local tests require cleanup. Automatic E2E needs a prepared fixture in the reserved subscription.
 
 ## Create or recreate the environment
 
