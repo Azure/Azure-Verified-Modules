@@ -6,7 +6,7 @@ description: Guidance for module authors testing against the shared Azure Local 
 The shared Azure Local fixture provides a reserved environment for supported module examples. Coordinate fixture access and repository configuration with the AVM maintainers.
 
 {{% notice style="warning" %}}
-This integration is proposed in [Azure/bicep-registry-modules#7679](https://github.com/Azure/bicep-registry-modules/pull/7679) and [Azure/azure-verified-modules-tools#457](https://github.com/Azure/azure-verified-modules-tools/pull/457); it is not yet available on `main`. Automated Bicep Azure Local E2E also requires a stable `Avm.Authoring` package with `BicepWorkflowE2eRuntime` capability 2 or later. Stable version 1.5.2 provides capability 1.
+The integration was added in [Azure/bicep-registry-modules#7679](https://github.com/Azure/bicep-registry-modules/pull/7679) and [Azure/azure-verified-modules-tools#457](https://github.com/Azure/azure-verified-modules-tools/pull/457). Automated Bicep Azure Local E2E requires a stable `Avm.Authoring` package with `BicepWorkflowE2eRuntime` capability 2 or later.
 {{% /notice %}}
 
 ## Bicep examples
@@ -45,7 +45,7 @@ For a manual Bicep run, open **Actions > .Module - PR Check**, select the module
 
 ## Create or recreate the environment
 
-An authorized maintainer can run **Actions > .Platform - Manage reserved Azure Local environment** in `Azure/bicep-registry-modules`. Select the original zero-based `subscriptionIndex` of the Azure Local subscription in the test pool; the default is `0`, which may not be the correct index.
+An authorized maintainer can run **Actions > .Platform - Manage reserved Azure Local environment** in `Azure/bicep-registry-modules`. Once [Azure/bicep-registry-modules#7683](https://github.com/Azure/bicep-registry-modules/pull/7683) is merged, the workflow will select the single subscription tagged `Azure Local` in the configured test pool and fail if there are none or more than one.
 
 1. Select `status` to inspect the fixture, or `prepare` to create or prepare it.
 1. Select `recreate` to remove the registered fixture resource groups and rebuild the environment. This selection authorizes that destructive operation; do not use it merely to check status.
