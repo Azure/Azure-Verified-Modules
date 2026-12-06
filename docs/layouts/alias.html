@@ -1,0 +1,31 @@
+{{- if .Page.Params.redirectURL }}
+  {{- partial "external-redirect.html" .Page }}
+{{- else }}
+{{- /* Preserve the Relearn alias template for pages that remain on this site. */}}
+<!DOCTYPE html>
+<html>
+  <head>
+    {{- $url := .Permalink }}
+    {{- if site.BaseURL }}
+      {{- $url = replace .Permalink site.BaseURL "/" }}
+    {{- end }}
+    {{- $url = replace $url "//" "/" }}
+    {{- with site.Home.GetPage $url }}
+      {{- $url = partial "permalink.gotmpl" (dict "to" .) }}
+    {{- else }}
+      {{- $url_alt := replaceRE "^/[^/]*(/.*)" "${1}" $url }}
+      {{- with site.Home.GetPage $url_alt }}
+        {{- $url = partial "permalink.gotmpl" (dict "to" .) }}
+      {{- else }}
+        {{- $url = partial "permalink.gotmpl" (dict "link" $url) }}
+      {{- end }}
+    {{- end }}
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url={{ $url }}">
+    {{- $link := "<link href=\"%s\" rel=\"%s\">" }}
+    <title>{{ $url }}</title>
+    {{ (printf $link $url "canonical") | safeHTML }}
+  </head>
+</html>
+{{- end }}
