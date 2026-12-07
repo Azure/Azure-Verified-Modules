@@ -8,7 +8,7 @@ aliases:
   - /usage/ai-assisted-development/ai-assisted-sol-dev/sdd/
 layout: redirect
 outputs: [HTML]
-redirectURL: https://learn.microsoft.com/azure/azure-verified-modules/specification-driven-development
+redirectURL: https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/specification-driven-development
 ---
 
-This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-verified-modules/specification-driven-development).
+This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/specification-driven-development).

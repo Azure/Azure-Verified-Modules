@@ -4,7 +4,7 @@ import path from 'node:path';
 import { runInNewContext } from 'node:vm';
 
 const siteRoot = path.resolve(process.argv[2] ?? 'docs/public');
-const learnBase = 'https://learn.microsoft.com/azure/azure-verified-modules/';
+const learnBase = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/';
 const routes = new Map([
   ['usage', 'use-modules'],
   ['usage/quickstart', 'use-modules'],

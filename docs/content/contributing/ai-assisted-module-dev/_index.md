@@ -7,7 +7,7 @@ aliases:
   - /experimental/ai-assisted-module-dev/
 layout: redirect
 outputs: [HTML]
-redirectURL: https://learn.microsoft.com/azure/azure-verified-modules/ai-module-development
+redirectURL: https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/ai-module-development
 ---
 
-This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-verified-modules/ai-module-development).
+This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/ai-module-development).

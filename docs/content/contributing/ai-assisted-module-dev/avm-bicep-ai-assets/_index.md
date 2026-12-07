@@ -7,7 +7,7 @@ aliases:
   - /experimental/ai-assisted-module-dev/avm-bicep-ai-assets/
 layout: redirect
 outputs: [HTML]
-redirectURL: https://learn.microsoft.com/azure/azure-verified-modules/bicep-ai-assets
+redirectURL: https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/bicep-ai-assets
 ---
 
-This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-verified-modules/bicep-ai-assets).
+This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/bicep-ai-assets).

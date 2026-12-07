@@ -8,7 +8,7 @@ aliases:
   - /usage/ai-assisted-development/ai-assisted-sol-dev/spec-kit/
 layout: redirect
 outputs: [HTML]
-redirectURL: https://learn.microsoft.com/azure/azure-verified-modules/spec-kit
+redirectURL: https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/spec-kit
 ---
 
-This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-verified-modules/spec-kit).
+This page has moved to [Microsoft Learn](https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/spec-kit).
