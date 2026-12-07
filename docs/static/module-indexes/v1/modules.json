@@ -26308,7 +26308,7 @@
           "publicRegistryReference": "br/public:avm/res/network/virtual-network-gateway:X.Y.Z",
           "registry": {
             "status": "available",
-            "currentVersion": "0.13.0",
+            "currentVersion": "0.14.0",
             "firstPublishedIn": "2024-01",
             "downloads": null
           }
