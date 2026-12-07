@@ -1,4 +1,7 @@
 Name,Description,HEX
+major,"Create a major module release, mapped to minor while the module is 0.x.",B60205
+minor,Create a minor module release.,FBCA04
+patch,Create a patch module release.,0E8A16
 PR: Run Required E2E Tests,Run required end-to-end tests for this pull request.,0E8A16
 PR: Run All E2E Tests,Run required and optional end-to-end tests for this pull request.,0E8A16
 AZD :technologist:,These modules are requested/used by the AZD team.,E0BFFA
