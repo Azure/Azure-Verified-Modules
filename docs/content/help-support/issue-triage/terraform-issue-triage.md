@@ -31,8 +31,8 @@ Module owners **MUST** follow the [Module Support]({{% siteparam base %}}/help-s
 
 {{% notice style="tip" %}}
 
-- To look for items that **need triaging**, look for issue labled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;⬅️.
-- To look for items that **need attention**, look for issue labled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E99695;color:white;">Needs: Attention 👋</mark>&nbsp; ⬅️.
+- To look for items that **need triaging**, look for issues labeled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;⬅️.
+- To look for items that **need attention**, look for issues labeled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E99695;color:white;">Needs: Attention 👋</mark>&nbsp; ⬅️.
 
 {{% /notice %}}
 
