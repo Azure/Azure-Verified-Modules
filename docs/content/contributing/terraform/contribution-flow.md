@@ -165,7 +165,7 @@ Create a branch from `main` to work on your changes:
 git checkout -b <your-branch-name>
 ```
 
-If this is a **new module** and the repository does not exist yet, module owners should first follow the [Repository Creation Process]({{% siteparam base %}}/contributing/terraform/repository-setup/).
+If this is a **new module** and the repository does not exist yet, module owners should first request its creation by following [Repository Setup]({{% siteparam base %}}/contributing/terraform/repository-setup/).
 
 {{% notice style="note" %}}
 If the module repository does not exist yet, check the [Terraform Resource Modules index]({{% siteparam base %}}/indexes/terraform/tf-resource-modules/) for the module owner's contact details (`PrimaryModuleOwnerGHHandle` column).
@@ -179,7 +179,7 @@ Before writing code, review the [Terraform specifications]({{% siteparam base %}
 
 ### Initialize local metadata for a new module
 
-For a root module, `avm init` creates and sets up the GitHub repository, including its root `metadata.json`. Only module owners run it, through the [owner-only repository creation process]({{% siteparam base %}}/contributing/terraform/repository-setup/).
+For a root module, the AVM engineering team creates the GitHub repository and its root `metadata.json`. Module owners should [request repository creation]({{% siteparam base %}}/contributing/terraform/repository-setup/).
 
 For a new direct child under `modules/`, specify its approved path and inherit ownership from the root:
 
