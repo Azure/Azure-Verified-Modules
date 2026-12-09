@@ -130,7 +130,7 @@ In the upcoming period, existing "vanilla" modules will be retired or migrated t
 
 AVM - with its modules published in the Public Bicep Registry (backed by the [BRM repository](https://aka.ms/BRM)) - represents the only standard from Microsoft for Bicep modules in the Public Registry.
 
-Bicep private registries and TemplateSpecs are different ways of inner-sourcing, sharing and internally leveraging Bicep modules within an organization. We're planning to provide guidance for theses scenarios in the future.
+Bicep private registries and TemplateSpecs are different ways of inner-sourcing, sharing and internally leveraging Bicep modules within an organization. We're planning to provide guidance for these scenarios in the future.
 
 AVM has nothing to do with Radius (yet), but the AVM core team is constantly looking for additional synergies inside Microsoft.
 
@@ -447,7 +447,7 @@ Resource modules are multi-purpose; therefore, they contain a lot of dynamic exp
 
 You can reference Bicep child modules that have been explicitly published to the public bicep registry.
 
-Today, publishing child-modules separately from their parents does not happen by default, and follows an on-demand process. Only child modules explicitly allowed for publishing can be referenced from the registy.
+Today, publishing child-modules separately from their parents does not happen by default, and follows an on-demand process. Only child modules explicitly allowed for publishing can be referenced from the registry.
 The process is currently in a pilot phase, and documented [here]({{% siteparam base %}}/contributing/bicep/child-module-publishing).
 
 If not directly, you can still reference child modules via their parents. You can reference e.g. a `avm/res/key-vault/vault/key` through its parent `avm/res/key-vault/vault`'s `keys` parameter. Alternatively, you can grab the module folder locally, although this is a workaround and not recommended.
