@@ -7,22 +7,37 @@ weight: 1
 
 ## GitHub Account
 
-To contribute, you need a GitHub account. If you are a Microsoft employee, your account must be [linked](https://repos.opensource.microsoft.com/link) to your corporate identity and you must be a member of the [Azure](https://repos.opensource.microsoft.com/orgs/Azure) organization.
+To contribute, you need a personal public GitHub account. Most external contributors work from a fork and do not need membership in the Azure organization or an AVM access package.
 
-## Module Owner Access (Microsoft FTEs only)
+Microsoft employees, interns, and vendors who need Azure organization access must:
+
+1. Enable [two-factor authentication (2FA)](https://docs.github.com/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication) on the GitHub account.
+1. Add their `@microsoft.com` email address to the GitHub account.
+1. [Link the GitHub account](https://repos.opensource.microsoft.com/link) to their Microsoft corporate identity.
+1. Separately [join the Azure organization](https://repos.opensource.microsoft.com/orgs/Azure).
+
+Linking an account does not itself join an organization. See the [Microsoft Open Source account-linking guidance](https://docs.opensource.microsoft.com/github/opensource/accounts/linking) for details. External contributors must sign the Microsoft Contributor License Agreement (CLA) before their contribution can be accepted.
+
+## Upstream Contributor Access
 
 {{% notice style="note" %}}
-This step is **only required if you are (or are becoming) a Terraform module owner**. External contributors and one-off contributors do not need this access.
+This step is only required for contributors who need upstream repository access. Most external and one-off contributors use forks and do not need an AVM access package.
 {{% /notice %}}
 
-Access for Terraform module owners is granted via the **Azure Verified Modules (AVM) Module Contributors** Entra access package. Request access here:
+Microsoft FTE module owners and other approved FTE contributors request access through the existing **Azure Verified Modules (AVM) Module Contributors** access package:
 
 - [Azure Verified Modules (AVM) Module Contributors — Access Package](https://aka.ms/avm/id/access-package/module-contributor)
 
-Once approved, you will be added to the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group, which is the source of truth for who is authorized to own and approve changes on AVM Terraform module repositories.
+Eligible Microsoft non-FTE module contributors, including vendors, who need recurring upstream access use the non-FTE package:
+
+- [Azure Verified Modules (AVM) Module Contributors - Non-FTE — Access Package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d)
+
+Sign in to My Access with the corporate identity that you use for AVM. Its user principal name (UPN) must start with `v-`. My Access applies additional eligibility criteria when you request the package, so a `v-` UPN alone does not guarantee access.
+
+Both packages grant the same AVM contributor group memberships. Approval provides group-based repository access; it does not make a contributor a module owner. Module owners must still be Microsoft FTEs and be recorded separately in module metadata.
 
 {{% notice style="tip" %}}
-Until your access request is approved, you can continue to contribute by using JIT elevation and by raising PRs that are approved by an existing module owner.
+Until your access request is approved, you can continue to contribute from a fork and raise PRs for review.
 {{% /notice %}}
 
 ## Required Tooling

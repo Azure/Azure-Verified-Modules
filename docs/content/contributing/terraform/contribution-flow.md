@@ -1,12 +1,12 @@
 ---
 title: Terraform Contribution Flow
 linktitle: Contribution Flow
-description: Contribution flow for Azure Verified Modules (AVM) Terraform modules — for both module owners and external contributors.
+description: Contribution flow for Azure Verified Modules (AVM) Terraform modules — for module owners and contributors with or without upstream access.
 weight: 2
 ---
 
 This guide covers the end-to-end contribution flow for AVM Terraform modules.
-Whether you are a **module owner** or an **external contributor**, the core workflow is the same — the key differences are called out using tabs below.
+Whether you are a **module owner**, an approved upstream contributor, or an external contributor working from a fork, the core workflow is the same — the key differences are called out using tabs below.
 
 {{% notice style="important" %}}
 Every new AVM Terraform module **MUST** use AzAPI for every control-plane resource and supported data-plane operation. AzureRM is permitted only for a specific unsupported data-plane/non-ARM API operation under the narrow [TFFR3]({{% siteparam base %}}/spec/TFFR3) exception. The same rule applies to submodules, examples, end-to-end tests, Terraform tests, fixtures, and documentation snippets.
@@ -15,6 +15,8 @@ This guide **MUST** be used in conjunction with the [Terraform specifications]({
 {{% /notice %}}
 
 ## Prerequisites
+
+Fork contributors do not need an AVM access package. Contributors who need upstream repository access must complete the [GitHub account and access prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/#upstream-contributor-access) for the appropriate FTE or non-FTE package.
 
 Install [PowerShell 7.4 or later](https://learn.microsoft.com/powershell/scripting/install/installing-powershell), start `pwsh`, and follow the [prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/) to upgrade PSResourceGet and register Microsoft Artifact Registry (MAR). Then install the `Avm.Authoring` module:
 
@@ -78,7 +80,7 @@ flowchart TD
     click C2 "#5-run-pr-check-and-test-tiers-locally"
   D(6 - Raise or Update PR)
     click D "#6-raise-or-update-pr"
-  E("7 - Approve and monitor CI tests [owner]")
+  E("7 - Approve and monitor CI tests [maintainer]")
     click E "#7-approve-and-monitor-ci-tests"
   F{Tests passing?}
   G(8 - Review and merge PR)
@@ -103,7 +105,7 @@ flowchart TD
 ## 1. Fork [optional]
 
 {{% notice style="note" %}}
-This step is only needed if you do **not** have write access to the module repository. Module owners and invited collaborators can skip to [step 2](#2-branch).
+This step is only needed if you do **not** have write access to the module repository. Module owners and other approved upstream contributors can skip to [step 2](#2-branch).
 {{% /notice %}}
 
 A fork is your own copy of the repository under your GitHub account. It lets you make changes without needing write access to the upstream repo. Once your changes are ready, you raise a pull request from your fork back to the original repository.
@@ -302,7 +304,7 @@ avm test e2e --example <name>
 
 An example containing `.e2eignore` is excluded locally. Existing required examples cannot be ignored to bypass checks. The required set is `examples/defaults/` for every module class and `examples/waf-aligned/` for resource modules; `examples/waf-aligned/` is optional for pattern and utility modules. The legacy `examples/default/` spelling remains migration-compatible, but new modules must use `examples/defaults/`. Apply failures caused by transient region, SKU capacity, or quota errors are destroyed and retried up to two times by default; use `-MaxRetry 0` to disable retries.
 
-Local e2e testing is especially useful for external contributors, since only module owners can approve credentialed CI e2e runs.
+Local e2e testing is especially useful for fork contributors, since only authorized repository maintainers can approve credentialed CI e2e runs.
 
 ---
 
@@ -314,7 +316,7 @@ Local e2e testing is especially useful for external contributors, since only mod
 
 {{< tabs groupid="persona" >}}
 
-{{% tab title="External Contributor" %}}
+{{% tab title="Fork Contributor" %}}
 
 1. Navigate to the upstream repository on GitHub and click **New pull request**.
 2. Set the **base repository** to the upstream AVM repo and **base branch** to `main`.
@@ -323,7 +325,7 @@ Local e2e testing is especially useful for external contributors, since only mod
 
 {{% /tab %}}
 
-{{% tab title="Module Owner" %}}
+{{% tab title="Upstream Contributor" %}}
 
 1. Navigate to the repository on GitHub and click **New pull request**.
 2. Set the **base branch** to `main` and the **compare branch** to your branch.
@@ -338,7 +340,7 @@ Local e2e testing is especially useful for external contributors, since only mod
 ## 7. Approve and monitor CI tests
 
 {{% notice style="note" %}}
-Coordinate credentialed CI runs with a module owner. Unit tests do not require Azure credentials, but external contributors should still run `avm pr-check` and all applicable test tiers locally before this step.
+Coordinate credentialed CI runs with an authorized maintainer. Unit tests do not require Azure credentials, but fork contributors should still run `avm pr-check` and all applicable test tiers locally before this step.
 {{% /notice %}}
 
 PR validation and applicable unit and integration tests run automatically. Automatic PR e2e tests require a label on a same-repository PR. A centrally managed Azure test subscription is provided for credentialed jobs, so contributors do not configure CI credentials themselves.
@@ -394,12 +396,12 @@ For your own same-repository PRs, apply the appropriate label and monitor the se
 ## 8. Review and merge PR
 
 {{% notice style="important" %}}
-PR approvals are **enforced** on all AVM Terraform module repositories. A PR cannot be merged until it has been approved by an authorized module owner.
+PR approvals are **enforced** on all AVM Terraform module repositories. A PR cannot be merged until it has been approved by an authorized repository reviewer.
 {{% /notice %}}
 
 ### Finding an approver
 
-1. **First port of call — find a friendly module owner.** Look up another active Terraform module owner from the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group and request a review from them directly. This is the fastest path to approval.
+1. **First port of call — find a module owner.** Look up an active owner for the module in the [Terraform module indexes]({{% siteparam base %}}/indexes/terraform/) and request a review from them directly. This is the fastest path to approval.
 2. **If no module owner is available**, fall back to the AVM core team:
     - Assign the `@Azure/azure-verified-modules-engineering-owners` GitHub team as a reviewer on the PR.
 

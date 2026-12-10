@@ -12,7 +12,7 @@ tags: [
   Language-Bicep, # MULTIPLE VALUES: this can be "Language-Bicep" AND/OR "Language-Terraform"
   Language-Terraform, # MULTIPLE VALUES: this can be "Language-Bicep" AND/OR "Language-Terraform"
   Severity-MUST, # SINGLE VALUE: this can be "Severity-MUST" OR "Severity-SHOULD" OR "Severity-MAY"
-  Persona-Owner, # MULTIPLE VALUES: this can be "Persona-Owner" AND/OR "Persona-Contributor"
+  Persona-Owner, Persona-Contributor, # MULTIPLE VALUES: this can be "Persona-Owner" AND/OR "Persona-Contributor"
   Lifecycle-Initial, # SINGLE VALUE: this can be "Lifecycle-Initial" OR "Lifecycle-BAU" OR "Lifecycle-EOL"
   Validation-TBD # SINGLE VALUE (PER LANGUAGE): for Bicep, this can be "Validation-BCP/Manual" OR "Validation-BCP/CI/Informational" OR "Validation-BCP/CI/Enforced" and for Terraform, this can be "Validation-TF/Manual" OR "Validation-TF/CI/Informational" OR "Validation-TF/CI/Enforced"
 ]
@@ -23,27 +23,27 @@ priority: 1110
 
 All GitHub repositories that AVM modules are published from and hosted within **MUST** only assign GitHub repository permissions to GitHub teams.
 
-Module ownership **MUST** be recorded separately from access permissions. Maintain owners in the root `metadata.json` through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Owner access is managed through the access package described below.
+Module ownership **MUST** be recorded separately from access permissions. Maintain owners in the root `metadata.json` through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Contributor access is managed through the access packages described below.
 
 There **MUST NOT** be any GitHub repository permissions assigned to individual users.
 
 {{% notice style="info" %}}
-Non-FTE / external contributors (subject matter experts that aren't Microsoft employees) can't be members of the teams described in this chapter, hence, they won't gain any extra permissions on AVM repositories, therefore, they need to work in forks.
+Most external contributors do not need repository permissions and work in forks. Eligible Microsoft non-FTE contributors who need recurring upstream access can request the [AVM Module Contributors - Non-FTE access package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d). Approval grants the same AVM group-based access as the FTE package but does not make the contributor a module owner.
 {{% /notice %}}
 
 ### Bicep
 
 {{% notice style="note" %}}
-Access management for Bicep module owners is governed centrally through Microsoft Entra. Per-module GitHub teams and parent-team assignments are no longer required.
+Access management for Bicep module owners and other approved contributors is governed centrally through Microsoft Entra. Per-module GitHub teams and parent-team assignments are no longer required.
 {{% /notice %}}
 
-All Bicep module owners, including primary and secondary owners, **MUST** request and obtain approval through the **[Azure Verified Modules (AVM) Module Contributors access package](https://aka.ms/avm/id/access-package/module-contributor)**.
+All Bicep module owners, including primary and secondary owners, **MUST** request and obtain approval through the **[Azure Verified Modules (AVM) Module Contributors access package](https://aka.ms/avm/id/access-package/module-contributor)**. Eligible Microsoft non-FTE contributors who need upstream access use the [non-FTE package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d) instead.
 
-Your GitHub account **MUST** be [linked](https://repos.opensource.microsoft.com/link) to your corporate identity and be a member of the [Azure organization](https://repos.opensource.microsoft.com/orgs/Azure).
+To receive this access, a Microsoft employee, intern, or vendor must use a personal public GitHub account with 2FA enabled, add their `@microsoft.com` email address, [link the account](https://repos.opensource.microsoft.com/link) to their corporate identity, and separately [join the Azure organization](https://repos.opensource.microsoft.com/orgs/Azure). See the [Microsoft Open Source account-linking guidance](https://docs.opensource.microsoft.com/github/opensource/accounts/linking).
 
-Once approved, access is granted through the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group and the corresponding [`@Azure/azure-verified-modules-module-contributors`](https://github.com/orgs/Azure/teams/azure-verified-modules-module-contributors) GitHub team. This shared access does not replace individual module ownership and review responsibilities. Adding a handle to metadata does not grant this access.
+Once approved, access is granted through the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group and the corresponding [`@Azure/azure-verified-modules-module-contributors`](https://github.com/orgs/Azure/teams/azure-verified-modules-module-contributors) GitHub team. Both access packages grant the same AVM group memberships. This shared access does not establish module ownership or replace individual module ownership and review responsibilities. Adding a handle to metadata does not grant access.
 
-Microsoft FTE Bicep module owners **MUST** create branches in the upstream [BRM repository](https://aka.ms/BRM) and **MUST NOT** work in forks. External contributors without upstream write access **MUST** work in a fork and submit a pull request to the upstream repository.
+Microsoft FTE Bicep module owners **MUST** create branches in the upstream [BRM repository](https://aka.ms/BRM) and **MUST NOT** work in forks. Other approved upstream contributors can also use upstream branches. External contributors without upstream write access **MUST** work in a fork and submit a pull request to the upstream repository.
 
 #### CODEOWNERS file
 
@@ -62,14 +62,16 @@ For onboarding and ownership handover, see [Bicep module owner responsibilities]
 ### Terraform
 
 {{% notice style="note" %}}
-Access management for Terraform repositories is governed centrally through Microsoft Entra. Module owner access is granted via an Entra **access package** — it is no longer managed through a per-module GitHub team or the legacy Core Identity entitlement.
+Access management for Terraform repositories is governed centrally through Microsoft Entra. Module owner and approved contributor access is granted via an Entra **access package** — it is no longer managed through a per-module GitHub team or the legacy Core Identity entitlement.
 {{% /notice %}}
 
 All module owners **MUST** request access via the **Azure Verified Modules (AVM) Module Contributors** Entra access package:
 
 - [Azure Verified Modules (AVM) Module Contributors — Access Package](https://aka.ms/avm/id/access-package/module-contributor)
 
-Once approved, you are added to the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group, which is the source of truth for who is authorized to own and approve changes on AVM Terraform module repositories. Day-to-day repository access is then granted through this group together with just-in-time (JIT) elevation.
+Eligible Microsoft non-FTE module contributors who need recurring upstream access request the [non-FTE package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d). Both packages grant the same AVM group memberships and day-to-day repository access is granted through those groups together with just-in-time (JIT) elevation where applicable.
+
+Group membership provides access but does not establish module ownership. Module ownership remains limited to Microsoft FTEs and must be recorded separately in module metadata.
 
 {{% notice style="tip" %}}
 For the full onboarding process, see the Terraform [Prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/) and [Repository Setup]({{% siteparam base %}}/contributing/terraform/repository-setup/) pages.
