@@ -33,6 +33,8 @@ Eligible Microsoft non-FTE module contributors, including vendors, who need recu
 
 - [Azure Verified Modules (AVM) Module Contributors - Non-FTE — Access Package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d)
 
+Sign in to My Access with the corporate identity that you use for AVM. Its user principal name (UPN) must start with `v-`. My Access applies additional eligibility criteria when you request the package, so a `v-` UPN alone does not guarantee access.
+
 Both packages grant the same AVM contributor group memberships. Approval provides group-based repository access; it does not make a contributor a module owner. Module owners must still be Microsoft FTEs and be recorded separately in module metadata.
 
 ## Recommended Learning
