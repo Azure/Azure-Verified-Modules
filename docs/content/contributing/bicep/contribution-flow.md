@@ -1,7 +1,7 @@
 ---
 title: Bicep Contribution Flow
 linktitle: Contribution Flow
-description: Contribution flow for AVM Bicep modules, for Microsoft FTEs, module owners, and external contributors.
+description: Contribution flow for AVM Bicep modules, for module owners and contributors with or without upstream access.
 weight: 2
 aliases:
   - /contributing/bicep/bicep-contribution-flow/
@@ -10,7 +10,7 @@ aliases:
   - /contributing/bicep/bicep-contribution-flow/validate-bicep-module-locally/
 ---
 
-This guide covers the end-to-end contribution flow for AVM Bicep modules. Whether you are a **module owner** or an **external contributor**, the core workflow is the same; the key differences are called out using tabs below.
+This guide covers the end-to-end contribution flow for AVM Bicep modules. Whether you are a **module owner**, an approved upstream contributor, or an external contributor working from a fork, the core workflow is the same; the key differences are called out using tabs below.
 
 {{% notice style="tip" title="Video Walkthrough Available" icon="lightbulb" %}}
 
@@ -32,15 +32,15 @@ Follow the [Bicep prerequisites]({{% siteparam base %}}/contributing/bicep/prere
 
 {{< tabs groupid="persona" >}}
 
-{{% tab title="External Contributor" %}}
+{{% tab title="Fork Contributor" %}}
 
-External contributors without upstream write access can contribute from a fork. You do not need to configure GitHub Actions, Azure credentials, or secrets in your fork for upstream PR checks.
+External contributors without upstream write access can contribute from a fork. You do not need the AVM access package or to configure GitHub Actions, Azure credentials, or secrets in your fork for upstream PR checks.
 
 {{% /tab %}}
 
-{{% tab title="Module Owner" %}}
+{{% tab title="Upstream Contributor" %}}
 
-Module owners and other Microsoft FTEs contribute through branches in the upstream [Bicep registry repository](https://github.com/Azure/bicep-registry-modules), not forks. Module owners must obtain the [AVM Module Contributors access package](https://aka.ms/avm/id/access-package/module-contributor); see [owner responsibilities]({{% siteparam base %}}/contributing/bicep/advanced/#module-owner-responsibilities).
+Module owners and other contributors with approved upstream access contribute through branches in the [Bicep registry repository](https://github.com/Azure/bicep-registry-modules), not forks. Complete the [account and access prerequisites]({{% siteparam base %}}/contributing/bicep/prerequisites/#upstream-contributor-access) for the appropriate access package. Module owner status remains limited to Microsoft FTEs.
 
 {{% /tab %}}
 
@@ -78,7 +78,7 @@ flowchart TD
     click C2 "#5-run-pr-check-and-test-tiers-locally"
   D(6 - Raise or Update PR)
     click D "#6-raise-or-update-pr"
-  E("7 - Approve and monitor CI tests [owner]")
+  E("7 - Approve and monitor CI tests [maintainer]")
     click E "#7-approve-and-monitor-ci-tests"
   F{Tests passing?}
   G(8 - Review and merge PR)
@@ -104,7 +104,7 @@ flowchart TD
 
 {{< tabs groupid="persona" >}}
 
-{{% tab title="External Contributor" %}}
+{{% tab title="Fork Contributor" %}}
 
 Fork [Azure/bicep-registry-modules](https://github.com/Azure/bicep-registry-modules) on GitHub and clone your fork, or use the GitHub CLI:
 
@@ -117,7 +117,7 @@ Keep your fork synchronized with upstream `main` before creating a branch.
 
 {{% /tab %}}
 
-{{% tab title="Module Owner" %}}
+{{% tab title="Upstream Contributor" %}}
 
 Skip this step and clone the upstream repository:
 
@@ -363,13 +363,13 @@ Push your branch and open a PR targeting upstream `main`. Follow the PR template
 
 {{< tabs groupid="persona" >}}
 
-{{% tab title="External Contributor" %}}
+{{% tab title="Fork Contributor" %}}
 
 Create the PR from your fork's branch to `main` in `Azure/bicep-registry-modules`.
 
 {{% /tab %}}
 
-{{% tab title="Module Owner" %}}
+{{% tab title="Upstream Contributor" %}}
 
 Create the PR from your upstream branch to `main`.
 
@@ -394,13 +394,13 @@ Every selected scenario must pass the single `Report check status` merge gate. M
 
 {{< tabs groupid="persona" >}}
 
-{{% tab title="External Contributor" %}}
+{{% tab title="Fork Contributor" %}}
 
 Labels do not give a fork PR access to credentials. An authorized FTE must perform the [release-branch handoff](#running-e2e-for-external-contributions) so the same-repository follow-up PR can run authenticated e2e tests and satisfy the merge gate.
 
 {{% /tab %}}
 
-{{% tab title="Module Owner" %}}
+{{% tab title="Upstream Contributor" %}}
 
 For an upstream PR, apply the label for the required scenarios or the label that also includes optional scenarios. Keep a label on the PR for automatic e2e testing on subsequent updates.
 

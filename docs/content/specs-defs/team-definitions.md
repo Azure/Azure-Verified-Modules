@@ -58,7 +58,7 @@ Module owners are responsible for:
 
 Ideally there **SHOULD** be at least 2 module owners per module. Every approved owner **MUST** be recorded in the root `metadata.json` file's `owners` array through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/).
 
-Each owner **MUST** also obtain access through the [AVM Module Contributors access package]({{% siteparam base %}}/spec/SNFR20). Recording ownership in metadata does not grant access.
+Each owner **MUST** also obtain access through the FTE [AVM Module Contributors access package]({{% siteparam base %}}/spec/SNFR20). Recording ownership in metadata does not grant access.
 
 AVM plans to introduce module ownership tiers in early 2027. See [Module Ownership Tiers]({{% siteparam base %}}/specs/shared/module-ownership-tiers/).
 
@@ -74,7 +74,7 @@ Module Contributors are responsible for:
 
 - Assisting the Module Owners with their responsibilities
 
-Contributing to a module does not require a per-module GitHub team or module owner access. Contributors work in forks and submit changes for review; module owners obtain access as described in [SNFR20]({{% siteparam base %}}/spec/SNFR20).
+Contributing to a module does not require a per-module GitHub team or AVM access package. Most contributors work in forks and submit changes for review. Eligible Microsoft non-FTE contributors who need recurring upstream access can request the [non-FTE access package]({{% siteparam base %}}/spec/SNFR20); that access does not confer module ownership.
 
 ### Product Groups
 

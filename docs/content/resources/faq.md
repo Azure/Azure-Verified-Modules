@@ -226,6 +226,8 @@ If you're not a Microsoft FTE or don't want to be a module owner, you can still 
 - You can contact the current owner of any existing module and offer to contribute to it. You can find the current owners of all AVM modules in the [module indexes]({{% siteparam base %}}/indexes/).
 - You can look for [orphaned modules](https://aka.ms/AVM/OrphanedModules) and use the comment section to indicate that you'd be interested in contributing to this module, once a new owner is found.
 
+Most external contributors submit pull requests from forks and do not need AVM repository access. Eligible Microsoft non-FTE contributors, including vendors, who need recurring upstream access can follow the [Bicep prerequisites]({{% siteparam base %}}/contributing/bicep/prerequisites/#upstream-contributor-access) or [Terraform prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/#upstream-contributor-access) to request the non-FTE access package. Access does not confer module ownership.
+
 ---
 
 ### Are there different ways to contribute to AVM?
