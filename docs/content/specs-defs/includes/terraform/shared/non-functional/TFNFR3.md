@@ -38,3 +38,7 @@ Module owners **MUST** set a branch protection policy on their GitHub Repositori
 If you use the [template repository]({{% siteparam base %}}/contributing/terraform/#template-repository) as mentioned in the contribution guide, the above will automatically be set.
 
 {{% /notice %}}
+
+{{% notice style="note" %}}
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, branch protection is set centrally on the monorepo. The per-module `Azure/terraform-azurerm-avm-*` repositories are publishing endpoints written by automation, so module owners do not configure them.
+{{% /notice %}}

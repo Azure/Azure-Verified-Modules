@@ -32,7 +32,7 @@ To highlight that AVM modules use telemetry, an information notice **MUST** be i
 The following information notice is automatically added at the bottom of the `README.md` file of the module when
 
 - **Bicep:** Running [`avm docs` or `avm pre-commit`]({{% siteparam base %}}/contributing/bicep/contribution-flow/#update-generated-files-after-editing) to generate the README for a module with telemetry enabled
-- **Terraform:** Running [`avm pre-commit`]({{% siteparam base %}}/contributing/terraform/contribution-flow/#4-run-avm-pre-commit) with the note and header `## Data Collection` placed in the module's `_footer.md` beforehand
+- **Terraform:** Running [`avm pre-commit`]({{% siteparam base %}}/contributing/terraform/contribution-flow/#4-run-avm-pre-commit) with the note and header `## Data Collection` placed in the module's `_footer.md` beforehand. For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, the `Avm.Authoring` README templates provide the notice, so no `_footer.md` is used
 
 {{% /notice %}}
 
