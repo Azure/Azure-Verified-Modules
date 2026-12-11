@@ -8,7 +8,7 @@ description: Azure Verified Modules GitHub App for the Azure Verified Modules (A
 
 The **Azure Verified Modules GitHub App** is represented as a [GitHub App](https://github.com/apps/azure-verified-modules). This app automates various repository management tasks across the Azure Verified Modules program's repositories, including issue triage, pull request labeling, and documentation updates.
 
-The AVM repository's API-spec publication workflow uses the GitHub App credentials (`APP_ID` and `APP_PRIVATE_KEY`) to create update pull requests. Bicep repository maintenance workflows run from the AVM tools repository using separately scoped GitHub App tokens. Legacy `TEAM_LINTER_APP_ID` and `TEAM_LINTER_PRIVATE_KEY` credentials are retained for separate credential-lifecycle review and are not used by a current repository workflow.
+The published `governance/apiSpecsList.json` remains available for consumers, but no AVM repository workflow refreshes it. Bicep repository maintenance workflows run from the AVM tools repository using separately scoped GitHub App tokens. Legacy `APP_ID`, `APP_PRIVATE_KEY`, `TEAM_LINTER_APP_ID`, and `TEAM_LINTER_PRIVATE_KEY` credentials are retained for separate credential-lifecycle review and are not used by a current repository workflow.
 
 ---
 
