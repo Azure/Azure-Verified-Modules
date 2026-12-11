@@ -10,7 +10,7 @@ description: Terraform Module Index pages showing all available, orphaned and pl
 
 **Last updated: 11 December 2026, 12:00 UTC**
 
-New AVM Terraform module versions cannot be published to the Terraform Registry at this time. Some versions might be available as GitHub releases, but not yet from the Terraform Registry. Read the [HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for how to use these versions in the meantime.
+New AVM Terraform module versions cannot be published to the Terraform Registry at this time. Some versions might be available as GitHub releases, but not yet from the Terraform Registry. Read the [AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for how to use these versions in the meantime.
 
 {{% /notice %}}
 

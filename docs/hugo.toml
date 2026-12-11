@@ -101,7 +101,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
   [[menu.defined]]
   identifier = 'hcp-terraform-incident-hcsec-2026-64'
   parent = 'news'
-  name = 'HCP Terraform Incident (HCSEC-2026-64)'
+  name = 'AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)'
   pageRef = '/news/hcp-terraform-incident-hcsec-2026-64'
   weight = 1
   params = { alwaysopen = false, collapsibleMenu = true }

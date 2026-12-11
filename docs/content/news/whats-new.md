@@ -10,7 +10,7 @@ This page lists the latest news, announcements and changes for Azure Verified Mo
 ## December 2026
 
 - **HCP Terraform incident (HCSEC-2026-64): new AVM Terraform module versions cannot be published to the Terraform Registry at this time.**
-    - Read the [HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for the impact on AVM and how to use new module versions in the meantime.
+    - Read the [AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for the impact on AVM and how to use new module versions in the meantime.
 
 ## November 2026
 

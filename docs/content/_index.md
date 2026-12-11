@@ -11,7 +11,7 @@ description: 'Azure Verified Modules - The Microsoft IaC Module Strategy'
 
 HashiCorp has suspended HCP Terraform services while they investigate a security incident. New AVM Terraform module versions cannot be published to the Terraform Registry until the service returns. AVM Bicep modules are not affected.
 
-Read the [HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for more information, and for how to use new AVM Terraform module versions in the meantime.
+Read the [AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for more information, and for how to use new AVM Terraform module versions in the meantime.
 
 {{% /notice %}}
 

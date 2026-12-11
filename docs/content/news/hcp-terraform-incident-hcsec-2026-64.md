@@ -1,6 +1,6 @@
 ---
-title: HCP Terraform Incident (HCSEC-2026-64)
-linktitle: HCP Terraform Incident (HCSEC-2026-64)
+title: AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)
+linktitle: AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)
 weight: 1
 description: Impact of the HCP Terraform incident (HCSEC-2026-64) on AVM Terraform module releases, and how to use new module versions in the meantime
 ---
