@@ -6,55 +6,9 @@ description: Azure Verified Modules GitHub App for the Azure Verified Modules (A
 
 ## Overview
 
-The **Azure Verified Modules GitHub App** is represented as a [GitHub App](https://github.com/apps/azure-verified-modules). This app automates various repository management tasks across the Azure Verified Modules program's repositories, including issue triage, pull request labeling, team validation, and documentation updates.
+The **Azure Verified Modules GitHub App** is represented as a [GitHub App](https://github.com/apps/azure-verified-modules). This app automates various repository management tasks across the Azure Verified Modules program's repositories, including issue triage, pull request labeling, and documentation updates.
 
-The AVM repository's team linter and AzAdvertizer workflows use the GitHub App credentials (`TEAM_LINTER_APP_ID` and `TEAM_LINTER_PRIVATE_KEY`). Retain these credentials when retiring the team linter: the active AzAdvertizer issue automation also uses them. Bicep repository maintenance workflows run from the AVM tools repository using separately scoped GitHub App tokens.
-
-{{% notice style="warning" %}}
-The team linter below still validates legacy per-module GitHub teams and requires separate cleanup. Do not recreate those teams to satisfy the automation; module owners must follow [SNFR20]({{% siteparam base %}}/spec/SNFR20) instead. Legacy CSV team columns remain for compatibility with existing shared-repository consumers.
-{{% /notice %}}
-
----
-
-## AVM Repository Scripts
-
-The following scripts are leveraged by the **[Azure Verified Modules GitHub App](https://github.com/apps/azure-verified-modules)** in the [AVM](https://aka.ms/AVM/repo) repository:
-
-### 1. Invoke-AvmGitHubTeamLinter.ps1
-
-**Purpose**: Validates GitHub team configurations against module ownership data from CSV indexes.
-
-**Description**: This script compares the module indexes with existing GitHub Teams configuration to ensure proper team setup. It can validate Bicep parent team configurations, Terraform team permissions, and generate GitHub issues for any discrepancies found. The script supports filtering by module type (Resource/Pattern/Utility) and language (Bicep/Terraform), and can validate `-owner-` teams.
-
-**Key Functionality**:
-- Compares module ownership data from CSV files with GitHub team configurations
-- Validates parent team configuration for Bicep module owner teams
-- Verifies correct repository permissions for Terraform teams
-- Creates GitHub issues for unmatched or misconfigured teams
-- Closes resolved GitHub issues when team configurations are corrected
-
-**Workflow**: [`github-teams-check-existence.yml`](https://github.com/Azure/Azure-Verified-Modules/blob/main/.github/workflows/github-teams-check-existence.yml) (currently disabled; when enabled, runs Monday-Friday at 15:00 UTC and on-demand). Update its legacy team checks before re-enabling it; unchanged, it would raise issues asking owners to recreate retired teams, not recreate the teams itself.
-
-**Source Code**: [`Invoke-AvmGitHubTeamLinter.ps1`](https://github.com/Azure/Azure-Verified-Modules/blob/main/utilities/pipelines/sharedScripts/teamLinter/Invoke-AvmGitHubTeamLinter.ps1)
-
----
-
-### 2. New-AzAdvertizerDiffIssue.ps1
-
-**Purpose**: Monitors AzAdvertizer data changes and creates tracking issues.
-
-**Description**: This script creates GitHub issues when data in AzAdvertizer (including PSRule, APRL, and Advisor) changes compared to the last workflow run. It downloads artifacts from previous workflow runs, compares the data to identify changes, and automatically creates issues with detailed diff information when new policy rules, advisories, or recommendations are detected.
-
-**Key Functionality**:
-- Downloads CSV artifacts from the latest workflow run
-- Compares current AzAdvertizer data with previous data to detect changes
-- Formats detected changes into readable GitHub issue format
-- Creates GitHub issues for new PSRule, APRL, or Azure Advisor data
-- Exports current data as artifacts for future comparisons
-
-**Workflow**: [`platform.new-AzAdvertizer-diff-issue.yml`](https://github.com/Azure/Azure-Verified-Modules/blob/main/.github/workflows/platform.new-AzAdvertizer-diff-issue.yml) (runs weekly on Sundays at 3:00 AM and on-demand)
-
-**Source Code**: [`New-AzAdvertizerDiffIssue.ps1`](https://github.com/Azure/Azure-Verified-Modules/blob/main/utilities/pipelines/platform/New-AzAdvertizerDiffIssue.ps1)
+The published `governance/apiSpecsList.json` remains available for consumers, but no AVM repository workflow refreshes it. Bicep repository maintenance workflows run from the AVM tools repository using separately scoped GitHub App tokens. Legacy `APP_ID`, `APP_PRIVATE_KEY`, `TEAM_LINTER_APP_ID`, and `TEAM_LINTER_PRIVATE_KEY` credentials are retained for separate credential-lifecycle review and are not used by a current repository workflow.
 
 ---
 
