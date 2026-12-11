@@ -34,7 +34,7 @@ When the Terraform Registry can accept new versions, we will make sure all AVM T
 
 ### AVM Bicep modules
 
-AVM Bicep modules are not affected. They are published to the Microsoft Container Registry (MCR), and you can continue to use them as normal.
+This issue only affects AVM Terraform modules. AVM Bicep modules are **not** affected. They are published to the Microsoft Container Registry (MCR), and you can continue to use them as normal.
 
 ## What to do if you need a new AVM Terraform module version now
 
