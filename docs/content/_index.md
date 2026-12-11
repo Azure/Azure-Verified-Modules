@@ -5,22 +5,19 @@ type: home
 description: 'Azure Verified Modules - The Microsoft IaC Module Strategy'
 ---
 
+{{% notice style="warning" title="HCP Terraform incident (HCSEC-2026-64): new AVM Terraform module versions are delayed on the Terraform Registry" icon="triangle-exclamation" %}}
+
+**Last updated: 11 December 2026, 12:00 UTC**
+
+HashiCorp has suspended HCP Terraform services while they investigate a security incident. New AVM Terraform module versions cannot be published to the Terraform Registry until the service returns. AVM Bicep modules are not affected.
+
+Read the [AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for more information, and for how to use new AVM Terraform module versions in the meantime.
+
+{{% /notice %}}
+
 {{% notice style="note" title="Latest Announcements" icon="lightbulb" %}}
 
-### November 2026
-
-- **[AVM Bicep Contribution Walkthrough Video (Updated November 2026)](https://www.youtube.com/watch?v=x7lzX6T7TA0) is now available.**
-    - The AVM Bicep contribution process and tooling has had some significant updates, so make sure you check the latest guidance out in the [AVM Bicep Contribution Flow documentation page]({{% siteparam base %}}/contributing/bicep/contribution-flow/).
-
-### October 2026
-
-- **Azure Verified Modules (AVM) is now owned by Azure engineering, read more about the news [here.](https://techcommunity.microsoft.com/blog/azuretoolsblog/azure-verified-modules-avm-is-now-owned-by-azure-engineering/4563822)**
-
-- **The AVM community call took place on Monday 26th October 2026.**
-    - Watch the [recording on YouTube](https://www.youtube.com/watch?v=KzdwhiJuug8).
-    - View the [October 2026 community call slides]({{% siteparam base %}}/community/avm-community-call-oct26.pdf).
-
-- **The next AVM community call is planned for February or March 2027. The date will be announced as soon as it is confirmed.**
+See [What's New]({{% siteparam base %}}/news/whats-new/) for the latest AVM announcements.
 
 {{% /notice %}}
 
