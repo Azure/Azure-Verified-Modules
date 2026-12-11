@@ -28,3 +28,7 @@ A file called `.terraform-docs.yml` **MUST** be present in the root of the modul
 {{< highlight lineNos="false" type="yaml" wrap="true" title="" >}}
   {{% include file="/static/includes/terraform-docs.yml" %}}
 {{< /highlight >}}
+
+{{% notice style="note" %}}
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, `Avm.Authoring` generates the `README.md` from its central templates. These modules **MUST NOT** contain `.terraform-docs.yml`, `_header.md` or `_footer.md`; custom introduction text **MAY** be placed in an optional `README.notes.md`.
+{{% /notice %}}
