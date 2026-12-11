@@ -91,6 +91,30 @@ autoHeadingID = true
 #   weight = 10
 
 [[menu.defined]]
+identifier = 'news'
+parent = 'home'
+name = 'News & Announcements'
+pageRef = '/news'
+weight = -1
+params = { alwaysopen = true, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'hcp-terraform-incident-hcsec-2026-64'
+  parent = 'news'
+  name = 'HCP Terraform Incident (HCSEC-2026-64)'
+  pageRef = '/news/hcp-terraform-incident-hcsec-2026-64'
+  weight = 1
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'whats-new'
+  parent = 'news'
+  name = "What's New"
+  pageRef = '/news/whats-new'
+  weight = 2
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
 identifier = 'overview'
 parent = 'home'
 name = 'Overview'
