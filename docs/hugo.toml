@@ -182,7 +182,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
 identifier = 'usage'
 parent = 'home'
 name = 'Usage Guide'
-pageRef = '/usage'
+url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/use-modules'
 weight = 3
 params = { alwaysopen = true, collapsibleMenu = true }
 
@@ -190,7 +190,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
   identifier = 'quickstart'
   parent = 'usage'
   name = 'Quickstart'
-  pageRef = '/usage/quickstart'
+  url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/use-modules'
   weight = 1
   params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -198,7 +198,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'bicep-quickstart'
     parent = 'quickstart'
     name = 'Bicep'
-    pageRef = '/usage/quickstart/bicep'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/deploy-bicep-modules'
     weight = 1
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -206,7 +206,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'terraform-quickstart'
     parent = 'quickstart'
     name = 'Terraform'
-    pageRef = '/usage/quickstart/terraform'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/deploy-terraform-modules'
     weight = 2
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -214,7 +214,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'solution-development'
     parent = 'usage'
     name = 'Solution Development'
-    pageRef = '/usage/solution-development'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/plan-solution'
     weight = 2
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -222,7 +222,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
       identifier = 'bicep-solution-development'
       parent = 'solution-development'
       name = 'Bicep'
-      pageRef = '/usage/solution-development/bicep'
+      url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/bicep-solution-development'
       weight = 1
       params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -230,7 +230,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
       identifier = 'terraform-solution-development'
       parent = 'solution-development'
       name = 'Terraform'
-      pageRef = '/usage/solution-development/terraform'
+      url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/terraform-solution-development'
       weight = 2
       params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -238,7 +238,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
   #   identifier = 'concepts'
   #   parent = 'usage'
   #   name = 'Concepts'
-  #   pageRef = '/usage/concepts'
+  #   url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/usage-concepts'
   #   weight = 3
   #   params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -246,7 +246,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'ai-assisted-iac'
     parent = 'usage'
     name = 'AI-Assisted Solution Dev'
-    pageRef = '/usage/ai-assisted-sol-dev'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/ai-solution-development'
     weight = 3
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -254,7 +254,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'sdd'
     parent = 'ai-assisted-iac'
     name = 'Spec-Driven Development'
-    pageRef = '/usage/ai-assisted-sol-dev/sdd'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/specification-driven-development'
     weight = 1
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -262,7 +262,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'spec-kit'
     parent = 'ai-assisted-iac'
     name = 'Spec Kit'
-    pageRef = '/usage/ai-assisted-sol-dev/spec-kit'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/spec-kit'
     weight = 2
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -270,7 +270,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'spec-kit-example'
     parent = 'spec-kit'
     name = 'AVM Example'
-    pageRef = '/usage/ai-assisted-sol-dev/spec-kit/avm-example'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/spec-kit-example'
     weight = 1
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -695,7 +695,7 @@ params = { alwaysopen = false, collapsibleMenu = true }
 identifier = 'ai-assisted-module-dev'
 parent = 'contributing'
 name = 'AI-Assisted Module Dev'
-pageRef = '/contributing/ai-assisted-module-dev'
+url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/ai-module-development'
 weight = 7
 params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -703,7 +703,7 @@ params = { alwaysopen = false, collapsibleMenu = true }
     identifier = 'ai-assisted-module-dev-bicep-assets'
     parent = 'ai-assisted-module-dev'
     name = 'AVM Bicep AI Assets'
-    pageRef = '/contributing/ai-assisted-module-dev/avm-bicep-ai-assets'
+    url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/bicep-ai-assets'
     weight = 1
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -711,7 +711,7 @@ params = { alwaysopen = false, collapsibleMenu = true }
   #   identifier = 'ai-assisted-module-dev-terraform-assets'
   #   parent = 'ai-assisted-module-dev'
   #   name = 'AVM Terraform AI Assets'
-  #   pageRef = '/contributing/ai-assisted-module-dev/avm-terraform-ai-assets'
+  #   url = 'https://learn.microsoft.com/azure/azure-resource-manager/azure-verified-modules/ai-module-development#terraform-module-authors'
   #   weight = 2
   #   params = { alwaysopen = false, collapsibleMenu = true }
 

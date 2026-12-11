@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'utilities/tests/Test-ForkWorkflowSetup.ps1'
+      - 'utilities/tests/test-documentation-redirects.mjs'
       - '.github/workflows/hugo-build-pr-check.yml'
   workflow_dispatch: {}
 
@@ -78,3 +79,6 @@ jobs:
             --ignoreCache \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
         working-directory: ./docs
+
+      - name: Test documentation redirects
+        run: node utilities/tests/test-documentation-redirects.mjs docs/public
