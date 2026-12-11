@@ -9,7 +9,7 @@ description: Impact of the HCP Terraform incident (HCSEC-2026-64) on AVM Terrafo
 
 **Last updated: 11 December 2026, 12:00 UTC**
 
-New AVM Terraform module versions cannot be published to the Terraform Registry at this time. AVM Bicep modules are not affected.
+HashiCorp has taken the HCP Terraform platform offline. Because of this, new AVM Terraform module versions cannot be published to the Terraform Registry at this time. AVM Bicep modules are not affected.
 
 {{% /notice %}}
 
