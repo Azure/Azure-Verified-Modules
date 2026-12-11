@@ -42,6 +42,16 @@ If you need an AVM Terraform module version that is available as a GitHub releas
 
 We recommend that you pin the `source` to the full commit SHA of the release, not only to the tag. A commit SHA cannot change, so you always get the exact code you reviewed.
 
+### Before you change the source
+
+Changing the `source` from the Terraform Registry to Git is not a breaking change by itself. Keep these points in mind:
+
+- **Your state is not affected.** Terraform tracks resources by the module address, for example `module.storage_account`, not by the `source`. If you keep the same module block name and the same module version, `terraform plan` shows no changes.
+- **Run `terraform init` after you change the `source`.** Terraform must download the module from the new source.
+- **Remove the `version` argument.** The `version` argument is only supported for modules from a registry. See [Module Sources - Generic Git Repository](https://developer.hashicorp.com/terraform/language/modules/sources#generic-git-repository) for more details.
+- **Make sure Git and GitHub are reachable.** The machine that runs Terraform needs the `git` client and HTTPS access to `github.com`.
+- **Check the release notes before you move to a newer version.** A newer module version can contain breaking changes, whatever the `source`.
+
 ### Example
 
 The example below uses the [AVM Storage Account module](https://github.com/Azure/terraform-azurerm-avm-res-storage-storageaccount). The version and commit SHA are for illustration only. Replace them with the release that you need.
@@ -77,12 +87,6 @@ module "storage_account" {
   # ... module inputs ...
 }
 ```
-
-{{% notice style="info" %}}
-
-The `version` argument is only supported for modules from a registry. Remove `version` when you use a Git `source`. See [Module Sources - Generic Git Repository](https://developer.hashicorp.com/terraform/language/modules/sources#generic-git-repository) for more details.
-
-{{% /notice %}}
 
 ### Find the commit SHA for a release
 
