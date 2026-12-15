@@ -27860,7 +27860,7 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-01",
             "downloads": 253304
           }
@@ -27975,10 +27975,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.da050a0",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/backup_protected_file_share",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/backup_protected_file_share",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-05",
             "downloads": null
           }
@@ -28011,10 +28011,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.97eec18",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/backup_protected_vm",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/backup_protected_vm",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-05",
             "downloads": null
           }
@@ -28047,10 +28047,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.4ab1b3e",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/backup_protected_workload",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/backup_protected_workload",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2026-09",
             "downloads": null
           }
@@ -28127,10 +28127,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.1f9f200",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/file_share_policy",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/file_share_policy",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-01",
             "downloads": null
           }
@@ -28163,10 +28163,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.f65b1ee",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/virtual_machine_policy",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/virtual_machine_policy",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-01",
             "downloads": null
           }
@@ -28199,10 +28199,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.5b411db",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/workload_policy",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/workload_policy",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-01",
             "downloads": null
           }
@@ -28412,10 +28412,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.0a5306a",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.0/submodules/site_recovery_replicated_vm",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-recoveryservices-vault/azurerm/1.4.1/submodules/site_recovery_replicated_vm",
           "registry": {
             "status": "available",
-            "currentVersion": "1.4.0",
+            "currentVersion": "1.4.1",
             "firstPublishedIn": "2026-07",
             "downloads": null
           }
@@ -35974,7 +35974,7 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aiml-ai-foundry",
           "registry": {
             "status": "available",
-            "currentVersion": "0.14.0",
+            "currentVersion": "0.15.0",
             "firstPublishedIn": "2025-07",
             "downloads": 277482
           }
@@ -36017,11 +36017,103 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.e9b347e",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aiml-ai-foundry/azurerm/0.14.0/submodules/ai-foundry-project",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aiml-ai-foundry/azurerm/0.15.0/submodules/ai-foundry-project",
           "registry": {
             "status": "available",
-            "currentVersion": "0.14.0",
+            "currentVersion": "0.15.0",
             "firstPublishedIn": "2025-07",
+            "downloads": null
+          }
+        }
+      ]
+    },
+    "ai-ml/ai-foundry/cosmos-db": {
+      "bicep": [],
+      "terraform": [
+        {
+          "ecosystem": "terraform",
+          "moduleType": "pattern",
+          "moduleStatus": "Available",
+          "moduleName": "avm-ptn-aiml-ai-foundry//modules/cosmos-db",
+          "modulePath": "modules/cosmos-db",
+          "repository": "Azure/terraform-azurerm-avm-ptn-aiml-ai-foundry",
+          "repoURL": "https://github.com/Azure/terraform-azurerm-avm-ptn-aiml-ai-foundry/tree/HEAD/modules/cosmos-db",
+          "parentModule": ".",
+          "familyModule": ".",
+          "provider": "azurerm",
+          "canonicalType": "ai-ml/ai-foundry/cosmos-db",
+          "providerNamespace": null,
+          "resourceType": null,
+          "metadataSource": "metadata",
+          "moduleDisplayName": "Foundry Cosmos DB account",
+          "moduleDescription": "Deploys an Azure Cosmos DB for NoSQL account with optional private connectivity, regional replicas and diagnostic settings for Azure AI Foundry.",
+          "alternativeNames": [],
+          "comments": "",
+          "owners": [
+            {
+              "handle": "segraef",
+              "type": "user",
+              "displayName": "Sebastian Gräf"
+            },
+            {
+              "handle": "mbilalamjad",
+              "type": "user",
+              "displayName": "Bilal Amjad"
+            }
+          ],
+          "telemetryIdPrefix": "46d3xtrf.ptn.2ea32af",
+          "alternativeTelemetryIdPrefixes": [],
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aiml-ai-foundry/azurerm/0.15.0/submodules/cosmos-db",
+          "registry": {
+            "status": "available",
+            "currentVersion": "0.15.0",
+            "firstPublishedIn": "2026-12",
+            "downloads": null
+          }
+        }
+      ]
+    },
+    "ai-ml/ai-foundry/key-vault": {
+      "bicep": [],
+      "terraform": [
+        {
+          "ecosystem": "terraform",
+          "moduleType": "pattern",
+          "moduleStatus": "Available",
+          "moduleName": "avm-ptn-aiml-ai-foundry//modules/key-vault",
+          "modulePath": "modules/key-vault",
+          "repository": "Azure/terraform-azurerm-avm-ptn-aiml-ai-foundry",
+          "repoURL": "https://github.com/Azure/terraform-azurerm-avm-ptn-aiml-ai-foundry/tree/HEAD/modules/key-vault",
+          "parentModule": ".",
+          "familyModule": ".",
+          "provider": "azurerm",
+          "canonicalType": "ai-ml/ai-foundry/key-vault",
+          "providerNamespace": null,
+          "resourceType": null,
+          "metadataSource": "metadata",
+          "moduleDisplayName": "Foundry Key Vault",
+          "moduleDescription": "Deploys an RBAC-enabled Key Vault with optional private connectivity and diagnostic settings for Azure AI Foundry.",
+          "alternativeNames": [],
+          "comments": "",
+          "owners": [
+            {
+              "handle": "segraef",
+              "type": "user",
+              "displayName": "Sebastian Gräf"
+            },
+            {
+              "handle": "mbilalamjad",
+              "type": "user",
+              "displayName": "Bilal Amjad"
+            }
+          ],
+          "telemetryIdPrefix": "46d3xtrf.ptn.de4028d",
+          "alternativeTelemetryIdPrefixes": [],
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aiml-ai-foundry/azurerm/0.15.0/submodules/key-vault",
+          "registry": {
+            "status": "available",
+            "currentVersion": "0.15.0",
+            "firstPublishedIn": "2026-12",
             "downloads": null
           }
         }
