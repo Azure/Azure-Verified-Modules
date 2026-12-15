@@ -5,13 +5,9 @@ type: home
 description: 'Azure Verified Modules - The Microsoft IaC Module Strategy'
 ---
 
-{{% notice style="warning" title="HCP Terraform incident (HCSEC-2026-64): new AVM Terraform module versions are delayed on the Terraform Registry" icon="triangle-exclamation" %}}
+{{% notice style="green" title="AVM Terraform module publishing has resumed" icon="check" %}}
 
-**Last updated: 11 December 2026, 12:00 UTC**
-
-HashiCorp has suspended HCP Terraform services while they investigate a security incident. New AVM Terraform module versions cannot be published to the Terraform Registry until the service returns. AVM Bicep modules are not affected.
-
-Read the [AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) page for more information, and for how to use new AVM Terraform module versions in the meantime.
+**15 December 2026:** HashiCorp restored HCP Terraform, allowing AVM to publish the delayed Terraform module versions to the Terraform Registry. Read the [incident update]({{% siteparam base %}}/news/hcp-terraform-incident-hcsec-2026-64/) for guidance if you switched to a Git source.
 
 {{% /notice %}}
 

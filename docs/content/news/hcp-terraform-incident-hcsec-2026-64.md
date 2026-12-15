@@ -2,61 +2,31 @@
 title: AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)
 linktitle: AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)
 weight: 1
-description: Impact of the HCP Terraform incident (HCSEC-2026-64) on AVM Terraform module releases, and how to use new module versions in the meantime
+description: Impact of the HCP Terraform incident (HCSEC-2026-64) on AVM Terraform module releases, and how to use new module versions in the meantime. The impact on AVM is now resolved.
 ---
 
-{{% notice style="warning" title="Status: Ongoing" icon="triangle-exclamation" %}}
+{{% notice style="green" title="Status: AVM Terraform module publishing restored" icon="check" %}}
 
-**Last updated: 11 December 2026, 12:00 UTC**
+**Last updated: 15 December 2026**
 
-HashiCorp has taken the HCP Terraform platform offline. Because of this, new AVM Terraform module versions cannot be published to the Terraform Registry at this time. AVM Bicep modules are not affected.
+HashiCorp restored HCP Terraform. The AVM team published all module versions delayed by the outage to the [Terraform Registry](https://registry.terraform.io/namespaces/Azure).
 
 {{% /notice %}}
 
-## Summary
+## Recovery update: 15 December 2026
 
-HashiCorp has identified unauthorized access within the HCP Terraform environment and has suspended HCP Terraform services while they investigate. For full details, see:
+At 05:33 UTC, HashiCorp announced full restoration of HCP Terraform. The AVM team has published the delayed module versions. You do not need to switch to a Git source to use those versions.
 
 - [HashiCorp status page for the HCP Terraform incident](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W)
-- [HCSEC-2026-64 - Security Update Regarding HashiCorp CI Systems](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844)
+- [HCSEC-2026-64 - Security Update Regarding HashiCorp CI Systems](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844)
 
-We are aware of the incident and we support HashiCorp as they work to resolve it. We are monitoring the situation and the guidance from HashiCorp. We encourage all customers to do the same, and to follow the recommendations in the HashiCorp security bulletin.
+HashiCorp disabled auto-apply on all HCP Terraform runs and workspaces as part of restoration. If you use HCP Terraform, review the security bulletin before deciding whether to re-enable auto-apply.
 
-## Impact on AVM
+### If you switched to a Git source {#when-the-terraform-registry-is-available-again}
 
-### AVM Terraform modules
+You can now switch back to the Terraform Registry. Keep the module block name unchanged, set `source` to the registry address, and set `version` to the exact release you used from Git. Run `terraform init`, then review `terraform plan` before applying changes.
 
-The HCP Terraform outage stops new AVM Terraform module versions from being published to the [Terraform Registry](https://registry.terraform.io/namespaces/Azure).
-
-We are still reviewing and merging changes, and creating new Git tags and GitHub releases in the AVM Terraform module repositories. These new versions are available from GitHub, but not yet from the Terraform Registry.
-
-When the Terraform Registry can accept new versions, we will make sure all AVM Terraform module releases published during the outage are available from the registry.
-
-### AVM Bicep modules
-
-This issue only affects AVM Terraform modules. AVM Bicep modules are **not** affected. They are published to the Microsoft Container Registry (MCR), and you can continue to use them as normal.
-
-## What to do if you need a new AVM Terraform module version now
-
-If you need an AVM Terraform module version that is available as a GitHub release, but is not yet available from the Terraform Registry, you can change the module `source` to reference the module's GitHub repository directly.
-
-We recommend that you pin the `source` to the full commit SHA of the release, not only to the tag. A commit SHA cannot change, so you always get the exact code you reviewed.
-
-### Before you change the source
-
-Changing the `source` from the Terraform Registry to Git is not a breaking change by itself. Keep these points in mind:
-
-- **Your state is not affected.** Terraform tracks resources by the module address, for example `module.storage_account`, not by the `source`. If you keep the same module block name and the same module version, `terraform plan` shows no changes.
-- **Run `terraform init` after you change the `source`.** Terraform must download the module from the new source.
-- **Remove the `version` argument.** The `version` argument is only supported for modules from a registry. See [Module Sources - Generic Git Repository](https://developer.hashicorp.com/terraform/language/modules/sources#generic-git-repository) for more details.
-- **Make sure Git and GitHub are reachable.** The machine that runs Terraform needs the `git` client and HTTPS access to `github.com`.
-- **Check the release notes before you move to a newer version.** A newer module version can contain breaking changes, whatever the `source`.
-
-### Example
-
-The example below uses the [AVM Storage Account module](https://github.com/Azure/terraform-azurerm-avm-res-storage-storageaccount). The version and commit SHA are for illustration only. Replace them with the release that you need.
-
-Your current module block, using the Terraform Registry, looks similar to this:
+For example, if you pinned the [AVM Storage Account module](https://github.com/Azure/terraform-azurerm-avm-res-storage-storageaccount) to the commit for `v0.11.0`, use this registry source and version:
 
 ```terraform
 module "storage_account" {
@@ -67,7 +37,53 @@ module "storage_account" {
 }
 ```
 
-To use the GitHub repository instead, pinned to the commit SHA of the release (recommended):
+## Summary
+
+HashiCorp suspended HCP Terraform after identifying unauthorized access.
+
+## Impact on AVM
+
+### AVM Terraform modules
+
+During the outage, the AVM team continued to tag and release modules on GitHub but could not publish them to the Terraform Registry. If you kept your registry source, you do not need to change it.
+
+### AVM Bicep modules
+
+The outage did **not** affect AVM Bicep modules. They use the Microsoft Container Registry (MCR).
+
+## Previous outage guidance: Use a Git source {#what-to-do-if-you-need-a-new-avm-terraform-module-version-now}
+
+{{% notice style="info" title="Git source is optional" %}}
+
+The [recovery update](#recovery-update-15-december-2026) supersedes this outage guidance. You no longer need a Git source to get the delayed versions. The guidance below still applies if you choose to use a Git source.
+
+{{% /notice %}}
+
+During the outage, you could use the module's GitHub repository as the `source` for versions not yet available from the Terraform Registry.
+
+If you use a Git source, pin it to the full commit SHA for the release. A full commit SHA identifies the exact commit you reviewed, while a tag can move to a different commit.
+
+### Before you change the source
+
+Changing the `source` from the Terraform Registry to Git does not by itself change the module address. Keep these points in mind:
+
+- **Keep the module address unchanged.** Terraform tracks resources by their addresses, which include the module address, for example `module.storage_account`. To limit the change to the source, keep the module block name, module version, and inputs unchanged.
+- **Run `terraform init` after you change the `source`.** Terraform must download the module from the new source. Review `terraform plan` before applying changes.
+- **Remove the `version` argument.** The `version` argument is only supported for modules from a registry. See [Module Sources - Generic Git Repository](https://developer.hashicorp.com/terraform/language/modules/sources#generic-git-repository) for more details.
+- **Make sure Git and GitHub are reachable.** The machine that runs Terraform needs the `git` client and HTTPS access to `github.com`.
+- **Check the release notes before you move to a newer version.** A newer module version can contain breaking changes, whatever the `source`.
+
+### Example
+
+{{% notice style="info" title="Git source examples for reference" %}}
+
+Use these examples only if you choose to use a Git source. To use the Terraform Registry instead, see the [registry example](#when-the-terraform-registry-is-available-again).
+
+{{% /notice %}}
+
+These examples use `v0.11.0` of the [AVM Storage Account module](https://github.com/Azure/terraform-azurerm-avm-res-storage-storageaccount). Replace the commit SHA or tag with the release you need.
+
+To use the GitHub repository pinned to the full commit SHA (recommended for Git sources):
 
 ```terraform
 module "storage_account" {
@@ -78,7 +94,7 @@ module "storage_account" {
 }
 ```
 
-Alternatively, you can pin to the release tag. This is less secure than a commit SHA, because a tag can be moved to a different commit:
+You can also pin to the release tag. A tag can move to a different commit:
 
 ```terraform
 module "storage_account" {
@@ -101,13 +117,7 @@ Use one of these methods:
 
     If the output has a line ending in `^{}`, use the SHA from that line. Otherwise, use the SHA from the only line.
 
-### When the Terraform Registry is available again
-
-When the version you need is available from the Terraform Registry, change the `source` back to the registry address and add the `version` argument again.
-
 ## Where to get help
 
 - For questions about a specific AVM Terraform module, raise an issue in the GitHub repository of that module.
-- For questions about HCP Terraform or the Terraform Registry, follow the [HashiCorp status page](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W) and the [HCSEC-2026-64 security bulletin](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844).
-
-We will update this page as the situation changes.
+- For questions about HCP Terraform, follow the customer guidance in HashiCorp's [security bulletin](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844).
