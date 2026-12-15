@@ -162,7 +162,7 @@
             "status": "available",
             "currentVersion": "0.13.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 37910
+            "downloads": 38341
           }
         }
       ]
@@ -778,7 +778,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 223817
+            "downloads": 228282
           }
         }
       ]
@@ -2725,7 +2725,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 33
+            "downloads": 41
           }
         }
       ]
@@ -2805,7 +2805,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 822222
+            "downloads": 838448
           }
         }
       ]
@@ -2926,7 +2926,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-05",
-            "downloads": 136658
+            "downloads": 142649
           }
         }
       ]
@@ -3006,7 +3006,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-03",
-            "downloads": 539026
+            "downloads": 556608
           }
         }
       ]
@@ -3615,7 +3615,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 194101
+            "downloads": 196792
           }
         }
       ]
@@ -4146,7 +4146,7 @@
             "status": "available",
             "currentVersion": "0.3.2",
             "firstPublishedIn": "2024-01",
-            "downloads": 776211
+            "downloads": 790314
           }
         }
       ]
@@ -4231,7 +4231,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 97459
+            "downloads": 98474
           }
         }
       ]
@@ -4890,7 +4890,7 @@
             "status": "available",
             "currentVersion": "2.0.2",
             "firstPublishedIn": "2024-08",
-            "downloads": 9561
+            "downloads": 9580
           }
         }
       ]
@@ -5106,7 +5106,7 @@
             "status": "available",
             "currentVersion": "2.0.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 21469
+            "downloads": 21495
           }
         }
       ]
@@ -5360,7 +5360,7 @@
             "status": "available",
             "currentVersion": "2.1.1",
             "firstPublishedIn": "2024-08",
-            "downloads": 17578
+            "downloads": 17749
           }
         }
       ]
@@ -5440,7 +5440,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 3705
+            "downloads": 3955
           }
         }
       ]
@@ -5514,7 +5514,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2026-01",
-            "downloads": 20426
+            "downloads": 20922
           }
         }
       ]
@@ -5603,7 +5603,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 577786
+            "downloads": 591799
           }
         }
       ]
@@ -5869,7 +5869,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 99619
+            "downloads": 103254
           }
         }
       ]
@@ -6044,9 +6044,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cdn-profile",
           "registry": {
             "status": "available",
-            "currentVersion": "0.3.0",
+            "currentVersion": "0.3.1",
             "firstPublishedIn": "2024-07",
-            "downloads": 122937
+            "downloads": 126657
           }
         }
       ]
@@ -6582,7 +6582,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 4153
+            "downloads": 4251
           }
         }
       ]
@@ -6736,9 +6736,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account",
           "registry": {
             "status": "available",
-            "currentVersion": "0.14.0",
+            "currentVersion": "0.15.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1224858
+            "downloads": 1235335
           }
         }
       ]
@@ -6815,10 +6815,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.30698d6",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0/submodules/deployment",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.15.0/submodules/deployment",
           "registry": {
             "status": "available",
-            "currentVersion": "0.14.0",
+            "currentVersion": "0.15.0",
             "firstPublishedIn": "2026-06",
             "downloads": null
           }
@@ -6901,11 +6901,47 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.29d7355",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0/submodules/project-connection",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.15.0/submodules/project-connection",
           "registry": {
             "status": "available",
-            "currentVersion": "0.14.0",
+            "currentVersion": "0.15.0",
             "firstPublishedIn": "2026-11",
+            "downloads": null
+          }
+        },
+        {
+          "ecosystem": "terraform",
+          "moduleType": "resource",
+          "moduleStatus": "Available",
+          "moduleName": "avm-res-cognitiveservices-account//modules/project-connection-name-preserving",
+          "modulePath": "modules/project-connection-name-preserving",
+          "repository": "Azure/terraform-azurerm-avm-res-cognitiveservices-account",
+          "repoURL": "https://github.com/Azure/terraform-azurerm-avm-res-cognitiveservices-account/tree/HEAD/modules/project-connection-name-preserving",
+          "parentModule": ".",
+          "familyModule": ".",
+          "provider": "azurerm",
+          "canonicalType": "Microsoft.CognitiveServices/accounts/projects/connections",
+          "providerNamespace": "Microsoft.CognitiveServices",
+          "resourceType": "accounts/projects/connections",
+          "metadataSource": "metadata",
+          "moduleDisplayName": "Cognitive Services Project Connection (Name Preserving)",
+          "moduleDescription": "Creates one project connection while retaining its existing name on updates.",
+          "alternativeNames": [],
+          "comments": "",
+          "owners": [
+            {
+              "handle": "segraef",
+              "type": "user",
+              "displayName": "Sebastian Gräf"
+            }
+          ],
+          "telemetryIdPrefix": "46d3xtrf.res.a3de0fa",
+          "alternativeTelemetryIdPrefixes": [],
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.15.0/submodules/project-connection-name-preserving",
+          "registry": {
+            "status": "available",
+            "currentVersion": "0.15.0",
+            "firstPublishedIn": "2026-12",
             "downloads": null
           }
         }
@@ -6942,10 +6978,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.174e41e",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0/submodules/rai_policy",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.15.0/submodules/rai_policy",
           "registry": {
             "status": "available",
-            "currentVersion": "0.14.0",
+            "currentVersion": "0.15.0",
             "firstPublishedIn": "2026-06",
             "downloads": null
           }
@@ -7070,7 +7106,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-06",
-            "downloads": 22765
+            "downloads": 23003
           }
         }
       ]
@@ -7310,7 +7346,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-08",
-            "downloads": 1192
+            "downloads": 1213
           }
         }
       ]
@@ -7436,7 +7472,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 57787
+            "downloads": 58825
           }
         }
       ]
@@ -7516,7 +7552,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 31678
+            "downloads": 32614
           }
         }
       ]
@@ -7596,7 +7632,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-12",
-            "downloads": 121140
+            "downloads": 122754
           }
         }
       ]
@@ -7723,7 +7759,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 2400
+            "downloads": 2410
           }
         }
       ]
@@ -7871,7 +7907,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 10867
+            "downloads": 10997
           }
         }
       ]
@@ -7951,7 +7987,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-12",
-            "downloads": 9272
+            "downloads": 9413
           }
         }
       ]
@@ -8045,7 +8081,7 @@
             "status": "available",
             "currentVersion": "0.11.4",
             "firstPublishedIn": "2024-02",
-            "downloads": 180732
+            "downloads": 182640
           }
         }
       ]
@@ -8182,9 +8218,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine",
           "registry": {
             "status": "available",
-            "currentVersion": "0.22.1",
+            "currentVersion": "0.22.2",
             "firstPublishedIn": "2024-02",
-            "downloads": 4456800
+            "downloads": 4512034
           }
         }
       ]
@@ -8268,10 +8304,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.0d93b7f",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.1/submodules/extension",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.2/submodules/extension",
           "registry": {
             "status": "available",
-            "currentVersion": "0.22.1",
+            "currentVersion": "0.22.2",
             "firstPublishedIn": "2025-04",
             "downloads": null
           }
@@ -8311,10 +8347,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.a97fd75",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.1/submodules/run-command",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.2/submodules/run-command",
           "registry": {
             "status": "available",
-            "currentVersion": "0.22.1",
+            "currentVersion": "0.22.2",
             "firstPublishedIn": "2025-04",
             "downloads": null
           }
@@ -8592,7 +8628,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 20239
+            "downloads": 20720
           }
         }
       ]
@@ -8672,7 +8708,7 @@
             "status": "available",
             "currentVersion": "0.9.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1133940
+            "downloads": 1156468
           }
         }
       ]
@@ -9213,9 +9249,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster",
           "registry": {
             "status": "available",
-            "currentVersion": "0.9.0",
+            "currentVersion": "0.10.0",
             "firstPublishedIn": "2025-10",
-            "downloads": 1034519
+            "downloads": 1069857
           }
         }
       ]
@@ -9295,10 +9331,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.898fcb3",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.9.0/submodules/agentpool",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.11.0/submodules/agentpool",
           "registry": {
             "status": "available",
-            "currentVersion": "0.9.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2026-01",
             "downloads": null
           }
@@ -9380,10 +9416,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.8811f95",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.9.0/submodules/maintenanceconfiguration",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.11.0/submodules/maintenanceconfiguration",
           "registry": {
             "status": "available",
-            "currentVersion": "0.9.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -9426,10 +9462,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.34bb516",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.9.0/submodules/namespace",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.11.0/submodules/namespace",
           "registry": {
             "status": "available",
-            "currentVersion": "0.9.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2026-01",
             "downloads": null
           }
@@ -9511,7 +9547,7 @@
             "status": "available",
             "currentVersion": "0.1.9",
             "firstPublishedIn": "2024-09",
-            "downloads": 129377
+            "downloads": 130794
           }
         }
       ]
@@ -9806,7 +9842,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 939195
+            "downloads": 969546
           }
         }
       ]
@@ -10132,7 +10168,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 102
+            "downloads": 190
           }
         }
       ]
@@ -10247,7 +10283,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 131001
+            "downloads": 133021
           }
         }
       ]
@@ -10499,7 +10535,7 @@
             "status": "available",
             "currentVersion": "2.1.0",
             "firstPublishedIn": "2025-05",
-            "downloads": 105098
+            "downloads": 107586
           }
         }
       ]
@@ -10665,7 +10701,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 2424
+            "downloads": 2463
           }
         }
       ]
@@ -10750,7 +10786,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-09",
-            "downloads": 4915
+            "downloads": 5159
           }
         }
       ]
@@ -10830,7 +10866,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-03",
-            "downloads": 146901
+            "downloads": 148933
           }
         }
       ]
@@ -10915,7 +10951,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 127265
+            "downloads": 128233
           }
         }
       ]
@@ -11048,7 +11084,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 118023
+            "downloads": 118930
           }
         }
       ]
@@ -11133,7 +11169,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 74559
+            "downloads": 75178
           }
         }
       ]
@@ -11218,7 +11254,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 122111
+            "downloads": 123050
           }
         }
       ]
@@ -11298,7 +11334,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 28106
+            "downloads": 28883
           }
         }
       ]
@@ -12000,7 +12036,7 @@
             "status": "available",
             "currentVersion": "0.3.2",
             "firstPublishedIn": "2024-08",
-            "downloads": 253055
+            "downloads": 257751
           }
         }
       ]
@@ -12657,7 +12693,7 @@
             "status": "available",
             "currentVersion": "0.13.0",
             "firstPublishedIn": "2025-05",
-            "downloads": 600392
+            "downloads": 611741
           }
         }
       ]
@@ -13339,7 +13375,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-08",
-            "downloads": 38328
+            "downloads": 38929
           }
         }
       ]
@@ -13797,7 +13833,7 @@
             "status": "available",
             "currentVersion": "3.1.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 7032
+            "downloads": 7060
           }
         }
       ]
@@ -14120,7 +14156,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-01",
-            "downloads": 2285
+            "downloads": 2335
           }
         }
       ]
@@ -14401,7 +14437,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 3201
+            "downloads": 3292
           }
         }
       ]
@@ -15164,7 +15200,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-12",
-            "downloads": 16228
+            "downloads": 17007
           }
         }
       ]
@@ -15329,7 +15365,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 204961
+            "downloads": 217379
           }
         }
       ]
@@ -15702,7 +15738,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-08",
-            "downloads": 3979
+            "downloads": 4226
           }
         }
       ]
@@ -15743,7 +15779,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-11",
-            "downloads": 3439
+            "downloads": 3765
           }
         }
       ]
@@ -16456,7 +16492,7 @@
             "status": "available",
             "currentVersion": "2.0.5",
             "firstPublishedIn": "2024-08",
-            "downloads": 18494
+            "downloads": 18523
           }
         }
       ]
@@ -16541,7 +16577,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 18239
+            "downloads": 20726
           }
         }
       ]
@@ -16621,7 +16657,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 7081
+            "downloads": 8111
           }
         }
       ]
@@ -16701,7 +16737,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 130801
+            "downloads": 132324
           }
         }
       ]
@@ -16781,7 +16817,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 869451
+            "downloads": 889985
           }
         }
       ]
@@ -16904,7 +16940,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 49873
+            "downloads": 55345
           }
         }
       ]
@@ -16986,7 +17022,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-04",
-            "downloads": 48868
+            "downloads": 55123
           }
         }
       ]
@@ -17150,7 +17186,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 1131
+            "downloads": 2446
           }
         }
       ]
@@ -17551,7 +17587,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-07",
-            "downloads": 4752
+            "downloads": 5137
           }
         }
       ]
@@ -17629,7 +17665,7 @@
             "status": "available",
             "currentVersion": "0.13.2",
             "firstPublishedIn": "2023-09",
-            "downloads": 5983534
+            "downloads": 6098475
           }
         }
       ]
@@ -18214,7 +18250,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-04",
-            "downloads": 4720
+            "downloads": 4786
           }
         }
       ]
@@ -18897,7 +18933,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 57170
+            "downloads": 57872
           }
         }
       ]
@@ -19029,7 +19065,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 112201
+            "downloads": 113220
           }
         }
       ]
@@ -19302,7 +19338,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 37832
+            "downloads": 38282
           }
         }
       ]
@@ -19386,7 +19422,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 4054551
+            "downloads": 4128958
           }
         }
       ]
@@ -19663,7 +19699,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-10",
-            "downloads": 389
+            "downloads": 395
           }
         }
       ]
@@ -20110,7 +20146,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 8790
+            "downloads": 8953
           }
         }
       ]
@@ -20633,7 +20669,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-02",
-            "downloads": 243174
+            "downloads": 248194
           }
         }
       ]
@@ -20763,7 +20799,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 541761
+            "downloads": 551707
           }
         }
       ]
@@ -20847,7 +20883,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 68568
+            "downloads": 69367
           }
         }
       ]
@@ -20931,7 +20967,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 767459
+            "downloads": 779735
           }
         }
       ]
@@ -21009,9 +21045,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-network-bastionhost",
           "registry": {
             "status": "available",
-            "currentVersion": "0.10.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 831279
+            "downloads": 848806
           }
         }
       ]
@@ -21091,7 +21127,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 16108
+            "downloads": 16256
           }
         }
       ]
@@ -21176,7 +21212,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2023-11",
-            "downloads": 512646
+            "downloads": 521728
           }
         }
       ]
@@ -21459,7 +21495,7 @@
             "status": "available",
             "currentVersion": "0.9.0",
             "firstPublishedIn": "2024-04",
-            "downloads": 716090
+            "downloads": 728906
           }
         }
       ]
@@ -21625,7 +21661,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 317636
+            "downloads": 325669
           }
         }
       ]
@@ -22230,7 +22266,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 69536
+            "downloads": 70306
           }
         }
       ]
@@ -22400,7 +22436,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 1111719
+            "downloads": 1130673
           }
         }
       ]
@@ -22560,7 +22596,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 20175
+            "downloads": 20759
           }
         }
       ]
@@ -22671,7 +22707,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 50261
+            "downloads": 51695
           }
         }
       ]
@@ -22754,7 +22790,7 @@
             "status": "available",
             "currentVersion": "0.6.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 870644
+            "downloads": 884110
           }
         }
       ]
@@ -23000,7 +23036,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 5797
+            "downloads": 6025
           }
         }
       ]
@@ -23082,7 +23118,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2023-12",
-            "downloads": 1432706
+            "downloads": 1478558
           }
         }
       ]
@@ -23166,7 +23202,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 22253
+            "downloads": 23151
           }
         }
       ]
@@ -23240,7 +23276,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-01",
-            "downloads": 16928
+            "downloads": 17395
           }
         }
       ]
@@ -23877,7 +23913,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 5344542
+            "downloads": 5432796
           }
         }
       ]
@@ -23951,7 +23987,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-04",
-            "downloads": 7710
+            "downloads": 8010
           }
         }
       ]
@@ -24302,7 +24338,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 109078
+            "downloads": 110248
           }
         }
       ]
@@ -24511,7 +24547,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-03",
-            "downloads": 1896128
+            "downloads": 1942086
           }
         }
       ]
@@ -25311,7 +25347,7 @@
             "status": "available",
             "currentVersion": "0.3.1",
             "firstPublishedIn": "2024-09",
-            "downloads": 934086
+            "downloads": 948993
           }
         }
       ]
@@ -25554,7 +25590,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1307679
+            "downloads": 1338333
           }
         }
       ]
@@ -25636,7 +25672,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 28948
+            "downloads": 29699
           }
         }
       ]
@@ -25720,7 +25756,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 1783738
+            "downloads": 1819901
           }
         }
       ]
@@ -25917,7 +25953,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 16639
+            "downloads": 16892
           }
         }
       ]
@@ -26468,7 +26504,7 @@
             "status": "available",
             "currentVersion": "0.23.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 9374935
+            "downloads": 9549876
           }
         }
       ]
@@ -27016,10 +27052,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.600a18b",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-operationalinsights-workspace/azurerm/0.7.0/submodules/query_packs",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-operationalinsights-workspace/azurerm/0.8.0/submodules/query_packs",
           "registry": {
             "status": "available",
-            "currentVersion": "0.7.0",
+            "currentVersion": "0.8.0",
             "firstPublishedIn": "2025-12",
             "downloads": null
           }
@@ -27099,9 +27135,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-operationalinsights-workspace",
           "registry": {
             "status": "available",
-            "currentVersion": "0.7.0",
+            "currentVersion": "0.8.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1828799
+            "downloads": 1866901
           }
         }
       ]
@@ -27507,10 +27543,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.705823a",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-operationalinsights-workspace/azurerm/0.7.0/submodules/log_analytics_solution",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-operationalinsights-workspace/azurerm/0.8.0/submodules/log_analytics_solution",
           "registry": {
             "status": "available",
-            "currentVersion": "0.7.0",
+            "currentVersion": "0.8.0",
             "firstPublishedIn": "2024-06",
             "downloads": null
           }
@@ -27592,7 +27628,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 11947
+            "downloads": 12164
           }
         }
       ]
@@ -27746,7 +27782,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 26
+            "downloads": 39
           }
         }
       ]
@@ -27826,7 +27862,7 @@
             "status": "available",
             "currentVersion": "1.4.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 249040
+            "downloads": 253304
           }
         }
       ]
@@ -27903,10 +27939,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.bc45a4c",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.1/submodules/backup",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.2/submodules/backup",
           "registry": {
             "status": "available",
-            "currentVersion": "0.22.1",
+            "currentVersion": "0.22.2",
             "firstPublishedIn": "2026-11",
             "downloads": null
           }
@@ -28513,7 +28549,7 @@
             "status": "available",
             "currentVersion": "0.0.4",
             "firstPublishedIn": "2025-10",
-            "downloads": 23633
+            "downloads": 24004
           }
         }
       ]
@@ -28634,7 +28670,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-01",
-            "downloads": 7877
+            "downloads": 8097
           }
         }
       ]
@@ -29120,7 +29156,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 1271
+            "downloads": 1297
           }
         }
       ]
@@ -29282,7 +29318,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 4279021
+            "downloads": 4357114
           }
         }
       ]
@@ -29399,7 +29435,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 268398
+            "downloads": 273015
           }
         }
       ]
@@ -29639,7 +29675,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 430097
+            "downloads": 437130
           }
         }
       ]
@@ -30266,7 +30302,7 @@
             "status": "available",
             "currentVersion": "1.1.0",
             "firstPublishedIn": "2026-06",
-            "downloads": 3955
+            "downloads": 4187
           }
         }
       ]
@@ -30549,7 +30585,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 354
+            "downloads": 415
           }
         }
       ]
@@ -30727,7 +30763,7 @@
             "status": "available",
             "currentVersion": "0.3.3",
             "firstPublishedIn": "2026-02",
-            "downloads": 106274
+            "downloads": 107774
           }
         }
       ]
@@ -31122,7 +31158,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 754757
+            "downloads": 778061
           }
         }
       ]
@@ -31794,7 +31830,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 37044
+            "downloads": 37955
           }
         }
       ]
@@ -31872,9 +31908,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2024-11",
-            "downloads": 6262800
+            "downloads": 6401541
           }
         }
       ]
@@ -31949,10 +31985,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.15d4019",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/blob_service",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/blob_service",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -31985,10 +32021,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.1b465c1",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/static_website",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/static_website",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32065,10 +32101,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.551a930",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/container",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/container",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32101,10 +32137,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.37705a8",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/data_lake_filesystem",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/data_lake_filesystem",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32224,10 +32260,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.a8c871e",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/file_service",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/file_service",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32304,10 +32340,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.c057073",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/share",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/share",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32384,10 +32420,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.4316e0f",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/local_user",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/local_user",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32464,10 +32500,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.d924c24",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/management_policy",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/management_policy",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32625,10 +32661,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.daf0fd4",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/queue_service",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/queue_service",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32705,10 +32741,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.9cc9971",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/queue",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/queue",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32785,10 +32821,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.5b7c96a",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/table_service",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/table_service",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -32865,10 +32901,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.42f1f49",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/table",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/table",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -33030,7 +33066,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-05",
-            "downloads": 2018
+            "downloads": 2168
           }
         }
       ]
@@ -33362,7 +33398,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-05",
-            "downloads": 271
+            "downloads": 356
           }
         }
       ]
@@ -33497,7 +33533,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-11",
-            "downloads": 6759
+            "downloads": 7000
           }
         }
       ]
@@ -33586,7 +33622,7 @@
             "status": "available",
             "currentVersion": "2.1.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 14277
+            "downloads": 14616
           }
         }
       ]
@@ -33846,7 +33882,7 @@
             "status": "available",
             "currentVersion": "2.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 700302
+            "downloads": 714799
           }
         }
       ]
@@ -33941,7 +33977,7 @@
             "status": "available",
             "currentVersion": "0.25.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 948919
+            "downloads": 968849
           }
         },
         {
@@ -35139,7 +35175,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 127951
+            "downloads": 130883
           }
         }
       ]
@@ -35355,7 +35391,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 5554
+            "downloads": 5644
           }
         }
       ]
@@ -35401,7 +35437,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 4125
+            "downloads": 4171
           }
         }
       ]
@@ -35479,9 +35515,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 218
+            "downloads": 236
           }
         }
       ]
@@ -35517,10 +35553,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.a8b05ee",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/application_gateway",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/application_gateway",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35558,10 +35594,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.c864f0e",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/container_apps_environment",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/container_apps_environment",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35599,10 +35635,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.23dbf7c",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/front_door",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/front_door",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35640,10 +35676,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.7ae67c4",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/linux_vm",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/linux_vm",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35681,10 +35717,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.e041877",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/naming",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/naming",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35722,10 +35758,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.579793f",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/sample_application",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/sample_application",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35763,10 +35799,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.d3e299d",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/spoke",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/spoke",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35804,10 +35840,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.1f2846d",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/supporting_services",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/supporting_services",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35845,10 +35881,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.9dabef2",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.2.0/submodules/windows_vm",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-aca-lza-hosting-environment/azurerm/0.4.0/submodules/windows_vm",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.4.0",
             "firstPublishedIn": "2026-02",
             "downloads": null
           }
@@ -35940,7 +35976,7 @@
             "status": "available",
             "currentVersion": "0.14.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 273304
+            "downloads": 277482
           }
         }
       ]
@@ -36076,7 +36112,7 @@
             "status": "available",
             "currentVersion": "0.5.3",
             "firstPublishedIn": "2025-09",
-            "downloads": 9059
+            "downloads": 9110
           }
         }
       ]
@@ -36241,7 +36277,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 2244
+            "downloads": 2253
           }
         }
       ]
@@ -36282,7 +36318,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 1583
+            "downloads": 1591
           }
         }
       ]
@@ -36323,7 +36359,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 1567
+            "downloads": 1580
           }
         }
       ]
@@ -36364,7 +36400,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 15333
+            "downloads": 15591
           }
         }
       ]
@@ -36412,7 +36448,7 @@
             "status": "available",
             "currentVersion": "0.24.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 708979
+            "downloads": 721672
           }
         }
       ]
@@ -36458,7 +36494,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-07",
-            "downloads": 148
+            "downloads": 160
           }
         }
       ]
@@ -36504,7 +36540,7 @@
             "status": "available",
             "currentVersion": "0.1.1",
             "firstPublishedIn": "2026-07",
-            "downloads": 201
+            "downloads": 314
           }
         }
       ]
@@ -36587,7 +36623,7 @@
             "status": "available",
             "currentVersion": "0.18.6",
             "firstPublishedIn": "2025-10",
-            "downloads": 400610
+            "downloads": 408469
           }
         }
       ]
@@ -36777,9 +36813,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 353661
+            "downloads": 359484
           }
         }
       ]
@@ -36822,10 +36858,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.df3101b",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/expressroute-gateway",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/expressroute-gateway",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -36870,10 +36906,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.a2f64a7",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/expressroute-gateway-connection",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/expressroute-gateway-connection",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -36918,10 +36954,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.afa54f2",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/firewall",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/firewall",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -36966,10 +37002,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.e712416",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/firewall-customer-ip",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/firewall-customer-ip",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2026-10",
             "downloads": null
           }
@@ -37014,10 +37050,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.fa2e359",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/route-map",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/route-map",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2026-06",
             "downloads": null
           }
@@ -37062,10 +37098,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.b0c7d88",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/site-to-site-gateway",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/site-to-site-gateway",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -37110,10 +37146,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.bcbef17",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/site-to-site-gateway-connection",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/site-to-site-gateway-connection",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -37158,10 +37194,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.a8a3c3c",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/site-to-site-vpn-site",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/site-to-site-vpn-site",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -37206,10 +37242,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.17b09f8",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/virtual-hub",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/virtual-hub",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -37254,10 +37290,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.2480870",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/virtual-network-connection",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/virtual-network-connection",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -37302,10 +37338,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.9ffe7da",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2/submodules/virtual-wan",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.19.0/submodules/virtual-wan",
           "registry": {
             "status": "available",
-            "currentVersion": "0.18.2",
+            "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -37392,7 +37428,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2023-12",
-            "downloads": 517986
+            "downloads": 527310
           }
         }
       ]
@@ -37678,9 +37714,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-app-service-landing-zone",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.4",
+            "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-03",
-            "downloads": 122
+            "downloads": 135
           }
         }
       ]
@@ -37716,10 +37752,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.ptn.e7e9296",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-app-service-landing-zone/azure/0.2.4/submodules/naming",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-app-service-landing-zone/azure/0.3.0/submodules/naming",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.4",
+            "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-03",
             "downloads": null
           }
@@ -38100,7 +38136,7 @@
             "status": "available",
             "currentVersion": "0.2.2",
             "firstPublishedIn": "2024-09",
-            "downloads": 18557
+            "downloads": 19049
           }
         }
       ]
@@ -38385,7 +38421,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 14563
+            "downloads": 14716
           }
         }
       ]
@@ -38461,7 +38497,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 9779
+            "downloads": 9838
           }
         }
       ]
@@ -39125,7 +39161,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 6455
+            "downloads": 6486
           }
         }
       ]
@@ -39166,7 +39202,7 @@
             "status": "available",
             "currentVersion": "3.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 4943
+            "downloads": 4951
           }
         }
       ]
@@ -39359,7 +39395,7 @@
             "status": "available",
             "currentVersion": "0.1.2",
             "firstPublishedIn": "2026-03",
-            "downloads": 141
+            "downloads": 145
           }
         }
       ]
@@ -39400,7 +39436,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 22
+            "downloads": 27
           }
         }
       ]
@@ -39741,7 +39777,7 @@
             "status": "available",
             "currentVersion": "0.6.2",
             "firstPublishedIn": "2024-08",
-            "downloads": 32797
+            "downloads": 33332
           }
         }
       ]
@@ -39946,7 +39982,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-11",
-            "downloads": 9024
+            "downloads": 9265
           }
         }
       ]
@@ -39985,9 +40021,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-example-repo",
           "registry": {
             "status": "available",
-            "currentVersion": "0.1.3",
+            "currentVersion": "0.1.4",
             "firstPublishedIn": "2026-09",
-            "downloads": 131
+            "downloads": 142
           }
         }
       ]
@@ -40111,7 +40147,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 3988
+            "downloads": 4018
           }
         }
       ]
@@ -40195,7 +40231,7 @@
             "status": "available",
             "currentVersion": "1.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 5440
+            "downloads": 5447
           }
         }
       ]
@@ -40236,7 +40272,7 @@
             "status": "available",
             "currentVersion": "1.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 5376
+            "downloads": 5382
           }
         }
       ]
@@ -40613,10 +40649,10 @@
           ],
           "telemetryIdPrefix": null,
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.9.0/submodules/alerting",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.11.0/submodules/alerting",
           "registry": {
             "status": "available",
-            "currentVersion": "0.9.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -40654,10 +40690,10 @@
           ],
           "telemetryIdPrefix": null,
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.9.0/submodules/monitoring",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.11.0/submodules/monitoring",
           "registry": {
             "status": "available",
-            "currentVersion": "0.9.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2025-10",
             "downloads": null
           }
@@ -40762,10 +40798,10 @@
           ],
           "telemetryIdPrefix": null,
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/diagnostic_setting",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/diagnostic_setting",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -40798,10 +40834,10 @@
           ],
           "telemetryIdPrefix": null,
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/private_endpoint",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/private_endpoint",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -40834,10 +40870,10 @@
           ],
           "telemetryIdPrefix": null,
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0/submodules/role_assignments",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.2/submodules/role_assignments",
           "registry": {
             "status": "available",
-            "currentVersion": "0.11.0",
+            "currentVersion": "0.11.2",
             "firstPublishedIn": "2026-05",
             "downloads": null
           }
@@ -40957,7 +40993,7 @@
             "status": "available",
             "currentVersion": "0.10.1",
             "firstPublishedIn": "2025-01",
-            "downloads": 9527827
+            "downloads": 9962939
           }
         }
       ]
@@ -41085,7 +41121,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-11",
-            "downloads": 721506
+            "downloads": 748193
           }
         }
       ]
@@ -41948,7 +41984,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 96891
+            "downloads": 99652
           }
         }
       ]
@@ -41989,7 +42025,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-09",
-            "downloads": 393596
+            "downloads": 421536
           }
         }
       ]
@@ -42032,7 +42068,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 353235
+            "downloads": 362294
           }
         }
       ]
@@ -42073,7 +42109,7 @@
             "status": "available",
             "currentVersion": "0.1.6",
             "firstPublishedIn": "2024-06",
-            "downloads": 14221
+            "downloads": 14315
           }
         }
       ]
@@ -42147,7 +42183,7 @@
             "status": "available",
             "currentVersion": "0.13.2",
             "firstPublishedIn": "2024-09",
-            "downloads": 164048
+            "downloads": 164429
           }
         }
       ]
@@ -42225,9 +42261,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-network-private-link-private-dns-zones",
           "registry": {
             "status": "available",
-            "currentVersion": "0.23.3",
+            "currentVersion": "0.24.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 607767
+            "downloads": 618295
           }
         }
       ]
@@ -42308,7 +42344,7 @@
             "status": "available",
             "currentVersion": "0.14.1",
             "firstPublishedIn": "2023-09",
-            "downloads": 293235
+            "downloads": 294381
           }
         }
       ]
@@ -42677,7 +42713,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 1065
+            "downloads": 1072
           }
         }
       ]
@@ -43031,7 +43067,7 @@
             "status": "available",
             "currentVersion": "0.15.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 5170486
+            "downloads": 5285466
           }
         }
       ]
@@ -43072,7 +43108,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-09",
-            "downloads": 999930
+            "downloads": 1034026
           }
         }
       ]
@@ -43651,7 +43687,7 @@
             "status": "available",
             "currentVersion": "0.4.2",
             "firstPublishedIn": "2024-12",
-            "downloads": 60361
+            "downloads": 61419
           }
         }
       ]
@@ -43735,7 +43771,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 122
+            "downloads": 152
           }
         }
       ]
@@ -43867,7 +43903,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 97
+            "downloads": 101
           }
         }
       ]
@@ -44085,7 +44121,7 @@
             "status": "available",
             "currentVersion": "0.0.3",
             "firstPublishedIn": "2026-05",
-            "downloads": 645
+            "downloads": 655
           }
         }
       ]
@@ -44120,7 +44156,7 @@
             "status": "available",
             "currentVersion": "0.10.3",
             "firstPublishedIn": "2024-02",
-            "downloads": 270887
+            "downloads": 273087
           }
         }
       ]
