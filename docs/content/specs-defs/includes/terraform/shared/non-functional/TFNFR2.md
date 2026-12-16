@@ -23,7 +23,7 @@ priority: 21020
 
 Terraform modules documentation **MUST** be automatically generated via [Terraform Docs](https://github.com/terraform-docs/terraform-docs).
 
-A file called `.terraform-docs.yml` **MUST** be present in the root of the module and have the following content:
+For modules in a standalone repository, a file called `.terraform-docs.yml` **MUST** be present in the root of the module and have the following content:
 
 {{< highlight lineNos="false" type="yaml" wrap="true" title="" >}}
   {{% include file="/static/includes/terraform-docs.yml" %}}
