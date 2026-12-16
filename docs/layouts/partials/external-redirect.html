@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>{{ .Title }} | Microsoft Learn</title>
+    <link rel="canonical" href="{{ .Params.redirectURL }}">
+    <script>
+      const fragments = {{ .Params.redirectFragments | default dict }};
+      const fragment = window.location.hash.slice(1);
+      const mapped = Object.prototype.hasOwnProperty.call(fragments, fragment);
+      const destination = new URL(mapped ? fragments[fragment] : {{ .Params.redirectURL }});
+      if (!mapped && !destination.hash) {
+        destination.hash = window.location.hash;
+      }
+      destination.search = window.location.search;
+      window.location.replace(destination.href);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url={{ .Params.redirectURL }}">
+    </noscript>
+  </head>
+  <body>
+    <p>This page has moved to <a href="{{ .Params.redirectURL }}">Microsoft Learn</a>.</p>
+  </body>
+</html>
