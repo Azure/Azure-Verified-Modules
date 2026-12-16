@@ -26,3 +26,4 @@ This section lists AVM's Terraform-specific contribution guidance.
 - [Advanced Topics & FAQ]({{% siteparam base %}}/contributing/terraform/advanced/) — custom subscriptions, OPA exceptions, TFLint overrides
 - [AVM TFLint Rules]({{% siteparam base %}}/contributing/terraform/tflint-rules/) — custom rules, their requirements, and supported overrides
 - [Repository Setup]({{% siteparam base %}}/contributing/terraform/repository-setup/) — requesting a new module repository
+- [Azure/avm Monorepo]({{% siteparam base %}}/contributing/terraform/monorepo/) — contribution, PR and release flow for modules in `Azure/avm`
