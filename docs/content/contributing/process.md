@@ -36,13 +36,14 @@ flowchart TD
         click CheckIndex "{{% siteparam base %}}/indexes/"
     CheckIndex -->IndexExistenceCheck{Is the module<br>in the index?}
     IndexExistenceCheck -->|No|A
-    IndexExistenceCheck -->|Yes|EndExistenceCheck(Review existing/proposed AVM module)
-    EndExistenceCheck -->OrphanedCheck{ Is the module<br>orphaned? }
-        click OrphanedCheck "{{% siteparam base %}}/specs/shared/module-lifecycle/#3-orphaned-modules"
-    OrphanedCheck -->|No|ContactOwner[Contact module owner,<br> via GitHub issues on the related <br>repo, to discuss enhancements/<br>bugs/opportunities to contribute etc.]
-    OrphanedCheck -->|Yes|OrphanOwnerYes(Locate the related issue <br> and comment on:<br> - A feature/enhancement suggestion <br> - Indicating you wish to become the owner)
-        click OrphanOwnerYes "{{% siteparam base %}}/specs/shared/module-lifecycle/#3-orphaned-modules"
-    OrphanOwnerYes -->B
+    IndexExistenceCheck -->|Yes|Existing{What do you want to do?}
+    Existing -->|Volunteer for a proposal|Volunteer[Comment on the open proposal]
+    Volunteer --> B
+    Existing -->|Adopt or co-own|Own[Submit a pull request to the root metadata.json]
+        click Own "{{% siteparam base %}}/contributing/module-metadata/#ownership-changes"
+    Existing -->|Report a module issue|Issue[Use the module repository]
+    Existing -->|Ask why there is no owner|Question[Use AVM Question/Feedback]
+        click Question "https://github.com/Azure/Azure-Verified-Modules/issues/new?template=1_question_feedback.yml"
     A[[ Create Module Proposal ]] -->|GitHub Issue/Form Submitted| B{ AVM Core Team<br>Triage }
         click A "https://aka.ms/avm/moduleproposal"
         click B "{{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#avm-core-team-triage-explained"

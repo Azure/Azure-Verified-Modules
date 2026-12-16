@@ -197,7 +197,7 @@ configuration:
                 > [!IMPORTANT]
                 > The AVM core team will review it and will try to find a module owner.
 
-      - description: 'ITA19 - Send automatic response to the issue author if they don''t want to be module owner but have a candidate in mind. Add the "Status: Owners Identified :metal:" label.'
+      - description: 'ITA19 - Keep the "Needs: Module Owner :mega:" label on proposals with a nomination but no volunteer.'
         if:
           - payloadType: Issues
           - isAction:
@@ -215,15 +215,15 @@ configuration:
                   _No response_
         then:
           - addLabel:
-              label: "Status: Owners Identified :metal:"
+              label: "Needs: Module Owner :mega:"
           - addReply:
               reply: |
-                **@${issueAuthor}, thanks for submitting this module proposal with a module owner in mind!**
+                **@${issueAuthor}, thanks for suggesting a module owner!**
+
+                The person you nominated can volunteer in a comment on this issue. Individual owners must be Microsoft full-time employees.
 
                 > [!IMPORTANT]
-                > **Please don't start the development just yet!**
-                >
-                > The AVM core team will review this module proposal and respond to you and/or the module owner first. Thank you!
+                > Please wait for the Azure Verified Modules core team to approve the proposal before starting development.
 
       - description: 'ITA23 - Remove the "Status: In PR" label from an issue when it''s closed.'
         if:

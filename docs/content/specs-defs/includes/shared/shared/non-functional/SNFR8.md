@@ -23,7 +23,7 @@ priority: 1100
 
 A module **MUST** have at least one owner recorded in the root `metadata.json` file's `owners` array. Record every approved owner using bare individual handles or qualified handles for approved existing teams; children inherit that ownership. Changes require approval from either metadata code-owner team through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/).
 
-Today this is only Microsoft FTEs, but everyone is welcome to contribute. The module just **MUST** be owned by a Microsoft FTE (today) so we can enforce and provide the long-term support required by this initiative.
+Every individual owner or co-owner **MUST** be a Microsoft full-time employee (FTE). An [approved Microsoft team]({{% siteparam base %}}/specs/shared/team-definitions/#module-owners) can be the sole owner. Anyone can contribute.
 
 {{% notice style="note" %}}
 

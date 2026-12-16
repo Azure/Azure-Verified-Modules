@@ -16,8 +16,7 @@ As such, **the following issues are to be filed in the BRM repository**:
 Do **NOT** file the following types of issues in the **BRM repository**, as they **MUST** be tracked in the **AVM repo**:
 
 - **\[[Module Proposal](https://aka.ms/AVM/ModuleProposal)]**: Proposals for new AVM modules.
-- **\[[Orphaned Module](https://aka.ms/AVM/OrphanedModule)]**: Indicate that a module is orphaned (has no owner).
-- **\[[Question/Feedback](https://aka.ms/AVM/QuestionFeedback)]**: Generic questions/requests related to the AVM site or documentation.
+- **\[[Question/Feedback](https://github.com/Azure/Azure-Verified-Modules/issues/new?template=1_question_feedback.yml)]**: Questions about why a module has no owner, the AVM site or documentation.
 
 {{% notice style="note" %}}
 Every module needs a module proposal to be created in the AVM repository.
@@ -60,7 +59,7 @@ If the issue was opened as a misplaced module proposal, mention the `@Azure/azur
 1. Check the Module issue:
     - Make sure the issue has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp; applied to it.
     - Use the AVM module indexes to locate the module and its root `metadata.json` for the full owner list. Make sure the owners are assigned/mentioned/informed. Submit corrections through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/).
-    - If the module is orphaned (has no owner), make sure there's an orphaned module issue in the AVM repository.
+    - For an orphaned module, keep the issue in this repository. Follow the [module support guidance]({{% siteparam base %}}/help-support/module-support/#orphaned-modules).
     - Make sure the module's details are captured correctly in the description - i.e., name, classification (resource/pattern), language (Bicep/Terraform), etc.
     - Make sure the issue is categorized using one of the following type labels:
       - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#A2EEEF;">Type: Feature Request ➕</mark>&nbsp;
@@ -82,7 +81,6 @@ If the issue was opened as a misplaced module proposal, mention the `@Azure/azur
       - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#D73A4A;color:white;">Type: Bug 🐛</mark>&nbsp;
       - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FFFF00;">Type: Security Bug 🔒</mark>&nbsp;
     - For module classification (resource/pattern): &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#D3D3D3;">Class: Resource Module 📦</mark>&nbsp; or &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#A9A9A9;">Class: Pattern Module 📦</mark>&nbsp;
-1. If the module is orphaned (has no owner), make sure the related Orphaned module issue (in the AVM repository) is associated to the PR in a comment, so the new owner can easily identify all related issues and PRs when taking ownership.
 1. Remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; label.
 
 {{% notice style="important" title="Give your PR a meaningful title" %}}

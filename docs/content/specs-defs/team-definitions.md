@@ -37,7 +37,7 @@ The team includes both technical and non-technical team members who are all Micr
 
 {{% notice style="important" %}}
 
-Today, module owners **MUST** be Microsoft FTEs. This is to ensure that within AVM the long-term support for each module can be upheld and honored.
+Individual owners and co-owners **MUST** be Microsoft full-time employees (FTEs). An approved Microsoft team can own a module without a named co-owner. A verified FTE on that team can [volunteer on its behalf]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#checking-owner-eligibility).
 
 {{% /notice %}}
 

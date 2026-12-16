@@ -361,7 +361,7 @@ Send automatic response to the issue author if they don't want to be module owne
 
 ### ITA19
 
-Send automatic response to the issue author if they don't want to be module owner but have a candidate in mind. Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; label.
+If the author nominates someone else, the proposal still needs a volunteer.
 
 **Trigger criteria:**
 
@@ -383,15 +383,16 @@ Send automatic response to the issue author if they don't want to be module owne
 
 **Action(s):**
 
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; label.
+- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark>&nbsp; label.
 - Add the below reply and explain the action(s).
 
   ```markdown
-  @${issueAuthor}, thanks for submitting this module proposal with a module owner in mind!
+  **@${issueAuthor}, thanks for suggesting a module owner!**
 
-  **Please don't start the development just yet!**
+  The person you nominated can volunteer in a comment on this issue. Individual owners must be Microsoft full-time employees.
 
-  The AVM core team will review this module proposal and respond to you and/or the module owner first. Thank you!
+  > [!IMPORTANT]
+  > Please wait for the Azure Verified Modules core team to approve the proposal before starting development.
   ```
 
 ---

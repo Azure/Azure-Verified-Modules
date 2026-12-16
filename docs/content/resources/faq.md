@@ -206,7 +206,7 @@ AVM modules are continuously being improved with the security and reliability re
 
 Every module **MUST** have an owner who is responsible for module development and maintenance. One owner can own one or multiple modules. An owner can develop modules alone or lead a team that will develop a module.
 
-Today, only Microsoft FTEs can be module owners. This is to ensure we can enforce and provide the long-term support required by this initiative.
+Only Microsoft full-time employees (FTEs) can be individual owners or co-owners. [Approved Microsoft teams]({{% siteparam base %}}/specs/shared/team-definitions/#module-owners) can also own modules.
 
 However, you can still contribute to AVM as a non-Microsoft FTE. For more details, see [how you can contribute to AVM without being a module owner]({{% siteparam base %}}/resources/faq/#how-can-i-contribute-to-avm-without-being-a-module-owner) below.
 
@@ -217,14 +217,14 @@ However, you can still contribute to AVM as a non-Microsoft FTE. For more detail
 Yes, you can contribute to a module without being its owner, but you'll still need a module owner whom you can collaborate with. For context, see the answer to [this question]({{% siteparam base %}}/resources/faq/#can-i-be-an-avm-module-owner-if-im-not-a-microsoft-fte).
 
 {{% notice style="tip" %}}
-If you're a Microsoft FTE, you should consider volunteering to be a module owner. You can propose a [new module](https://aka.ms/AVM/ModuleProposal), or look for [orphaned modules](https://aka.ms/AVM/OrphanedModules) and volunteer to be the owner for any of them.
+If you're a Microsoft FTE, you can volunteer on a [new module proposal](https://aka.ms/AVM/ModuleProposal) or [adopt an orphaned module]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module).
 {{% /notice %}}
 
 If you're not a Microsoft FTE or don't want to be a module owner, you can still contribute to AVM. You have multiple options:
 
 - You can propose a [new module](https://aka.ms/AVM/ModuleProposal) and provide as much context as possible under the "Module Details" section (e.g., why do you need the module, what's the business impact of not having it, etc.). The AVM core team will try to find a Microsoft FTE to be the module owner whom you can collaborate with.
 - You can contact the current owner of any existing module and offer to contribute to it. You can find the current owners of all AVM modules in the [module indexes]({{% siteparam base %}}/indexes/).
-- You can look for [orphaned modules](https://aka.ms/AVM/OrphanedModules) and use the comment section to indicate that you'd be interested in contributing to this module, once a new owner is found.
+- You can report [issues with orphaned modules]({{% siteparam base %}}/help-support/module-support/#orphaned-modules) in the normal module repository.
 
 Most external contributors submit pull requests from forks and do not need AVM repository access. Eligible Microsoft non-FTE contributors, including vendors, who need recurring upstream access can follow the [Bicep prerequisites]({{% siteparam base %}}/contributing/bicep/prerequisites/#upstream-contributor-access) or [Terraform prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/#upstream-contributor-access) to request the non-FTE access package. Access does not confer module ownership.
 
@@ -238,7 +238,7 @@ You can contribute to modules:
 
 1. Become an owner (preferred):
     - [Propose](https://aka.ms/ModuleProposal) and develop a new module (Bicep or Terraform) or pick up a module someone else proposed.
-    - Become the owner of an orphaned module (mainly Bicep) - look for "orphaned module" issues [here](https://github.com/Azure/Azure-Verified-Modules/issues?q=is%3Aopen+is%3Aissue+label%3A%22Status%3A+Module+Orphaned+%3Aeyes%3A%22) or see the "Orphaned" swimlane [here](https://github.com/orgs/Azure/projects/529/views/1?filterQuery=is%3Aissue+is%3Aopen+is%3Aissue+is%3Aopen+label%3A%22Status%3A+Module+Orphaned+%3Aeyes%3A%22)
+    - [Adopt an orphaned Bicep or Terraform module]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module).
 2. Become an administrative owner and work with other contributors or co-owners on developing and maintaining modules.
 3. Volunteer as a co-owner or module contributor to an existing module, and work along other contributors and the (administrative) module owner.
 4. You can submit a PR with a small proposed change without officially becoming a module owner or contributor.
@@ -260,22 +260,14 @@ You can find modules missing owners in the following places:
 1. [All new modules looking for owners](https://aka.ms/AVM/NeedsModuleOwner) or see the "Looking for owners" swimlane [here](https://aka.ms/AVM/NeedsModuleOwner/Project)
     - [New Bicep modules looking for owners](https://aka.ms/AVM/Bicep/NeedsModuleOwner) or see the "Looking for owners" swimlane [here](https://aka.ms/AVM/Bicep/NeedsModuleOwner/Project)
     - [New Terraform modules looking for owners](https://aka.ms/AVM/TF/NeedsModuleOwner) or see the "Looking for owners" swimlane [here](https://aka.ms/AVM/TF/NeedsModuleOwner/Project)
-2. [All Orphaned modules](https://aka.ms/AVM/OrphanedModules) or see the "Orphaned" swimlane [here](https://aka.ms/AVM/OrphanedModules/Project)
-    - [Orphaned Bicep modules](https://aka.ms/AVM/Bicep/OrphanedModules) or see the "Orphaned" swimlane [here](https://aka.ms/AVM/Bicep/OrphanedModules/Project)
-    - [Orphaned Terraform modules](https://aka.ms/AVM/TF/OrphanedModules) or see the "Orphaned" swimlane [here](https://aka.ms/AVM/TF/OrphanedModules/Project)
+2. Look for `Orphaned` in the [Bicep]({{% siteparam base %}}/indexes/bicep/) or [Terraform]({{% siteparam base %}}/indexes/terraform/) module indexes. If the index looks stale, [check the root metadata]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates).
 3. [All modules looking for contributors](https://aka.ms/AVM/NeedsModuleContributor)
     - [Bicep modules looking for contributors](https://aka.ms/AVM/Bicep/NeedsModuleContributor)
     - [Terraform modules looking for contributors](https://aka.ms/AVM/TF/NeedsModuleContributor)
 
 {{% notice style="tip" %}}
 
-To indicate your interest in owning or contributing to a module, just leave a comment on the respective issue.
-
-{{% /notice %}}
-
-{{% notice style="note" %}}
-
-If any of these queries don't return any results, it means that no module in the selected category is looking for an owner or contributor at the moment.
+Volunteer on the proposal issue for a new module. For an existing module, [submit a metadata pull request]({{% siteparam base %}}/contributing/module-metadata/#ownership-changes) to become an owner.
 
 {{% /notice %}}
 
@@ -283,9 +275,9 @@ If any of these queries don't return any results, it means that no module in the
 
 ### I want to become the owner of XYZ modules, where can I indicate this, and what are the expected actions from me?
 
-For a proposed module, comment on its open [Module Proposal issue](https://aka.ms/AVM/ModuleProposals). For an existing module, follow the [ownership-change process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#changing-module-owners), using the orphaned module issue when adopting an orphaned module. Do not reopen a closed module proposal.
+For a new module, select **Yes** on the proposal form or volunteer in a comment on the open [Module Proposal issue](https://aka.ms/AVM/ModuleProposals). You do not need to confirm again.
 
-The AVM core team confirms eligibility and acceptance of the role. Add, remove, or transfer owners through a pull request to the root `metadata.json` using the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Editing metadata does not grant access or review permission; follow [SNFR20]({{% siteparam base %}}/spec/SNFR20) separately.
+To adopt or co-own an existing module, [submit a pull request]({{% siteparam base %}}/contributing/module-metadata/#ownership-changes) adding yourself to `owners` in the root `metadata.json`. No issue or comment is required. The reviewer checks FTE status. Follow [SNFR20]({{% siteparam base %}}/spec/SNFR20) separately for access.
 
 Having an understanding of roles & responsibilities is useful as well, you can find this information on the [Team Definitions & RACI | Azure Verified Modules]({{% siteparam base %}}/specs/shared/team-definitions/) page.
 

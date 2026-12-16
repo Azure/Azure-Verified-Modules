@@ -52,11 +52,10 @@ A module becomes orphaned when it has no active module owner. See [Module Lifecy
 
 {{% notice style="info" %}}
 
-If a module is orphaned, the AVM Core Team will provide essential maintenance and try to find a new owner by:
+The AVM Core Team provides [essential maintenance]({{% siteparam base %}}/specs/shared/module-lifecycle/#3-orphaned-modules) and looks for a new owner. The [module indexes]({{% siteparam base %}}/indexes/) show these modules as `Orphaned`.
 
-1. Listing [orphaned modules](https://aka.ms/AVM/OrphanedModules) in a saved GitHub issue query on the [AVM module index](https://aka.ms/AVM/ModuleIndex) pages for potential new owners to pick up.
-2. In more urgent or high priority cases, selectively identifying a new module owner from the pool of existing AVM module owners/contributors to take over the module.
-
-**To raise attention to an orphaned module and allow the AVM team to better prioritize actions, customers can leave a comment on the "orphaned module" issue, explaining their use case and why they would like to see the module supported.** This will help the AVM team to prioritize the module for a new owner.
+- **Report a module issue:** Use the usual [Bicep module issue form](https://aka.ms/BRM/AVMModuleIssue) or the [Terraform module's repository]({{% siteparam base %}}/indexes/terraform/).
+- **Ask why a module has no owner:** Open a general [AVM Question/Feedback issue](https://github.com/Azure/Azure-Verified-Modules/issues/new?template=1_question_feedback.yml).
+- **Take ownership:** [Submit a pull request]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module) adding yourself to `owners` in the module's root `metadata.json`. You do not need to open an issue or comment first.
 
 {{% /notice %}}

@@ -91,9 +91,9 @@ Terraform submodules are excluded from the CSV indexes entirely, not only helper
 
 ## Submit and review a change
 
-1. Agree the change with the current owners and the AVM core team. For ownership changes, retain the eligibility checks, incoming owners' written consent, and handover requirements in the [owner-change process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#changing-module-owners).
-1. Edit the relevant `metadata.json` on a branch or in your fork of the module repository. Preserve all owners and other values that are not part of the agreed change.
-1. Submit a pull request to that repository, linking the proposal or ownership-tracking issue when the process requires one. Describe the intended changes and request review from either [`@Azure/azure-verified-modules-engineering-owners`](https://github.com/orgs/Azure/teams/azure-verified-modules-engineering-owners) or [`@Azure/azure-verified-modules-module-owners`](https://github.com/orgs/Azure/teams/azure-verified-modules-module-owners).
+1. For [ownership changes](#ownership-changes), use the root `metadata.json`. For other changes, agree the change with the current owners and the AVM core team first.
+1. Edit the relevant file on a branch or in a fork as permitted by [SNFR20]({{% siteparam base %}}/spec/SNFR20). Preserve unrelated values.
+1. Submit a pull request to the module repository. Link the approved proposal for a new module. Describe the intended changes and request review from either [`@Azure/azure-verified-modules-engineering-owners`](https://github.com/orgs/Azure/teams/azure-verified-modules-engineering-owners) or [`@Azure/azure-verified-modules-module-owners`](https://github.com/orgs/Azure/teams/azure-verified-modules-module-owners).
 1. Validate metadata using the repository's approved tooling and satisfy its required reviews before merging. Approval from an eligible member of **either** team satisfies metadata code-owner review; approval from both teams is **not** required. Being listed in the module's `owners` array does not by itself authorize someone to approve. Any code changes in the same pull request still need their normal code review and tests.
 1. The next [scheduled catalog sync](#catalog-updates) publishes the merged metadata change. Do not edit the generated CSV or JSON output or request a separate index update.
 
@@ -105,31 +105,33 @@ Editing metadata does not grant or revoke repository permissions, create teams, 
 
 ## Ownership changes
 
+For an existing module, submit a pull request to the [root file](#find-the-correct-file). No issue, advance agreement or separate confirmation is required to volunteer. Do not reopen a closed proposal.
+
+The reviewer [checks each incoming owner's eligibility]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#checking-owner-eligibility) unless the proposal reviewer already checked it for this change. Ownership changes when the pull request merges. Contributor access remains separate.
+
 ### Add, remove, or transfer owners
 
-Update the `owners` array in the root metadata file. Add the approved incoming handles and remove only the departing handles. Keep every continuing individual or team owner.
+To co-own a module, append your GitHub handle to `owners`. Keep every continuing individual and team. Use bare handles for individuals and qualified handles for approved Microsoft teams.
 
-For a direct transfer, follow [hot swapping module owners]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#hot-swapping-module-owners) and make the outgoing and incoming owner changes together, so the module does not pass through an unowned state. Do not reopen a closed module proposal.
+Remove an owner only if they request removal, agree in the pull request, or the AVM core team confirms their departure or inactivity. For a direct transfer, add the new owners and remove departing owners in the same pull request.
 
 ### Orphan a module
 
-Follow [when a module becomes orphaned]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-module-becomes-orphaned), including its tracking issue and triage steps.
-
-In the root metadata file, set `"owners": []`, removing all individual and team handles from the array. Keep the remaining metadata intact. A published, non-deprecated module with no owners is shown as `Orphaned`. See [how module status is calculated](#module-status).
+When the last owner leaves without a replacement, set `"owners": []` in the root file. The index shows a published, non-deprecated module without owners as `Orphaned`. See [how module status is calculated](#module-status).
 
 No `ORPHANED.md` file, manual `README.md` notice, or README regeneration is required for orphaning or adoption in either language. These are metadata-only ownership changes, not module releases.
 
 ### Adopt an orphaned module
 
-Follow [when a new owner is identified]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-new-owner-is-identified). After eligibility and consent are confirmed, add the approved incoming handles to the root metadata's `owners` array and obtain approval from either metadata code-owner team.
-
-Complete the separate access approval before closing the ownership issue. Adding owners does not revive a deprecated module.
+Find `Orphaned` in the [module indexes]({{% siteparam base %}}/indexes/). Submit a [pull request](#submit-and-review-a-change) adding your GitHub handle to `owners` in the Bicep module directory's `metadata.json` or the Terraform repository's root `metadata.json`. Adding owners does not revive a deprecated module.
 
 ## Catalog updates
 
 The catalog sync runs on a four-hourly schedule (01:33, 05:33, 09:33, 13:33, 17:33, and 21:33 UTC). Each scheduled run collects metadata from the module repositories, regenerates the six CSV indexes and `v1/modules.json`, and publishes them to the [module indexes and CSV downloads]({{% siteparam base %}}/indexes/) automatically. A merged metadata change therefore appears in the published index within about four hours, without a separate request to the AVM core team.
 
-The generated outputs are not the source of truth. Propose corrections in the module's `metadata.json` rather than editing generated CSV or JSON files; the next scheduled run overwrites them. The AVM core team owns the [catalog tooling](https://github.com/Azure/azure-verified-modules-tools/tree/main/repository-management/module-catalog) and handles any run that is held back by a safeguard.
+Use the [module index JSON](https://github.com/Azure/Azure-Verified-Modules/blob/main/docs/static/module-indexes/v1/modules.json) for ownership lookups and reports. If sync fails or ownership looks wrong, check the affected module's root `metadata.json` on its default branch. That file determines current ownership. Missing or unreadable data does not mean a module has no owners.
+
+Propose corrections in the module's `metadata.json` rather than editing generated CSV or JSON files; the next scheduled run overwrites them. The AVM core team owns the [catalog tooling](https://github.com/Azure/azure-verified-modules-tools/tree/main/repository-management/module-catalog) and handles any run that is held back by a safeguard.
 
 CSV owner columns show the first two individuals. Root metadata and the JSON catalog contain the full owner list.
 
