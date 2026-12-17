@@ -15,7 +15,7 @@ Terraform modules that have moved to the [`Azure/avm`](https://github.com/Azure/
 
 The per-module `Azure/terraform-<provider>-avm-*` repositories (`<provider>` is `azurerm`, `azapi` or `azure`) are publishing endpoints for the Terraform Registry. Automation writes their content, `vX.Y.Z` tags and releases, and their `CONTRIBUTING.md` points to `Azure/avm`. Do not open pull requests or issues there. Module history has been imported into `Azure/avm`.
 
-Modules that have not moved yet keep the standard [Contribution Flow]({{% siteparam base %}}/contributing/terraform/contribution-flow/).
+Modules that have not moved yet keep the standard [Contribution Flow]({{% siteparam base %}}/contributing/terraform/contribution-flow/). A module has moved when its [module index]({{% siteparam base %}}/indexes/) entry links to `https://github.com/Azure/avm/tree/main/tf/...` and its folder exists under `tf/` on `Azure/avm` `main`.
 
 ## Module layout
 
@@ -32,14 +32,24 @@ Do not add `_header.md`, `_footer.md`, `.terraform-docs.yml`, `.gitignore`, or p
 
 ### What CI enforces
 
-CI does not enforce a file allowlist. Other supported files, such as `.required-features.json` and `*.tf.json`, still work. Hand-written READMEs, for example `examples/README.md`, `modules/README.md` or `tests/README.md`, are kept as authored.
+CI has no file allowlist, so other supported files such as `.required-features.json` and `*.tf.json` still work. Hand-written READMEs, for example `examples/README.md`, `modules/README.md` or `tests/README.md`, are kept as authored.
+
+The module check does fail (rule `avm.tf.monorepo-legacy-files-must-not-exist`) if the module root contains any of these leftovers from standalone repositories:
+
+1. `.agents`, `.devcontainer`, `.github` or `.vscode`.
+1. `.editorconfig`, `.gitattributes`, `.gitignore` or `.terraform-docs.yml`.
+1. `AGENTS.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` or `SUPPORT.md`.
+1. `Makefile`, `avm`, `avm.bat`, `avm.ps1` or `avm.config.json`.
+1. `_header.md` or `_footer.md` in the module root, `examples/*/` or `modules/*/`.
+1. `examples/.terraform-docs.yml` or `modules/.terraform-docs.yml`.
+1. `locals.telemetry.tf`, `locals.version.tf.json` or `tests/unit/unit.go`.
 
 `avm pre-commit` generates the `README.md` for each Terraform source scope: the module root, each submodule and each example. The root README uses `moduleDisplayName` as its heading, then `moduleDescription`, a link to the module's release notes, `README.notes.md`, the generated inputs and outputs, and the standard Data Collection and Trademarks footer. Example READMEs are headed `Example - <Title>`, derived from the folder name.
 
 ## Fork and branch
 
 1. Microsoft FTEs with write access create a branch in `Azure/avm`.
-1. Other contributors fork `Azure/avm` and open a pull request from the fork. Fork pull requests run `avm pr-check` without Azure credentials, then the module check fails with `Fork checks cannot run authenticated validation. Move the change to a branch in Azure/avm.` E2E labels do not give fork pull requests credentials. A maintainer reviews the change and moves it to a branch in `Azure/avm` to complete the checks.
+1. Other contributors fork `Azure/avm` and open a pull request from the fork. Fork pull requests run `avm pr-check` without Azure credentials, then the module check fails with `Fork checks cannot run authenticated validation. Move the change to a branch in Azure/avm.` E2E labels do not give fork pull requests credentials. After reviewing the code, workflows and dependencies at the current head, an authorized FTE runs `avm release-branch --repository Azure/avm --pull-request <number>`. This opens a follow-up pull request from a branch in `Azure/avm`; add the release and E2E labels to that follow-up pull request.
 
 ## Local checks
 
@@ -54,9 +64,11 @@ CI does not enforce a file allowlist. Other supported files, such as `.required-
 1. **Title:** use a conventional commit title, `<type>[(<scope>)][!]: <description>`, for example `fix: handle empty input`. `<type>` is one of `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` or `test`. The scope is optional; add `!` for a breaking change.
 1. **Release label:** a pull request that changes `tf/` needs exactly one `major`, `minor` or `patch` label, and that label applies to every module it changes. A pull request with no `tf/` changes must have none. Do not use `no-release`.
 1. **Release notes:** optional extra notes go in a final `# Additional Release Notes` section of the pull request body. That section is copied into the module's release notes.
+1. **After merging:** the release reads each merged pull request's label, title and `# Additional Release Notes` when it runs, not when the pull request merges. Keep exactly one release label on a merged pull request. To change its bump before the module is released, change the label on the merged pull request. Do not edit these between approving and running a release.
 1. **E2E tests:** add `PR: Run Required E2E Tests` to run the module's required examples, or `PR: Run All E2E Tests` to run the required and all optional examples. When a module has required examples, its check fails until one of these labels is added.
 1. **Reruns:** for pull requests from a branch in `Azure/avm`, adding or removing an E2E label reruns `.Module - PR Check` automatically. This rerun can fail; if it does, re-run `.Module - PR Check` manually from the Actions tab.
-1. **Do not merge:** the `Status: Do Not Merge :no_entry:` label fails the `.Platform - Check Labels` check.
+1. **Do not merge:** the `Status: Do Not Merge :no_entry:` label fails the `.Platform - Check Labels` check. That check is not required for merging, so reviewers must not merge while the label is on.
+1. **Reviewers:** the scheduled `Repos: PR Routing` workflow requests reviews from the module's `owners` in `metadata.json`, about every 15 minutes. `CODEOWNERS` only covers the repository root files and `.github/`.
 
 `main` only accepts a merge when:
 
@@ -107,6 +119,6 @@ The `Repos: Terraform Publish` workflow in Tools then publishes each version:
 
 ## Issues
 
-1. Raise issues in [`Azure/avm`](https://github.com/Azure/avm/issues/new/choose) with the **AVM - Module Issue** form, and select the module path in **Module Name**. The list contains migrated root modules only (currently `tf/ptn/example-repo`). Raise issues for a submodule or multi-scope module under its parent module.
+1. Raise issues in [`Azure/avm`](https://github.com/Azure/avm/issues/new/choose) with the **AVM - Module Issue** form, and select the module path in **Module Name**. The list is synced automatically from the module index every 6 hours, and each module appears once it has migrated. Raise issues for a submodule or multi-scope module under its parent module.
 1. A scheduled workflow routes issues to the module's owners from the `owners` array in `metadata.json`, so routing is not immediate.
 1. Issues for modules that have not moved yet stay in their standalone repository.
