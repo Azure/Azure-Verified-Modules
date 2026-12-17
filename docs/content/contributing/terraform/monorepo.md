@@ -77,17 +77,27 @@ Authenticated checks and E2E tests run in the shared `avm-validation` environmen
 
 Merging does not release a module.
 
-A maintainer runs the `.Module - Release` workflow from `main`. Its current inputs are provisional:
+A maintainer runs the `.Module - Release` workflow from `main`; a run dispatched from any other branch fails. Its inputs are:
 
-1. `modulePath`: one exact module path, for example `tf/ptn/example-repo`. Leaving it blank releases every eligible module.
-1. `targetCommit`: optional. The run targets the dispatched commit unless this is set, and either way the target must still be the current `main` commit. If `main` moves, run the workflow again.
+1. `modulePath`: one or more exact module paths, separated by commas or new lines. Leave it blank to release every module with pending changes; this requires approval.
+1. `targetCommit`: optional full SHA of the current `main` commit. Leave it blank to use the dispatched commit.
+1. `dryRun`: preview the release without creating tags or GitHub Releases. No approval is needed.
+1. `authoringSource` and `authoringRef`: where to get `Avm.Authoring`. Keep the defaults.
+
+To release:
+
+1. Run with `dryRun` first and check the run summary. It lists each module with its current and next version, tag, bump and the pull requests driving it.
+1. Run again without `dryRun`. With `modulePath` set, the release starts straight away. With `modulePath` blank, the run shows the same summary and waits for an engineering owner to approve it in the `publish-approval` environment, then releases exactly that selection.
+1. The run fails if `main` has moved since it was dispatched. Run it again.
+
+For example, after [Azure/avm#23](https://github.com/Azure/avm/pull/23) merged with a `patch` label, `tf/utl/network-ip-addresses` was released from `0.3.0` to `0.3.1`.
 
 For each selected module:
 
 1. A module is released only if its tree has a net change since its previous tag.
 1. The version bump is the highest label (`major` > `minor` > `patch`) across the merged pull requests that touched the module since that tag. For example, a `minor` and a `patch` release as `minor`.
 1. On `0.x`, `major` releases as `minor`, and the pull request is listed under **Breaking changes**. Automated releases of `1.0.0` or later are blocked; only engineering owners can create those tags.
-1. The workflow creates an annotated tag such as `tf/ptn/example-repo/0.2.0` and a GitHub Release in `Azure/avm`.
+1. The workflow creates an annotated tag such as `tf/utl/network-ip-addresses/0.3.1` and a GitHub Release in `Azure/avm`. Each new release becomes the repository's latest release.
 
 The `Repos: Terraform Publish` workflow in Tools then publishes each version:
 
