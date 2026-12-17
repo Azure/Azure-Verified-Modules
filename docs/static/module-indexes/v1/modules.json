@@ -43304,18 +43304,7 @@
           "moduleDescription": "AVM Pattern Module for SA - Container migration",
           "alternativeNames": [],
           "comments": "",
-          "owners": [
-            {
-              "handle": "aniaroramsft",
-              "type": "user",
-              "displayName": "Anish Arora"
-            },
-            {
-              "handle": "alguadam",
-              "type": "user",
-              "displayName": "Alvaro Guadamillas Herranz"
-            }
-          ],
+          "owners": [],
           "telemetryIdPrefix": "46d3xbcp.ptn.5fa01c5",
           "alternativeTelemetryIdPrefixes": [
             "46d3xbcp.ptn.sa-containermigration"
@@ -43336,7 +43325,7 @@
         {
           "ecosystem": "bicep",
           "moduleType": "pattern",
-          "moduleStatus": "Available",
+          "moduleStatus": "Orphaned",
           "moduleName": "avm/ptn/sa/content-generation",
           "modulePath": "avm/ptn/sa/content-generation",
           "repository": "Azure/bicep-registry-modules",
@@ -43354,18 +43343,7 @@
             "Solution Accelerator - Content Generation"
           ],
           "comments": "",
-          "owners": [
-            {
-              "handle": "aniaroramsft",
-              "type": "user",
-              "displayName": "Anish Arora"
-            },
-            {
-              "handle": "alguadam",
-              "type": "user",
-              "displayName": "Alvaro Guadamillas Herranz"
-            }
-          ],
+          "owners": [],
           "telemetryIdPrefix": "46d3xbcp.ptn.e470844",
           "alternativeTelemetryIdPrefixes": [
             "46d3xbcp.ptn.sa-contentgeneration"
@@ -43464,7 +43442,7 @@
         {
           "ecosystem": "bicep",
           "moduleType": "pattern",
-          "moduleStatus": "Available",
+          "moduleStatus": "Orphaned",
           "moduleName": "avm/ptn/sa/customer-chatbot",
           "modulePath": "avm/ptn/sa/customer-chatbot",
           "repository": "Azure/bicep-registry-modules",
@@ -43482,18 +43460,7 @@
             "Solution Accelerator - Bring your own Customer Chatbot (BYOCC)"
           ],
           "comments": "",
-          "owners": [
-            {
-              "handle": "aniaroramsft",
-              "type": "user",
-              "displayName": "Anish Arora"
-            },
-            {
-              "handle": "alguadam",
-              "type": "user",
-              "displayName": "Alvaro Guadamillas Herranz"
-            }
-          ],
+          "owners": [],
           "telemetryIdPrefix": "46d3xbcp.ptn.816ed11",
           "alternativeTelemetryIdPrefixes": [
             "46d3xbcp.ptn.sa-customerchatbot"
