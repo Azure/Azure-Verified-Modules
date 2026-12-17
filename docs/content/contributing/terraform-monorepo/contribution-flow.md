@@ -35,7 +35,7 @@ avm version
 avm doctor
 ```
 
-To update from MAR, repeat the install command with `-Reinstall`, then start a new PowerShell session; `avm update` still uses PowerShell Gallery. `Avm.Authoring` downloads, verifies, and caches Terraform, TFLint, terraform-docs, Conftest, and mapotf on demand. Docker or Podman is not required. You can inspect or manage the tool cache:
+To update from MAR, repeat the install command with `-Reinstall`, then start a new PowerShell session; `avm upgrade` uses PowerShell Gallery. `Avm.Authoring` downloads, verifies, and caches Terraform, TFLint, terraform-docs, Conftest, and mapotf on demand. Docker or Podman is not required. You can inspect or manage the tool cache:
 
 ```powershell
 avm tool list
@@ -175,7 +175,7 @@ Run `avm` commands from inside the module folder: `tf/res/<family>/<module>`, `t
 
 ### Initialize local metadata for a new submodule
 
-The AVM engineering team creates a new module's folder and root `metadata.json`; see [New Module Setup]({{% siteparam base %}}/contributing/terraform-monorepo/new-module/).
+The AVM core team creates a new module's folder and root `metadata.json`; see [New Module Setup]({{% siteparam base %}}/contributing/terraform-monorepo/new-module/).
 
 For a new direct child under `modules/`, specify its approved path and inherit ownership from the root:
 
@@ -337,7 +337,8 @@ Local e2e testing is especially useful for fork contributors, since fork pull re
 Every pull request needs:
 
 1. **Title:** a conventional commit title, `<type>[(<scope>)][!]: <description>`, for example `fix: handle empty input`. `<type>` is one of `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` or `test`. The scope is optional; add `!` for a breaking change.
-1. **Release label:** a pull request that changes `tf/` needs exactly one `major`, `minor` or `patch` label, and that label applies to every module it changes. A pull request with no `tf/` changes must have none. Do not use `no-release`. The label sets the module's next version; see [step 9](#9-release).
+1. **Release label:** a pull request that changes `tf/` needs exactly one `major`, `minor` or `patch` label, and that label applies to every module it changes. A pull request with no `tf/` changes must have none. Do not use `no-release`. The label sets the module's next version; see [step 9](#9-release). A metadata-only change also needs a label; use `patch`.
+1. **E2E label:** a pull request that changes `tf/` needs `PR: Run Required E2E Tests` or `PR: Run All E2E Tests`. Every module has a required `examples/defaults/` example, so `Report check status` fails without one of these labels; see [step 7](#7-approve-and-monitor-ci-tests).
 1. **Release notes (optional):** extra notes go in a final `# Additional Release Notes` section of the pull request body. That section is copied into the module's release notes.
 
 The release reads each merged pull request's label, title and `# Additional Release Notes` when it runs, not when the pull request merges. Keep exactly one release label on a merged pull request. To change its bump before the module is released, change the label on the merged pull request. Do not edit these between approving and running a release.
@@ -435,7 +436,7 @@ The `Status: Do Not Merge :no_entry:` label fails the `.Platform - Check Labels`
 
 {{% tab title="Module Owner" %}}
 
-For a brand new module being published for the first time, get the module reviewed by the AVM Core team by following the [AVM Review Process]({{% siteparam base %}}/contributing/terraform-monorepo/review/) before merging.
+For a brand new module being published for the first time, get the module reviewed by the AVM core team by following the [AVM Review Process]({{% siteparam base %}}/contributing/terraform-monorepo/review/) before merging.
 
 ### Owner responsibilities
 
@@ -452,7 +453,7 @@ For a brand new module being published for the first time, get the module review
 ## 9. Release
 
 {{% notice style="note" %}}
-This step is performed by a **maintainer**. Merging does not release a module, and a metadata-only change does not need a release. See the [metadata maintenance process]({{% siteparam base %}}/contributing/module-metadata/).
+This step is performed by a **maintainer**. Merging does not release a module. A metadata-only change runs the full checks and ships with the module's next release; a release run without `modulePath` releases it on its own.
 {{% /notice %}}
 
 A maintainer runs the `.Module - Release` workflow from `main`; a run dispatched from any other branch fails. Its inputs are:
@@ -468,7 +469,7 @@ For each selected module:
 
 1. A module is released only if its folder has a net change since its previous tag.
 1. The version bump is the highest label (`major` > `minor` > `patch`) across the merged pull requests that touched the module since that tag. For example, a `minor` and a `patch` release as `minor`. A module's first release starts from `0.0.0`, so a `minor` label releases `0.1.0`.
-1. On `0.x`, `major` releases as `minor`, and the pull request is listed under **Breaking changes**. Automated releases of `1.0.0` or later are blocked; only engineering owners can create those tags.
+1. On `0.x`, `major` releases as `minor`, and the pull request is listed under **Breaking changes**. The workflow cannot release a module whose newest tag is `1.0.0` or later: with `modulePath` set the run fails, and without it the module is skipped. If your module is already at `1.0.0` or later, the AVM core team creates the release.
 1. The workflow creates an annotated tag such as `tf/utl/network-ip-addresses/0.3.1` and a GitHub Release in `Azure/avm`. Each new release becomes the repository's latest release.
 
 For example, after [Azure/avm#23](https://github.com/Azure/avm/pull/23) merged with a `patch` label, `tf/utl/network-ip-addresses` was released from `0.3.0` to `0.3.1`.
@@ -483,7 +484,7 @@ The `Repos: Terraform Publish` workflow in the AVM tools repository then publish
 
 ### First module publish
 
-For a brand new module, contact the AVM core team (e.g. via the [AVM - Module Triage](https://github.com/orgs/Azure/projects/529) project) to request initial publication to the Terraform Registry. Subsequent releases are published automatically.
+For a brand new module, contact the AVM core team to request initial publication to the Terraform Registry. Subsequent releases are published automatically.
 
 ---
 

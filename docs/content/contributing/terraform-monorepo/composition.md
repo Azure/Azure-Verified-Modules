@@ -62,7 +62,7 @@ Other supported files, such as `.required-features.json` and `*.tf.json`, can al
 
 See [Lifecycle hooks]({{% siteparam base %}}/contributing/terraform-monorepo/contribution-flow/#lifecycle-hooks) for hook execution and environment guidance.
 
-For a new direct submodule, [initialize its local metadata with `avm init -ChildModule`]({{% siteparam base %}}/contributing/terraform-monorepo/contribution-flow/#initialize-local-metadata-for-a-new-submodule), then add its Terraform source files yourself. The AVM engineering team creates root metadata when it sets up the module folder.
+For a new direct submodule, [initialize its local metadata with `avm init -ChildModule`]({{% siteparam base %}}/contributing/terraform-monorepo/contribution-flow/#initialize-local-metadata-for-a-new-submodule), then add its Terraform source files yourself. The AVM core team creates root metadata when it sets up the module folder.
 
 Nested Terraform module and example roots are prohibited. `Avm.Authoring` convention validation enforces the one-layer `modules/*` and `examples/*` structure; see [TFRMNFR1]({{% siteparam base %}}/spec/TFRMNFR1).
 
@@ -104,7 +104,7 @@ Use `snake_casing` as per [TFNFR3]({{% siteparam base %}}/spec/TFNFR3).
 Make sure to review all specifications of `Category: Inputs/Outputs` within the [Terraform specification]({{% siteparam base %}}/specs/tf/) pages.
 
 {{% notice style="tip" %}}
-See examples in specifications [SNFR14]({{% siteparam base %}}/spec/SNFR14) and [TFFR14]({{% siteparam base %}}/spec/TFFR14).
+See examples in specification [SNFR14]({{% siteparam base %}}/spec/SNFR14).
 {{% /notice %}}
 
 ### Resources
@@ -161,4 +161,4 @@ The interface schema files under `static/includes/interfaces/tf/` are the canoni
 
 To meet the requirements of [SFR3]({{% siteparam base %}}/spec/SFR3) & [SFR4]({{% siteparam base %}}/spec/SFR4), every module includes `main.telemetry.tf`. `avm pre-commit` generates and maintains this file; do not edit it.
 
-The file creates an `azapi_resource.telemetry`, a small `Microsoft.Resources/deployments` deployment that records module usage. Consumers turn it off by setting `enable_telemetry = false`. No telemetry provider is needed: `avm pre-commit` removes the `modtm` provider, so nothing is added to `terraform.tf`.
+The file creates an `azapi_resource.telemetry`, a small `Microsoft.Resources/deployments` deployment that records module usage. Consumers turn it off by setting `enable_telemetry = false`. No telemetry provider is needed: do not add the `modtm` provider; TFLint reports it ([`avm_provider_modtm_disallowed`]({{% siteparam base %}}/contributing/terraform/tflint-rules/#avm_provider_modtm_disallowed)).

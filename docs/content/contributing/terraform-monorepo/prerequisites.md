@@ -80,7 +80,7 @@ Until your access request is approved, you can continue to contribute from a for
   avm doctor
   ```
 
-  Use lowercase `avm.authoring` for the registry lookup; no Azure sign-in is needed. To update from MAR, repeat `Install-PSResource` with `-Reinstall`, then start a new PowerShell session. `avm update` still uses PowerShell Gallery. The module downloads, verifies, and caches its managed tools, including Terraform, on demand. Run `avm doctor --install` to preload every supported tool. Docker and Podman are not required.
+  Use lowercase `avm.authoring` for the registry lookup; no Azure sign-in is needed. To update from MAR, repeat `Install-PSResource` with `-Reinstall`, then start a new PowerShell session. `avm upgrade` uses PowerShell Gallery. The module downloads, verifies, and caches its managed tools, including Terraform, on demand. Run `avm doctor --install` to preload every supported tool. Docker and Podman are not required.
 - [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
 - [GitHub CLI](https://cli.github.com/), for forking and for the fork handoff
 - [Visual Studio Code](https://code.visualstudio.com/download)
