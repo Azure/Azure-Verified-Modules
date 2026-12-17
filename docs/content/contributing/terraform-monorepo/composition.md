@@ -159,21 +159,6 @@ The interface schema files under `static/includes/interfaces/tf/` are the canoni
 
 ## Telemetry
 
-To meet the requirements of [SFR3]({{% siteparam base %}}/spec/SFR3) & [SFR4]({{% siteparam base %}}/spec/SFR4), we use the [modtm](https://registry.terraform.io/providers/Azure/modtm/latest) telemetry provider. This lightweight telemetry provider sends telemetry data to Azure Application Insights via a HTTP POST front end service.
+To meet the requirements of [SFR3]({{% siteparam base %}}/spec/SFR3) & [SFR4]({{% siteparam base %}}/spec/SFR4), every module includes `main.telemetry.tf`. `avm pre-commit` generates and maintains this file; do not edit it.
 
-The `modtm` telemetry provider is included in all Terraform modules and enabled by default through `main.telemetry.tf`, which is generated and maintained by [`Avm.Authoring`](https://github.com/Azure/azure-verified-modules-tools#install). You do not need to change this configuration.
-
-Make sure that the `modtm` provider is listed under the `required_providers` section in the module's `terraform.tf` file using the following entry. This is also validated by the linter.
-
-```terraform
-terraform {
-  required_providers {
-    # .. other required providers as needed
-    modtm = {
-      source = "Azure/modtm"
-      version = "~> 0.3"
-    }
-  }
-}
-```
-
+The file creates an `azapi_resource.telemetry`, a small `Microsoft.Resources/deployments` deployment that records module usage. Consumers turn it off by setting `enable_telemetry = false`. No telemetry provider is needed: `avm pre-commit` removes the `modtm` provider, so nothing is added to `terraform.tf`.

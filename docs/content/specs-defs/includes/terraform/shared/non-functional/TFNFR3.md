@@ -40,5 +40,5 @@ If you use the [template repository]({{% siteparam base %}}/contributing/terrafo
 {{% /notice %}}
 
 {{% notice style="note" %}}
-For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, branch protection is set centrally on the monorepo. The per-module `Azure/terraform-azurerm-avm-*` repositories are publishing endpoints written by automation, so module owners do not configure them.
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, branch protection is set centrally on the monorepo. The per-module `Azure/terraform-<provider>-avm-*` repositories are publishing endpoints written by automation, so module owners do not configure them.
 {{% /notice %}}

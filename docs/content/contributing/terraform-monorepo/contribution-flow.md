@@ -185,9 +185,10 @@ avm init -Ecosystem terraform -ModuleType resource -Path './modules/<child-modul
 
 Run the command from the module folder. Use the approved `-ModuleType` for pattern or utility modules instead. With `-ChildModule`, the command is local-only. It prompts for missing required metadata in an interactive terminal (or accepts `-InputObject` for automation), creates the target directory if needed, and writes **only `metadata.json`**. It never overwrites an existing metadata file or creates Terraform source files, examples, or tests; add those yourself according to the [composition guidelines]({{% siteparam base %}}/contributing/terraform-monorepo/composition/). See the [metadata guide]({{% siteparam base %}}/contributing/module-metadata/) for required fields and child ownership.
 
-Once you've made your changes, stage, commit, and push them:
+Once you've made your changes, check `git status`, then stage, commit, and push them. Never commit `examples/*/.env` files; lifecycle hooks can write secrets to them, and the root `.gitignore` ignores them.
 
 ```powershell
+git status
 git add -A
 git commit -m "feat: description of your change"
 git push
@@ -218,6 +219,10 @@ There is no global setup or teardown hook. Put required setup and cleanup in ide
 {{% /notice %}}
 
 Each hook runs in its own isolated `pwsh` subprocess, so environment variables it exports do **not** reach subsequent Terraform commands. An e2e `pre.ps1` can pass values by writing `KEY=VALUE` lines to `examples/<name>/.env`; the runner reads the file after the hook and passes the values to the example's Terraform subprocesses. A unit or integration `setup.ps1` uses a `.env` file at its target root: the module folder or `modules/<name>/`. For these test hooks, the `.env` file is two directories above `setup.ps1`, not beside it.
+
+{{% notice style="warning" %}}
+`.env` files can contain secrets. Never commit `examples/*/.env` or other `.env` files written by hooks; the root `.gitignore` ignores them. Check `git status` before running `git add`.
+{{% /notice %}}
 
 Because hooks are invoked from an isolated process, anchor paths on `$PSScriptRoot` rather than relying on the current working directory. Note also that PowerShell does not stop on a failed native command the way `set -e` does in bash — check `$LASTEXITCODE` after each Terraform call and `throw` so a failed hook surfaces immediately instead of later as a confusing downstream error.
 
