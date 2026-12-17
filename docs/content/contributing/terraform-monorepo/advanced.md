@@ -22,7 +22,9 @@ The [offline sync utility](https://github.com/Azure/Azure-Verified-Modules/tree/
 
 CI runs authenticated checks and E2E tests in the shared `avm-validation` environment, using a centrally managed test identity and subscription pool. The AVM core team sets up each module's test identity when the module is created or moves to `Azure/avm`; module owners don't need to do anything. Contributors do not create identities, federated credentials, or secrets.
 
-If an example needs additional variables or secrets, ask the AVM core team. Use `TF_VAR_` names for Terraform input variables.
+Module-specific E2E inputs are repository-scope Actions variables or secrets in `Azure/avm` named `TF_VAR_<variable_name>`, using the exact Terraform variable name and case, for example `TF_VAR_license_key`. An engineering owner adds them. Use secrets for sensitive values; a secret overrides a variable with the same name.
+
+These values are available to every module's E2E run, so choose names that won't clash with other modules, and don't reuse another module's name for a different value. `TF_VAR_ARM_CLIENT_ID_OVERRIDE` and `TF_VAR_ARM_TENANT_ID_OVERRIDE` are removed before E2E runs and cannot be used.
 
 ---
 
