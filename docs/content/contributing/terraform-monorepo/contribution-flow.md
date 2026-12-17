@@ -346,7 +346,7 @@ The release reads each merged pull request's label, title and `# Additional Rele
 
 ## 7. Approve and monitor CI tests
 
-PR validation and applicable unit and integration tests run automatically for every changed module. E2E tests run when a label requests them. Authenticated checks and E2E tests run in the shared `avm-validation` environment using OpenID Connect, for modules enabled in the AVM tools test configuration. Test identities (`TEST_CLIENT_IDS`) and subscriptions are managed centrally, so contributors do not create identities or secrets.
+PR validation and applicable unit and integration tests run automatically for every changed module. E2E tests run when a label requests them. Authenticated checks and E2E tests run in the shared `avm-validation` environment using OpenID Connect. The AVM core team sets up each module's test identity when the module is created or moves to `Azure/avm`, so contributors do not create identities or secrets.
 
 For Azure Local examples, see [Azure Local module testing]({{% siteparam base %}}/contributing/azure-local/).
 

@@ -14,6 +14,6 @@ This page summarizes what changes for module owners when a Terraform module move
 1. **Releasing:** you no longer create tags or GitHub Releases. A maintainer runs `.Module - Release` with your module path; it combines all unreleased merged PRs for the module and uses the highest label. An optional dry run previews the result. See [Release]({{% siteparam base %}}/contributing/terraform-monorepo/contribution-flow/#9-release).
 1. **Publishing:** automation then pushes the version to your existing `Azure/terraform-<provider>-avm-*` repository and the Terraform Registry. No action is needed, and the Registry address does not change.
 1. **Your old repository:** it becomes publishing-only. Do not open PRs or issues there.
-1. **Open PRs and issues:** open PRs in the old repository are not moved; merge or close them before the module moves. Open issues are transferred to `Azure/avm` automatically.
+1. **Open PRs and issues:** open PRs in the old repository are not moved; merge or close them before the module moves. We transfer your open issues to `Azure/avm` when your module moves.
 1. **Issues:** raise new issues in `Azure/avm` with the **AVM - Module Issue** form, choosing your module in **Module Name**. See [Issues]({{% siteparam base %}}/contributing/terraform-monorepo/advanced/#issues).
 1. **Reviewers and issue owners:** routed automatically from the `owners` array in your module's `metadata.json`.

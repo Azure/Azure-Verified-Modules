@@ -20,7 +20,7 @@ The [offline sync utility](https://github.com/Azure/Azure-Verified-Modules/tree/
 
 ## Azure test identity and subscriptions
 
-CI runs authenticated checks and E2E tests in the shared `avm-validation` environment, using a centrally managed identity (`TEST_CLIENT_IDS`) and test subscription pool. Contributors do not create identities, federated credentials, or secrets. A module must be enabled in the AVM tools test configuration before CI can run its authenticated checks; the AVM engineering team does this when it sets up the module.
+CI runs authenticated checks and E2E tests in the shared `avm-validation` environment, using a centrally managed test identity and subscription pool. The AVM core team sets up each module's test identity when the module is created or moves to `Azure/avm`; module owners don't need to do anything. Contributors do not create identities, federated credentials, or secrets.
 
 If an example needs additional variables or secrets, ask the AVM core team. Use `TF_VAR_` names for Terraform input variables.
 

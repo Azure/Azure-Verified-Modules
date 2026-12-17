@@ -5,7 +5,7 @@ description: Request a new Terraform module folder in the Azure/avm monorepo
 weight: 6
 ---
 
-For a new Terraform module, the AVM engineering team sets up the module: its folder under `tf/` in [`Azure/avm`](https://github.com/Azure/avm) with its root `metadata.json`, the `Azure/terraform-<provider>-avm-*` publishing repository for the Terraform Registry, and its CI test configuration. Do not create the module folder or publishing repository yourself.
+For a new Terraform module, the AVM engineering team sets up the module: its folder under `tf/` in [`Azure/avm`](https://github.com/Azure/avm) with its root `metadata.json`, the `Azure/terraform-<provider>-avm-*` publishing repository for the Terraform Registry, and its test identity. Do not create the module folder or publishing repository yourself.
 
 The module folder path follows the module name, for example `tf/utl/network-ip-addresses`:
 
