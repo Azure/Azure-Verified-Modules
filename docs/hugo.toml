@@ -690,6 +690,70 @@ weight = 7
 params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
+identifier = 'terraform-monorepo-module-contribution'
+parent = 'contributing'
+name = 'Terraform Monorepo Modules'
+pageRef = '/contributing/terraform-monorepo'
+weight = 3
+params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-prerequisites'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Prerequisites'
+  pageRef = '/contributing/terraform-monorepo/prerequisites'
+  weight = 1
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-contribution-flow'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Contribution Flow'
+  pageRef = '/contributing/terraform-monorepo/contribution-flow'
+  weight = 2
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-composition'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Composition'
+  pageRef = '/contributing/terraform-monorepo/composition'
+  weight = 3
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-review'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Review'
+  pageRef = '/contributing/terraform-monorepo/review'
+  weight = 4
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-advanced'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Advanced Topics & FAQ'
+  pageRef = '/contributing/terraform-monorepo/advanced'
+  weight = 5
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-new-module'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'New Module Setup'
+  pageRef = '/contributing/terraform-monorepo/new-module'
+  weight = 6
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-onboarding'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Moving to the Monorepo'
+  pageRef = '/contributing/terraform-monorepo/onboarding'
+  weight = 7
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
 identifier = 'module-metadata'
 parent = 'contributing'
 name = 'Module Metadata'

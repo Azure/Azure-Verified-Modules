@@ -4,7 +4,7 @@ linktitle: Terraform Modules
 description: Terraform Contribution Guidance for the Azure Verified Modules (AVM) program
 ---
 
-Modules that have moved to the `Azure/avm` monorepo use a different contribution flow: see [Contributing to a Terraform module in Azure/avm]({{% siteparam base %}}/contributing/terraform/monorepo/).
+Modules that have moved to the `Azure/avm` monorepo use the [Terraform Monorepo Contribution Guide]({{% siteparam base %}}/contributing/terraform-monorepo/).
 
 {{% notice style="important" %}}
 **Every new AVM Terraform module MUST use AzAPI for all control-plane resources and supported data-plane operations.** AzureRM is permitted only for a specific unsupported data-plane/non-ARM API operation under the narrow [TFFR3]({{% siteparam base %}}/spec/TFFR3) exception. This rule applies to the root module, submodules, examples, end-to-end tests, Terraform tests, fixtures, and documentation snippets; supporting control-plane resources in every surface must use AzAPI.
@@ -26,4 +26,3 @@ This section lists AVM's Terraform-specific contribution guidance.
 - [Advanced Topics & FAQ]({{% siteparam base %}}/contributing/terraform/advanced/) — custom subscriptions, OPA exceptions, TFLint overrides
 - [AVM TFLint Rules]({{% siteparam base %}}/contributing/terraform/tflint-rules/) — custom rules, their requirements, and supported overrides
 - [Repository Setup]({{% siteparam base %}}/contributing/terraform/repository-setup/) — requesting a new module repository
-- [Azure/avm Monorepo]({{% siteparam base %}}/contributing/terraform/monorepo/) — contribution, PR and release flow for modules in `Azure/avm`
