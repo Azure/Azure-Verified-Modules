@@ -44,7 +44,6 @@ Follow these steps to triage a module proposal:
     - Check the [Bicep]({{% siteparam base %}}/indexes/bicep/) or [Terraform]({{% siteparam base %}}/indexes/terraform/) module indexes for the proposed module to make sure it is not already available or being worked on.
     - Ensure the module's details are correct as per specifications - [naming]({{% siteparam base %}}/spec/RMNFR1), [classification]({{% siteparam base %}}/specs/shared/module-classifications/) (resource/pattern) etc.
     - Check if the module is added to the "`Proposed`" column on the [AVM - Modules Triage](https://aka.ms/avm/moduletriage) GitHub project board.
-    - Check if the requestor is a Microsoft FTE.
     - If there's any additional clarification needed, contact the requestor through comments (using their GH handle) or internal channels - for Microsoft FTEs only! You can look them up by their name or using the Microsoft Open Source Management Portal's People finder: "[Linked people across Microsoft organizations](https://repos.opensource.microsoft.com/people?q=)". Make sure you capture any decisions regarding the module in the comments section.
     - Make adjustments to the module's name/classification as needed.
     - Change the name of the issue to reflect the module's name, i.e.,
@@ -69,50 +68,49 @@ As part of the triage of pattern modules, the following points need to be consid
 - The module's name should be as descriptive as possible.
 - Adopt strict name-to-scope mapping - e.g., hub & spoke networking shouldn't deploy monitoring.
 
+### Checking owner eligibility
+
+Anyone can propose a module. For each incoming owner, the proposal or metadata reviewer checks that the volunteer is a Microsoft full-time employee (FTE). Use the [Microsoft people lookup](https://repos.opensource.microsoft.com/people?q=). GitHub membership alone does not establish eligibility. Reuse a recorded check for the same change. Keep employment details private.
+
+- Accept **Yes** on the proposal form, a volunteer's own issue or pull request comment, or their pull request adding themselves. Do not request a second confirmation.
+- A nomination is not an offer. Wait for the nominee to volunteer before adding them.
+- An approved Microsoft team can own a module without a named co-owner. For a new team assignment, verify that the volunteer is an FTE on that team.
+- If eligibility is unclear, leave the decision pending. Non-FTEs can contribute but cannot own or co-own a module.
+
+{{< mermaid zoom="false" >}}
+flowchart TD
+    A[Module proposal] --> B{Someone volunteered?}
+    B -->|No| C[Look for an owner]
+    B -->|Yes| D{Microsoft FTE?}
+    D -->|No| C
+    D -->|Unclear| E[Hold ownership decision]
+    D -->|Yes| F[Continue proposal review]
+    F -->|Approved| G[Record owners in root metadata]
+{{< /mermaid >}}
+
 ### Scenario 1: Requestor doesn't want to / can't be module owner
 
-{{% notice style="note" %}}
-If requestor is interested in becoming a module owner, but is not a Microsoft FTE, the AVM core team will try to find a Microsoft FTE to be the module owner whom the requestor can collaborate with.
-{{% /notice %}}
-
-1. If the requestor indicated they didn't want to or can't become a module owner (or is not a Microsoft FTE), make sure the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark>&nbsp; label is assigned to the issue. Note: the GitHub Policy Service Bot should automatically do this, based on how the issue author responded to the related question.
-1. Move the issue to the "`Looking for owners`" column on the [AVM - Modules Triage](https://aka.ms/avm/moduletriage) GitHub project board.
-1. Add a comment on the issue with the `#RFRC` tag to indicate that the repository should be created. Keep the proposal issue available to the community and potential module owners.
-1. Find module owners - if the requestor didn't volunteer in the module proposal OR the requestor does not want or cannot be owner of the module:
-    - Try to find an owner from the AVM communities or await a module owner to comment and propose themselves on the proposal issue.
-1. When a new potential owner is identified, continue with the steps described [as follows](#scenario-2-requestor-wants-to-and-can-become-module-owner).
+1. Keep `Needs: Module Owner` on the proposal if nobody eligible has volunteered, even if the author nominated someone. If the bot assigned an ineligible volunteer, unassign them and remove `Status: Owners Identified` first.
+1. Move the issue to `Looking for owners` on the [Module Triage board](https://aka.ms/avm/moduletriage).
+1. For an approved proposal, comment with `#RFRC` to request repository creation. Keep the proposal open for volunteers.
+1. When someone volunteers in a comment, follow [scenario 2](#scenario-2-requestor-wants-to-and-can-become-module-owner).
 
 ### Scenario 2: Requestor wants to and can become module owner
 
-If the requestor indicated they want to become the module owner, the GitHub Policy Service Bot will add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; label and will assign the issue to the requestor.
+The bot assigns the proposal to an author who selects **Yes** and adds `Status: Owners Identified`. This does not verify eligibility or approve development.
 
-You **MUST** still confirm that the requestor is a Microsoft FTE and that they understand the implications of becoming the owner! If any of these conditions aren't met, remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; label and unassign the issue from the requestor.
-
-1. Make sure the requestor is a Microsoft FTE. You can look them up by their name or using the Microsoft Open Source Management Portal's People finder: "[Linked people across Microsoft organizations](https://repos.opensource.microsoft.com/people?q=)".
-2. Clarify the roles and responsibilities of the module owner:
-    - Clarify they understand and accept what "module ownership" means by replying in a comment to the requestor/proposed owner:
-
-{{% expand title="➕ Standard AVM Core Team Reply to Proposed Module Owners" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-std-reply-new-prop-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
-
-3. Once module owner identified has confirmed they understand and accept their roles and responsibilities as an AVM module owner
-    - Make sure the issue is assigned to the confirmed module owner.
+1. [Check each volunteer's eligibility](#checking-owner-eligibility). If nobody qualifies, follow [scenario 1](#scenario-1-requestor-doesnt-want-to--cant-be-module-owner).
+1. Once the core team approves the proposal:
+    - Assign the issue to the eligible volunteer.
     - Move the issue into the "`In development`" column on the [AVM - Modules Triage](https://aka.ms/avm/moduletriage) GitHub Project board.
-    - Add a comment on the issue with the `#RFRC` tag to indicate that the repository should be created.
+    - If nobody has requested repository creation yet, comment with `#RFRC`.
     - Make sure the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; label is added to the issue.
       - If applied earlier, remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark>&nbsp; label from the issue.
     - Remove the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E4E669;">Status: In Triage 🔍</mark>&nbsp; to indicate you're done with triaging the issue.
 1. Keep the approved name, description, and owners in the proposal issue, then record the supported fields through a [metadata pull request]({{% siteparam base %}}/contributing/module-metadata/). Metadata may be created before the module source exists; the module stays `Proposed` until it is published.
-5. Use the following text to approve module development
+1. Send the applicable development instructions. No acceptance reply is required.
 
-{{% expand title="➕ Final Confirmation for Proposed Module Owners - Bicep" %}}
+{{% expand title="➕ Development instructions for Bicep module owners" %}}
 
 {{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
 
@@ -122,7 +120,7 @@ You **MUST** still confirm that the requestor is a Microsoft FTE and that they u
 
 {{% /expand %}}
 
-{{% expand title="➕ Final Confirmation for Proposed Module Owners - Terraform" %}}
+{{% expand title="➕ Development instructions for Terraform module owners" %}}
 
 {{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
 
@@ -134,11 +132,7 @@ You **MUST** still confirm that the requestor is a Microsoft FTE and that they u
 
 {{% notice style="important" %}}
 
-Although, it's not directly part of the module proposal triage process, to begin development, module owners and contributors might need additional help from the AVM core team, such as:
-
-1. Update any Azure RBAC permissions for test tenants/subscription, if needed.
-2. In case of **Bicep modules** only:
-    - Confirm that every module owner has approved access through the [AVM Module Contributors access package](https://aka.ms/avm/id/access-package/module-contributor), as outlined in [SNFR20]({{% siteparam base %}}/spec/SNFR20#bicep). Per-module GitHub teams and parent-team assignments are no longer required. Root `metadata.json` determines reviewer notifications; BRM has no per-module `CODEOWNERS` entries.
+Owners must obtain [contributor access]({{% siteparam base %}}/spec/SNFR20) separately. The AVM core team can help with test environment permissions. Metadata does not grant access.
 
 {{% /notice %}}
 
@@ -174,141 +168,35 @@ Once module is developed and `v0.1.0` has been published to the relevant registr
 
 ## Changing module owners
 
-There can be several reasons why a module owner change is needed, e.g., the current owner is leaving the company, changing team, or is no longer able to maintain the module. In such cases, the module ownership needs to be transferred to a new owner. While in most cases the module needs to be [marked as orphaned]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#orphaned-modules) until it's taken over by a new module owner, sometimes, the ownership can be transferred through a "[hot swap]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#hot-swapping-module-owners)", where the current owner directly hands over ownership to another person without the module becoming orphaned first.
+For an existing module, submit a [pull request to the root `metadata.json`]({{% siteparam base %}}/contributing/module-metadata/#ownership-changes). No issue or advance agreement is required to volunteer. Leave closed proposals closed.
 
-{{% notice style="note" %}}
-The original **Module Proposal issue** related to the module in question **MUST remain closed and intact**.
-
-Instead, a **new Orphaned Module issue** must be opened that **MUST remain open** until the ownership is fully confirmed!
-
-Once the **Orphaned Module issue** was closed, it **MUST remain closed**. If the module will subsequently become orphaned again, a new Orphaned Module issue must be opened.
-{{% /notice %}}
+{{< mermaid zoom="false" >}}
+flowchart TD
+    A[Adopt, co-own or transfer] --> B[Submit root metadata.json pull request]
+    B --> C[Check new owners and any removals during review]
+    C -->|Approved| D[Merge to change ownership]
+    C -->|Unresolved| E[Hold the change]
+{{< /mermaid >}}
 
 ### Adding or removing co-owners
 
-Agree changes with the current owners and the AVM core team. Confirm each incoming owner's eligibility, written acceptance of the role, and separate [access approval]({{% siteparam base %}}/spec/SNFR20). Submit the agreed handle changes to the `owners` array in the module's **root** `metadata.json`, following the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/#submit-and-review-a-change). Use bare handles for individuals and qualified handles for approved existing teams. Keep every continuing individual or team owner; children inherit the root's ownership.
-
-Use the [hot-swap process](#hot-swapping-module-owners) for a handover. If no owners remain, follow the [orphaning process](#when-a-module-becomes-orphaned) instead.
+Add yourself to `owners` to co-own a module. Reviewers [check incoming owners](#checking-owner-eligibility) and [verify removals]({{% siteparam base %}}/contributing/module-metadata/#add-remove-or-transfer-owners). Keep all continuing owners.
 
 ### Orphaned modules
 
-If a module meets the criteria described in the "[Orphaned Modules]({{% siteparam base %}}/specs/shared/module-lifecycle/#3-orphaned-modules)" chapter, the module is considered to be orphaned and the below steps must be performed.
-
 #### When a module becomes orphaned
 
-1. Submit an "orphaned module" issue by using the "[Orphaned AVM Module 🟡](https://aka.ms/AVM/OrphanedModule)" issue template.
-1. Make sure the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;, &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark>&nbsp;, and the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F4A460;">Status: Module Orphaned 🟡</mark>&nbsp; labels are assigned to the issue and it is assigned to the "[AVM - Module Triage](https://github.com/orgs/Azure/projects/529)" GitHub project.
-1. Move the issue into the "`Orphaned`" column on the [AVM - Modules Triage](https://aka.ms/avm/moduletriage) GitHub Project board.
-1. Submit and merge the ownership change in a pull request to the module's root `metadata.json`, linked to the orphaned module issue. Set `"owners": []`, removing all individual and team handles, following the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/#orphan-a-module). Do not edit child ownership or set a status field. A published, non-deprecated module with no owners is shown as `Orphaned`; see [how module status is calculated]({{% siteparam base %}}/contributing/module-metadata/#module-status).```
-1. Replace the label &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; with the label &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: In Triage🔍</mark>&nbsp; & Add the appropriate label for the class of module i.e. Resoruce/Pattern/Utility
-1. Try to find a new owner using the AVM communities or await a new module owner to comment and propose themselves on the issue.
+If the last owner leaves without a replacement, [set `owners` to an empty array]({{% siteparam base %}}/contributing/module-metadata/#orphan-a-module). The [module index]({{% siteparam base %}}/indexes/) shows the published, non-deprecated module as `Orphaned` after sync.
 
-For both Bicep and Terraform, the root metadata change is the only module-file change required. No `ORPHANED.md` file, manual `README.md` notice, or README regeneration is required. The [scheduled catalog sync]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates) publishes the new status; do not edit generated indexes or create a module release.
+Keep module issues in the usual module repository. For questions about why a module has no owner, use [AVM Question/Feedback](https://github.com/Azure/Azure-Verified-Modules/issues/new?template=1_question_feedback.yml). See [module support]({{% siteparam base %}}/help-support/module-support/#orphaned-modules).
 
 #### When a new owner is identified
 
-{{% notice style="tip" %}}
-To look for Orphaned Modules:
-
-- Click on the following link to use this saved query ➡️ <a href="https://aka.ms/avm/OrphanedModules">&nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F4A460;">Status: Module Orphaned 🟡</mark>&nbsp;</a> ⬅️.
-- Check the `Orphaned` swim lane on the [Module Triage board](https://aka.ms/avm/moduletriage).
-{{% /notice %}}
-
-1. When a new potential owner is identified, confirm they are a Microsoft FTE and clarify the roles and responsibilities of the module owner:
-    - Clarify they understand and accept what "module ownership" means by replying in a comment to the requestor/proposed owner:
-
-{{% expand title="➕ Standard AVM Core Team Reply to New Owners of an Orphaned Module" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-std-reply-new-orph-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
-
-1. Once the new module owner candidate has confirmed they understand and accept their roles and responsibilities as an AVM module owner
-    - Assign the issue to the confirmed module owner.
-    - Remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F4A460;">Status: Module Orphaned 🟡</mark>&nbsp; and the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark>&nbsp; labels from the issue.
-    - Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#C8E6C9;">Status: Module Available 🟢</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; labels to the issue.
-1. Submit a pull request adding the approved incoming handles to the `owners` array in the module's root `metadata.json`, linked to the orphaned module issue. Obtain approval from either metadata code-owner team and merge the change through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module).
-1. Ensure every new owner has approved access through the [AVM Module Contributors access package](https://aka.ms/avm/id/access-package/module-contributor). See [SNFR20]({{% siteparam base %}}/spec/SNFR20) for the language-specific access requirements.
-1. Use the following text to confirm the new ownership of an orphaned module:
-
-{{% expand title="➕ Final Confirmation for New Owners of an Orphaned Module" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-final-conf-new-orph-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
-
-1. Once the metadata change is reviewed and merged and all access requirements above are complete, close the orphaned module issue with the following message. Closing the issue moves it to "`Done`" on the [AVM - Modules Triage](https://aka.ms/avm/moduletriage) board. The module index updates automatically at the next four-hourly catalog sync.
-
-{{% expand title="➕ Closing remarks for the New Owner(s) of an Orphaned Module" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-final-reply-new-orph-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
+To [adopt an orphaned module]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module), submit a pull request adding yourself to `owners`. No separate comment or confirmation is needed.
 
 ### Hot swapping module owners
 
-When the module owner needs to be changed without the module becoming orphaned, the overall process described in the [Orphaned modules]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#orphaned-modules) chapter needs to be followed, with a few differences.
-
-1. Submit an "orphaned module" issue by using the "[Orphaned AVM Module 🟡](https://aka.ms/AVM/OrphanedModule)" issue template while indicating the GitHub handle of the new owner.
-2. Clarify the roles and responsibilities of the module owner by replying in a comment to the requestor/proposed owner:
-
-{{% expand title="➕ Standard AVM Core Team Reply to the New Owner(s) of an Orphaned Module" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-std-reply-new-orph-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
-
-3. Assign the issue to the new module owner.
-4. Remove these labels:
-    - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;
-    - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark>&nbsp;
-    - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F4A460;">Status: Module Orphaned 🟡</mark>&nbsp;
-5. Add these labels to the issue:
-    - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E4E669;">Status: In Triage 🔍</mark>&nbsp;
-    - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#C8E6C9;">Status: Module Available 🟢</mark>&nbsp;
-    - &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBEF2A;">Status: Owners Identified 🤘</mark>&nbsp; labels to the issue.
-    - Module classification (resource/pattern/utility): &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#D3D3D3;">Class: Resource Module 📦</mark>&nbsp;, &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#A9A9A9;">Class: Pattern Module 📦</mark>&nbsp; or &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#CAD1DE;">Class: Utility Module 📦</mark>&nbsp;
-6. Make sure the issue is assigned to the "[AVM - Module Triage](https://github.com/orgs/Azure/projects/529)" GitHub project, but don't move the issue to the "`Orphaned`" column of this board as it will be automatically moved to the "`Done`" column, once the issue is closed.
-1. Once each incoming owner's eligibility and written consent are confirmed, replace the departing handles with the approved incoming handles in the root `owners` array in the **same metadata change**, retaining every continuing individual or team owner. Remove team handles only if they no longer apply. Obtain approval from either metadata code-owner team and merge through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/#add-remove-or-transfer-owners). Confirm every incoming owner has approved access as described in [SNFR20]({{% siteparam base %}}/spec/SNFR20) before finalizing the handover.
-8. Use the following text to finalize the new ownership transfer:
-
-{{% expand title="➕ Final Confirmation for the New Owner(s) of an Orphaned Module" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-final-conf-new-orph-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
-
-1. Once the metadata change is reviewed and merged and the handover and access requirements above are complete, close the orphaned module issue with the following message. The module index updates automatically at the next four-hourly catalog sync.
-
-{{% expand title="➕ Closing remarks for the New Owner(s) of an Orphaned Module" %}}
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="" >}}
-
-{{% include file="/static/includes/msg-final-reply-new-orph-mod-owners.md" %}}
-
-{{< /highlight >}}
-
-{{% /expand %}}
+For a direct transfer, [add the incoming owners and remove the departing owners in one pull request]({{% siteparam base %}}/contributing/module-metadata/#add-remove-or-transfer-owners). The module stays owned throughout.
 
 ## Deprecated modules
 
@@ -362,7 +250,7 @@ Catalog publication does not perform the required notices or Terraform repositor
 
 ## General feedback/question, documentation update and other standard issues
 
-An issue is a "General Question/Feedback ❔" if it was opened through the ["General Question/Feedback ❔"](https://github.com/Azure/Azure-Verified-Modules/issues/new?assignees=&labels=Type%3A+Question%2FFeedback+%3Araising_hand%3A&projects=&template=question_feedback.yml&title=%5BQuestion%2FFeedback%5D%3A+) issue template, and has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#CB6BA2;color:white;">Type: Question/Feedback 🙋‍♀️</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; applied to it.
+An issue is a "General Question/Feedback ❔" if it was opened through the ["General Question/Feedback ❔"](https://github.com/Azure/Azure-Verified-Modules/issues/new?template=1_question_feedback.yml) issue template, and has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#CB6BA2;color:white;">Type: Question/Feedback 🙋‍♀️</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; applied to it.
 
 An issue is a "AVM Documentation Update 📘" if it was opened through the ["AVM Documentation Update 📘"](https://github.com/Azure/Azure-Verified-Modules/issues/new?template=documentation_update.yml) issue template, and has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#0075CA;color:white;">Type: Documentation 📄</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; applied to it.
 

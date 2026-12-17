@@ -142,7 +142,7 @@ Maintain approved handles in the root `metadata.json` `owners` array through the
 
 ### Handover and adoption
 
-For a handover, follow [hot-swapping module owners]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#hot-swapping-module-owners): update root metadata in one change, obtain metadata code-owner approval, and ensure incoming owners have approved access. Do not remove shared access solely because one module changes owners. If no replacement is available, follow the [orphaning process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-module-becomes-orphaned); to adopt an orphaned module, follow the [adoption process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-new-owner-is-identified).
+For [adoption, co-ownership or handover]({{% siteparam base %}}/contributing/module-metadata/#ownership-changes), submit a pull request updating `owners` in the root module directory's `metadata.json`. Make direct transfers in one change. Obtain contributor access separately. Do not remove shared access solely because one module changes owners.
 
 <span id="4-github-notification-settings"></span>
 

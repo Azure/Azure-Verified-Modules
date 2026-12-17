@@ -105,7 +105,7 @@ For deprecation, follow the [retirement process]({{% siteparam base %}}/help-sup
 Every module has an owner that is responsible for module development and maintenance. One owner can own one or multiple modules. An owner can develop modules alone or lead a team that will develop a module.
 If you want to join a team and to contribute on specific module, please contact module owner.
 
-At this moment, only Microsoft FTEs can be module owners.
+Only Microsoft FTEs can be individual owners or co-owners. [Approved Microsoft teams]({{% siteparam base %}}/specs/shared/team-definitions/#module-owners) can also own modules.
 
 ---
 
@@ -188,7 +188,7 @@ You should use GitHub issues to propose changes or improvements for specific mod
 
 ### I am using module without owner. What will happened if I need update?
 
-[AVM core team]({{% siteparam base %}}/specs/shared/team-definitions/#avm-core-team) will work to assign owner for every module, but it can happen during a time that there are modules without owner. To volunteer, comment on the module's [orphaned module issue](https://aka.ms/AVM/OrphanedModules) and follow the [adoption process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-new-owner-is-identified). At this moment, only Microsoft FTEs can be module owners. Add approved owners through a pull request to the root metadata file and complete access approval separately.
+The AVM core team provides [essential maintenance]({{% siteparam base %}}/help-support/module-support/#orphaned-modules). Report module issues in the usual module repository. Ask why a module has no owner through [AVM Question/Feedback](https://github.com/Azure/Azure-Verified-Modules/issues/new?template=1_question_feedback.yml). To [take ownership]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module), submit a pull request adding yourself to `owners` in the module's root `metadata.json`.
 
 ---
 

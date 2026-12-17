@@ -71,7 +71,7 @@ All module owners **MUST** request access via the **Azure Verified Modules (AVM)
 
 Eligible Microsoft non-FTE module contributors who need recurring upstream access request the [non-FTE package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d). Both packages grant the same AVM group memberships and day-to-day repository access is granted through those groups together with just-in-time (JIT) elevation where applicable.
 
-Group membership provides access but does not establish module ownership. Module ownership remains limited to Microsoft FTEs and must be recorded separately in module metadata.
+Group membership provides access but does not establish module ownership. Record [eligible owners]({{% siteparam base %}}/spec/SNFR8) separately in module metadata.
 
 {{% notice style="tip" %}}
 For the full onboarding process, see the Terraform [Prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/) and [Repository Setup]({{% siteparam base %}}/contributing/terraform/repository-setup/) pages.

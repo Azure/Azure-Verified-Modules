@@ -1,7 +1,7 @@
 <!-- markdownlint-disable -->
 Hi @avm_module_owner,
 
-Thanks for confirming that you wish to own this AVM module and understand the related requirements and responsibilities!
+Thanks for volunteering! The Azure Verified Modules (AVM) core team has approved this proposal.
 
 Check if this module exists in the other IaC language. If so, collaborate with the other owner for consistency. 👍
 

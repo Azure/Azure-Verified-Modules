@@ -14,10 +14,10 @@ flowchart LR
       click Proposed "{{% siteparam base %}}/specs/shared/module-lifecycle/#1-proposed-modules"
       click Available "{{% siteparam base %}}/specs/shared/module-lifecycle/#2-available-modules"
     Proposed --> |Acceptance criteria not met ❌| Rejected[Rejected]
-    Available --> |Module temporarily not maintained| Orphaned["3 - Orphaned 🟡"]
+    Available --> |Last owner removed from metadata| Orphaned["3 - Orphaned 🟡"]
     Orphaned --> |End of life| Deprecated["4 - Deprecated 🔴"]
       click Orphaned "{{% siteparam base %}}/specs/shared/module-lifecycle/#3-orphaned-modules"
-    Orphaned --> |New owner identified| Available
+    Orphaned --> |New owner added to metadata| Available
     Available --> |End of life| Deprecated
       click Deprecated "{{% siteparam base %}}/specs/shared/module-lifecycle/#4-deprecated-modules"
     style Proposed fill:#ADD8E6,stroke:#333,stroke-width:1px
@@ -85,22 +85,19 @@ It is critical to the consumer experience that modules continue to be maintained
 2. If no replacement can be found or the module owner leaves Microsoft without giving warning to the AVM core team, the AVM core team will provide essential maintenance (critical bug and security fixes), as per the [Module Support page]({{% siteparam base %}}/help-support/module-support/)
 3. The AVM core team will continue to try and re-assign the module ownership.
 4. While a module is in an orphaned state, only security and bug fixes **MUST** be made, no new feature development will be worked on until a new owner is found that can then lead this effort for the module.
-5. An issue will be created on the central AVM repo (`Azure/Azure-Verified-Modules`) to track the finding of a new owner for a module.
 
 {{% notice style="info" %}}
 
-To **orphan a module**, submit an [orphaned module](https://aka.ms/AVM/OrphanedModule) issue in the AVM repository. For the required steps, review the related article: [When a module becomes orphaned]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-module-becomes-orphaned).
+When the last owner leaves without a replacement, [set `"owners": []`]({{% siteparam base %}}/contributing/module-metadata/#orphan-a-module) in the root `metadata.json`. For a direct transfer, change both owners in one pull request.
 
-Set `"owners": []` in the root `metadata.json` to remove all individual and team handles, following the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Keep the tracking issue open until ownership is confirmed; the four-hourly [catalog sync]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates) publishes the status in the public index.
-
-[When a new owner is identified]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-new-owner-is-identified), follow the related guidance.
+To [adopt a module]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module), submit a pull request adding yourself to `owners`. No issue is required.
 
 {{% /notice %}}
 
 ### Notification of a Module Becoming Orphaned
 
 {{% notice style="important" %}}
-The tracking issue and generated module index communicate the module's orphaned status. For both Bicep and Terraform, no `ORPHANED.md` file or manual `README.md` notice is required. Orphaning and adoption are metadata-only ownership changes; do not regenerate the README or release a module version for them.
+The [module index]({{% siteparam base %}}/indexes/) shows `Orphaned` after the next [catalog sync]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates). For both Bicep and Terraform, no `ORPHANED.md` file or manual `README.md` notice is required. Orphaning and adoption are metadata-only ownership changes; do not regenerate the README or release a module version for them.
 
 {{% /notice %}}
 

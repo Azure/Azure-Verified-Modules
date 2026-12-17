@@ -25,8 +25,8 @@ The following table shows the number of all available, orphaned and planned **AV
 | #  | <div style="width:250px">Labels</div> | Link and description |
 | -------- | -------- | -------- |
 | 1.   | <mark style="background-image:none;white-space: nowrap;background-color:#ADD8E6;">Type: New Module Proposal 💡</mark> <br> <mark style="background-image:none;white-space: nowrap;background-color:#FF0019;color:white;">Needs: Module Owner 📣</mark> | To become the **owner of a new module**, see [all new modules looking for owners](https://aka.ms/AVM/NeedsModuleOwner) or check out the "*Looking for owners*" swimlane [here](https://aka.ms/AVM/NeedsModuleOwner/Project).   |
-| 2.   | <mark style="background-image:none;white-space: nowrap;background-color:#F4A460;">Status: Module Orphaned 🟡</mark>    | To become the **owner of an orphaned module**, see [all orphaned modules](https://aka.ms/AVM/OrphanedModules) or check out the "*Orphaned*" swimlane [here](https://aka.ms/AVM/OrphanedModules/Project).   |
-| 3.   | <mark style="background-image:none;white-space: nowrap;background-color:#C95474;color:white;">Needs: Module Contributor 📣</mark>  | To become a **co-owner or contribute to a module**, see [all modules looking for contributors](https://aka.ms/AVM/NeedsModuleContributor). |
+| 2.   | Orphaned 🟡 | Find `Orphaned` in the module index. To [adopt the module]({{% siteparam base %}}/contributing/module-metadata/#adopt-an-orphaned-module), submit a pull request adding yourself to the root `metadata.json`. |
+| 3.   | <mark style="background-image:none;white-space: nowrap;background-color:#C95474;color:white;">Needs: Module Contributor 📣</mark>  | To [co-own a module]({{% siteparam base %}}/contributing/module-metadata/#add-remove-or-transfer-owners), submit a metadata pull request. To contribute, see [all modules looking for contributors](https://aka.ms/AVM/NeedsModuleContributor). |
 
 For more details on "**What are the different ways to contribute to AVM?**", see [here]({{% siteparam base %}}/faq/#are-there-different-ways-to-contribute-to-avm).
 
