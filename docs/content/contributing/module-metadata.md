@@ -37,7 +37,7 @@ $metadata = @{
     owners            = @('<approved handle>')
 }
 
-Initialize-AvmModuleMetadata -Path . -InputObject $metadata `
+Initialize-AvmModuleMetadata -InputObject $metadata `
     -Ecosystem terraform -ModuleType resource -WhatIf
 ```
 

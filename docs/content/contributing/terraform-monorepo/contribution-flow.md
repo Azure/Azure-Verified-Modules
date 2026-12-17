@@ -171,7 +171,7 @@ If this is a **new module** and its folder does not exist yet, module owners sho
 
 Before writing code, review the [Terraform specifications]({{% siteparam base %}}/specs/tf/) and [composition guidelines]({{% siteparam base %}}/contributing/terraform-monorepo/composition/) to ensure your contribution complies with AVM's design principles. For a new module, confirm first that every control-plane resource and supported data-plane operation uses AzAPI. Any AzureRM block must satisfy and document the unsupported data-plane exception in [TFFR3]({{% siteparam base %}}/spec/TFFR3).
 
-Work inside the module's folder: `tf/res/<family>/<module>`, `tf/ptn/<module>` or `tf/utl/<module>`. Do not treat the `Azure/avm` root as the module root. See [Directory and File Structure]({{% siteparam base %}}/contributing/terraform-monorepo/composition/#directory-and-file-structure) for the files a module folder contains and the files that fail the module check.
+Run `avm` commands from inside the module folder: `tf/res/<family>/<module>`, `tf/ptn/<module>` or `tf/utl/<module>`. They default to the current folder, so do not run them from the `Azure/avm` root. See [Directory and File Structure]({{% siteparam base %}}/contributing/terraform-monorepo/composition/#directory-and-file-structure) for the files a module folder contains and the files that fail the module check.
 
 ### Initialize local metadata for a new submodule
 
@@ -230,10 +230,10 @@ Because hooks are invoked from an isolated process, anchor paths on `$PSScriptRo
 
 ## 4. Run avm pre-commit
 
-Before raising a pull request, run pre-commit from the module folder, or pass the folder with `-Path`:
+Before raising a pull request, run pre-commit from the module folder:
 
 ```powershell
-avm pre-commit -Path tf/<type>/<module>
+avm pre-commit
 ```
 
 For Terraform modules, this command:
@@ -260,7 +260,7 @@ After committing the pre-commit changes, run the broader pull request checks:
 
 ```powershell
 az login
-avm pr-check -Path tf/<type>/<module>
+avm pr-check
 ```
 
 `avm pr-check` requires a clean Git working tree and Azure credentials because its Conftest policy checks create Terraform plans for the examples. It checks formatting, transformation and generated-file drift, then runs TFLint, Conftest policy checks, AVM convention checks, `terraform validate`, and documentation drift checks. It does **not** run the Terraform test tiers; those remain separate commands so failures are reported independently.
