@@ -130,6 +130,10 @@ The submodule `_header.md` and `_footer.md` **MUST**:
 - Be checked in to source control (they are inputs to documentation generation, not generated artifacts).
 - Be present in every submodule under `modules/`, even if the submodule is not intended to be consumed independently.
 
+{{% notice style="note" %}}
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, `modules/` and `examples/` sit at the module root (`tf/<path>/`) rather than the repository root, and `Avm.Authoring` generates each `README.md` from its central templates. Root modules and submodules there **MUST NOT** contain `_header.md` or `_footer.md`; custom introduction text **MAY** be placed in an optional `README.notes.md`.
+{{% /notice %}}
+
 ### Submodules are full AVM modules
 
 Submodules **MUST** meet every requirement that applies to a top-level AVM Terraform resource module, including (but not limited to):

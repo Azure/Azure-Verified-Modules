@@ -42,3 +42,7 @@ Module owners **MUST** assign these GitHub teams as admins on the GitHub repo of
 
 For detailed steps, please follow this [guidance](https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository#inviting-a-team-or-person).
 {{% /notice %}}
+
+{{% notice style="note" %}}
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, these team permissions are managed centrally on the monorepo and its automation-managed publishing repositories, so module owners do not assign them.
+{{% /notice %}}

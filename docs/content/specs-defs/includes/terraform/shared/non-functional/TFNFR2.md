@@ -23,8 +23,12 @@ priority: 21020
 
 Terraform modules documentation **MUST** be automatically generated via [Terraform Docs](https://github.com/terraform-docs/terraform-docs).
 
-A file called `.terraform-docs.yml` **MUST** be present in the root of the module and have the following content:
+For modules in a standalone repository, a file called `.terraform-docs.yml` **MUST** be present in the root of the module and have the following content:
 
 {{< highlight lineNos="false" type="yaml" wrap="true" title="" >}}
   {{% include file="/static/includes/terraform-docs.yml" %}}
 {{< /highlight >}}
+
+{{% notice style="note" %}}
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, `Avm.Authoring` generates the `README.md` from its central templates. These modules **MUST NOT** contain `.terraform-docs.yml`, `_header.md` or `_footer.md`; custom introduction text **MAY** be placed in an optional `README.notes.md`.
+{{% /notice %}}
