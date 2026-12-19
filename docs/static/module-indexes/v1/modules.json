@@ -162,7 +162,7 @@
             "status": "available",
             "currentVersion": "0.13.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 38592
+            "downloads": 38623
           }
         }
       ]
@@ -778,7 +778,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 232644
+            "downloads": 232786
           }
         }
       ]
@@ -2805,7 +2805,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 856425
+            "downloads": 856743
           }
         }
       ]
@@ -2926,7 +2926,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-05",
-            "downloads": 149924
+            "downloads": 150106
           }
         }
       ]
@@ -3006,7 +3006,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-03",
-            "downloads": 570790
+            "downloads": 571425
           }
         }
       ]
@@ -3615,7 +3615,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 199780
+            "downloads": 199877
           }
         }
       ]
@@ -4146,7 +4146,7 @@
             "status": "available",
             "currentVersion": "0.3.2",
             "firstPublishedIn": "2024-01",
-            "downloads": 803181
+            "downloads": 803598
           }
         }
       ]
@@ -4231,7 +4231,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 99723
+            "downloads": 99763
           }
         }
       ]
@@ -4890,7 +4890,7 @@
             "status": "available",
             "currentVersion": "2.0.2",
             "firstPublishedIn": "2024-08",
-            "downloads": 9617
+            "downloads": 9629
           }
         }
       ]
@@ -5106,7 +5106,7 @@
             "status": "available",
             "currentVersion": "2.0.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 21533
+            "downloads": 21545
           }
         }
       ]
@@ -5360,7 +5360,7 @@
             "status": "available",
             "currentVersion": "2.1.1",
             "firstPublishedIn": "2024-08",
-            "downloads": 17894
+            "downloads": 17897
           }
         }
       ]
@@ -5514,7 +5514,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2026-01",
-            "downloads": 21370
+            "downloads": 21380
           }
         }
       ]
@@ -5603,7 +5603,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 601276
+            "downloads": 601664
           }
         }
       ]
@@ -5869,7 +5869,7 @@
             "status": "available",
             "currentVersion": "0.3.1",
             "firstPublishedIn": "2026-02",
-            "downloads": 105945
+            "downloads": 106017
           }
         }
       ]
@@ -6046,7 +6046,7 @@
             "status": "available",
             "currentVersion": "0.3.1",
             "firstPublishedIn": "2024-07",
-            "downloads": 129663
+            "downloads": 129818
           }
         }
       ]
@@ -6582,7 +6582,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 4326
+            "downloads": 4333
           }
         }
       ]
@@ -6779,7 +6779,7 @@
             "status": "available",
             "currentVersion": "0.15.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 1244560
+            "downloads": 1244897
           }
         }
       ]
@@ -7147,7 +7147,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-06",
-            "downloads": 23341
+            "downloads": 23344
           }
         }
       ]
@@ -7513,7 +7513,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 59570
+            "downloads": 59599
           }
         }
       ]
@@ -7593,7 +7593,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 33978
+            "downloads": 33981
           }
         }
       ]
@@ -7673,7 +7673,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-12",
-            "downloads": 123972
+            "downloads": 123995
           }
         }
       ]
@@ -7800,7 +7800,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 2421
+            "downloads": 2423
           }
         }
       ]
@@ -7920,9 +7920,9 @@
           "moduleType": "resource",
           "moduleStatus": "Available",
           "moduleName": "avm-res-compute-proximityplacementgroup",
-          "modulePath": ".",
-          "repository": "Azure/terraform-azurerm-avm-res-compute-proximityplacementgroup",
-          "repoURL": "https://github.com/Azure/terraform-azurerm-avm-res-compute-proximityplacementgroup",
+          "modulePath": "tf/res/compute/proximity-placement-group",
+          "repository": "Azure/avm",
+          "repoURL": "https://github.com/Azure/avm/tree/main/tf/res/compute/proximity-placement-group",
           "parentModule": null,
           "familyModule": ".",
           "provider": "azurerm",
@@ -7946,9 +7946,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-compute-proximityplacementgroup",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.2.1",
             "firstPublishedIn": "2024-11",
-            "downloads": 11113
+            "downloads": 11114
           }
         }
       ]
@@ -8028,7 +8028,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-12",
-            "downloads": 9580
+            "downloads": 9582
           }
         }
       ]
@@ -8122,7 +8122,7 @@
             "status": "available",
             "currentVersion": "0.11.4",
             "firstPublishedIn": "2024-02",
-            "downloads": 183833
+            "downloads": 183869
           }
         }
       ]
@@ -8261,7 +8261,7 @@
             "status": "available",
             "currentVersion": "0.23.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 4559419
+            "downloads": 4561592
           }
         }
       ]
@@ -8669,7 +8669,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 20968
+            "downloads": 20970
           }
         }
       ]
@@ -8749,7 +8749,7 @@
             "status": "available",
             "currentVersion": "0.9.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1177506
+            "downloads": 1178517
           }
         }
       ]
@@ -9292,7 +9292,7 @@
             "status": "available",
             "currentVersion": "0.11.0",
             "firstPublishedIn": "2025-10",
-            "downloads": 1100079
+            "downloads": 1101505
           }
         }
       ]
@@ -9588,7 +9588,7 @@
             "status": "available",
             "currentVersion": "0.1.9",
             "firstPublishedIn": "2024-09",
-            "downloads": 132225
+            "downloads": 132278
           }
         }
       ]
@@ -9883,7 +9883,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 996327
+            "downloads": 997481
           }
         }
       ]
@@ -10324,7 +10324,7 @@
             "status": "available",
             "currentVersion": "0.3.1",
             "firstPublishedIn": "2025-04",
-            "downloads": 135037
+            "downloads": 135078
           }
         }
       ]
@@ -10576,7 +10576,7 @@
             "status": "available",
             "currentVersion": "2.1.0",
             "firstPublishedIn": "2025-05",
-            "downloads": 109908
+            "downloads": 109974
           }
         }
       ]
@@ -10742,7 +10742,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 2513
+            "downloads": 2515
           }
         }
       ]
@@ -10827,7 +10827,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-09",
-            "downloads": 5571
+            "downloads": 5573
           }
         }
       ]
@@ -10907,7 +10907,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-03",
-            "downloads": 151429
+            "downloads": 151470
           }
         }
       ]
@@ -10992,7 +10992,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 129500
+            "downloads": 129594
           }
         }
       ]
@@ -11125,7 +11125,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 119792
+            "downloads": 119859
           }
         }
       ]
@@ -11210,7 +11210,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 76220
+            "downloads": 76263
           }
         }
       ]
@@ -11295,7 +11295,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 124382
+            "downloads": 124474
           }
         }
       ]
@@ -11375,7 +11375,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 30239
+            "downloads": 30279
           }
         }
       ]
@@ -12077,7 +12077,7 @@
             "status": "available",
             "currentVersion": "0.3.2",
             "firstPublishedIn": "2024-08",
-            "downloads": 261959
+            "downloads": 262169
           }
         }
       ]
@@ -12734,7 +12734,7 @@
             "status": "available",
             "currentVersion": "0.13.0",
             "firstPublishedIn": "2025-05",
-            "downloads": 621190
+            "downloads": 621463
           }
         }
       ]
@@ -13416,7 +13416,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-08",
-            "downloads": 39580
+            "downloads": 39582
           }
         }
       ]
@@ -13874,7 +13874,7 @@
             "status": "available",
             "currentVersion": "3.1.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 7079
+            "downloads": 7082
           }
         }
       ]
@@ -15241,7 +15241,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-12",
-            "downloads": 17435
+            "downloads": 17448
           }
         }
       ]
@@ -15406,7 +15406,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 227634
+            "downloads": 228002
           }
         }
       ]
@@ -15779,7 +15779,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-08",
-            "downloads": 4446
+            "downloads": 4450
           }
         }
       ]
@@ -15820,7 +15820,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-11",
-            "downloads": 3990
+            "downloads": 3991
           }
         }
       ]
@@ -16533,7 +16533,7 @@
             "status": "available",
             "currentVersion": "2.0.5",
             "firstPublishedIn": "2024-08",
-            "downloads": 18559
+            "downloads": 18561
           }
         }
       ]
@@ -16618,7 +16618,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 22517
+            "downloads": 22641
           }
         }
       ]
@@ -16698,7 +16698,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-10",
-            "downloads": 8826
+            "downloads": 8869
           }
         }
       ]
@@ -16778,7 +16778,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 133160
+            "downloads": 133191
           }
         }
       ]
@@ -16858,7 +16858,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 906183
+            "downloads": 906869
           }
         }
       ]
@@ -16953,9 +16953,9 @@
           "moduleType": "resource",
           "moduleStatus": "Available",
           "moduleName": "avm-res-insights-datacollectionendpoint",
-          "modulePath": ".",
-          "repository": "Azure/terraform-azurerm-avm-res-insights-datacollectionendpoint",
-          "repoURL": "https://github.com/Azure/terraform-azurerm-avm-res-insights-datacollectionendpoint",
+          "modulePath": "tf/res/insights/data-collection-endpoint",
+          "repository": "Azure/avm",
+          "repoURL": "https://github.com/Azure/avm/tree/main/tf/res/insights/data-collection-endpoint",
           "parentModule": null,
           "familyModule": ".",
           "provider": "azurerm",
@@ -16979,9 +16979,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-insights-datacollectionendpoint",
           "registry": {
             "status": "available",
-            "currentVersion": "0.3.0",
+            "currentVersion": "0.3.1",
             "firstPublishedIn": "2024-07",
-            "downloads": 58043
+            "downloads": 58087
           }
         }
       ]
@@ -17063,7 +17063,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-04",
-            "downloads": 58502
+            "downloads": 58601
           }
         }
       ]
@@ -17227,7 +17227,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 2722
+            "downloads": 2749
           }
         }
       ]
@@ -17628,7 +17628,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-07",
-            "downloads": 5414
+            "downloads": 5430
           }
         }
       ]
@@ -17706,7 +17706,7 @@
             "status": "available",
             "currentVersion": "0.13.2",
             "firstPublishedIn": "2023-09",
-            "downloads": 6199086
+            "downloads": 6202896
           }
         }
       ]
@@ -18291,7 +18291,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-04",
-            "downloads": 4833
+            "downloads": 4837
           }
         }
       ]
@@ -18974,7 +18974,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 59060
+            "downloads": 59073
           }
         }
       ]
@@ -19106,7 +19106,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 113930
+            "downloads": 113960
           }
         }
       ]
@@ -19379,7 +19379,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 38716
+            "downloads": 38733
           }
         }
       ]
@@ -19463,7 +19463,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 4189416
+            "downloads": 4192011
           }
         }
       ]
@@ -19740,7 +19740,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-10",
-            "downloads": 401
+            "downloads": 402
           }
         }
       ]
@@ -20187,7 +20187,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 9027
+            "downloads": 9033
           }
         }
       ]
@@ -20710,7 +20710,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-02",
-            "downloads": 252576
+            "downloads": 252675
           }
         }
       ]
@@ -20840,7 +20840,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 560859
+            "downloads": 561033
           }
         }
       ]
@@ -20924,7 +20924,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 70284
+            "downloads": 70292
           }
         }
       ]
@@ -21008,7 +21008,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 790829
+            "downloads": 791196
           }
         }
       ]
@@ -21088,7 +21088,7 @@
             "status": "available",
             "currentVersion": "0.11.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 863373
+            "downloads": 863746
           }
         }
       ]
@@ -21168,7 +21168,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 16400
+            "downloads": 16405
           }
         }
       ]
@@ -21253,7 +21253,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2023-11",
-            "downloads": 529226
+            "downloads": 529485
           }
         }
       ]
@@ -21536,7 +21536,7 @@
             "status": "available",
             "currentVersion": "0.9.0",
             "firstPublishedIn": "2024-04",
-            "downloads": 739851
+            "downloads": 740244
           }
         }
       ]
@@ -21702,7 +21702,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 332778
+            "downloads": 333191
           }
         }
       ]
@@ -22307,7 +22307,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 70862
+            "downloads": 70888
           }
         }
       ]
@@ -22477,7 +22477,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 1146684
+            "downloads": 1147163
           }
         }
       ]
@@ -22637,7 +22637,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 21176
+            "downloads": 21198
           }
         }
       ]
@@ -22748,7 +22748,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 52957
+            "downloads": 52998
           }
         }
       ]
@@ -22831,7 +22831,7 @@
             "status": "available",
             "currentVersion": "0.6.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 894072
+            "downloads": 894598
           }
         }
       ]
@@ -23077,7 +23077,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 6217
+            "downloads": 6221
           }
         }
       ]
@@ -23159,7 +23159,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2023-12",
-            "downloads": 1511999
+            "downloads": 1513822
           }
         }
       ]
@@ -23243,7 +23243,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 23797
+            "downloads": 23818
           }
         }
       ]
@@ -23317,7 +23317,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-01",
-            "downloads": 17582
+            "downloads": 17592
           }
         }
       ]
@@ -23954,7 +23954,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 5505913
+            "downloads": 5509376
           }
         }
       ]
@@ -24028,7 +24028,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-04",
-            "downloads": 8181
+            "downloads": 8185
           }
         }
       ]
@@ -24379,7 +24379,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 111154
+            "downloads": 111189
           }
         }
       ]
@@ -24588,7 +24588,7 @@
             "status": "available",
             "currentVersion": "0.6.0",
             "firstPublishedIn": "2024-03",
-            "downloads": 1983598
+            "downloads": 1984861
           }
         }
       ]
@@ -25388,7 +25388,7 @@
             "status": "available",
             "currentVersion": "0.3.1",
             "firstPublishedIn": "2024-09",
-            "downloads": 961513
+            "downloads": 962131
           }
         }
       ]
@@ -25631,7 +25631,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1361548
+            "downloads": 1362158
           }
         }
       ]
@@ -25685,9 +25685,9 @@
           "moduleType": "resource",
           "moduleStatus": "Available",
           "moduleName": "avm-res-network-publicipprefix",
-          "modulePath": ".",
-          "repository": "Azure/terraform-azurerm-avm-res-network-publicipprefix",
-          "repoURL": "https://github.com/Azure/terraform-azurerm-avm-res-network-publicipprefix",
+          "modulePath": "tf/res/network/public-ip-prefix",
+          "repository": "Azure/avm",
+          "repoURL": "https://github.com/Azure/avm/tree/main/tf/res/network/public-ip-prefix",
           "parentModule": null,
           "familyModule": ".",
           "provider": "azurerm",
@@ -25711,9 +25711,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-network-publicipprefix",
           "registry": {
             "status": "available",
-            "currentVersion": "0.2.0",
+            "currentVersion": "0.2.1",
             "firstPublishedIn": "2025-04",
-            "downloads": 30017
+            "downloads": 30022
           }
         }
       ]
@@ -25797,7 +25797,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 1855380
+            "downloads": 1856437
           }
         }
       ]
@@ -25994,7 +25994,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 17095
+            "downloads": 17096
           }
         }
       ]
@@ -26545,7 +26545,7 @@
             "status": "available",
             "currentVersion": "0.23.0",
             "firstPublishedIn": "2025-07",
-            "downloads": 9694540
+            "downloads": 9700990
           }
         }
       ]
@@ -27178,7 +27178,7 @@
             "status": "available",
             "currentVersion": "0.8.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 1904586
+            "downloads": 1906074
           }
         }
       ]
@@ -27669,7 +27669,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 12331
+            "downloads": 12347
           }
         }
       ]
@@ -27823,7 +27823,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 49
+            "downloads": 50
           }
         }
       ]
@@ -27903,7 +27903,7 @@
             "status": "available",
             "currentVersion": "1.4.1",
             "firstPublishedIn": "2025-01",
-            "downloads": 258042
+            "downloads": 258109
           }
         }
       ]
@@ -28590,7 +28590,7 @@
             "status": "available",
             "currentVersion": "0.0.4",
             "firstPublishedIn": "2025-10",
-            "downloads": 24265
+            "downloads": 24266
           }
         }
       ]
@@ -28711,7 +28711,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-01",
-            "downloads": 8126
+            "downloads": 8127
           }
         }
       ]
@@ -29359,7 +29359,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 4427694
+            "downloads": 4430808
           }
         }
       ]
@@ -29476,7 +29476,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 277397
+            "downloads": 277465
           }
         }
       ]
@@ -29716,7 +29716,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 445384
+            "downloads": 445781
           }
         }
       ]
@@ -30343,7 +30343,7 @@
             "status": "available",
             "currentVersion": "1.1.0",
             "firstPublishedIn": "2026-06",
-            "downloads": 4363
+            "downloads": 4365
           }
         }
       ]
@@ -30804,7 +30804,7 @@
             "status": "available",
             "currentVersion": "0.3.3",
             "firstPublishedIn": "2026-02",
-            "downloads": 109383
+            "downloads": 109446
           }
         }
       ]
@@ -31199,7 +31199,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 796025
+            "downloads": 796587
           }
         }
       ]
@@ -31871,7 +31871,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-02",
-            "downloads": 38884
+            "downloads": 38885
           }
         }
       ]
@@ -31951,7 +31951,7 @@
             "status": "available",
             "currentVersion": "0.11.2",
             "firstPublishedIn": "2024-11",
-            "downloads": 6525733
+            "downloads": 6531205
           }
         }
       ]
@@ -33107,7 +33107,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-05",
-            "downloads": 2196
+            "downloads": 2200
           }
         }
       ]
@@ -33439,7 +33439,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2026-05",
-            "downloads": 371
+            "downloads": 372
           }
         }
       ]
@@ -33663,7 +33663,7 @@
             "status": "available",
             "currentVersion": "2.1.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 14979
+            "downloads": 14986
           }
         }
       ]
@@ -33923,7 +33923,7 @@
             "status": "available",
             "currentVersion": "2.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 728342
+            "downloads": 729085
           }
         }
       ]
@@ -34018,7 +34018,7 @@
             "status": "available",
             "currentVersion": "0.25.1",
             "firstPublishedIn": "2024-02",
-            "downloads": 987020
+            "downloads": 987834
           }
         },
         {
@@ -35216,7 +35216,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2024-02",
-            "downloads": 133259
+            "downloads": 133442
           }
         }
       ]
@@ -35432,7 +35432,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 5754
+            "downloads": 5760
           }
         }
       ]
@@ -35478,7 +35478,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-09",
-            "downloads": 4218
+            "downloads": 4222
           }
         }
       ]
@@ -36017,7 +36017,7 @@
             "status": "available",
             "currentVersion": "0.15.1",
             "firstPublishedIn": "2025-07",
-            "downloads": 281587
+            "downloads": 281661
           }
         }
       ]
@@ -36245,7 +36245,7 @@
             "status": "available",
             "currentVersion": "0.5.3",
             "firstPublishedIn": "2025-09",
-            "downloads": 9169
+            "downloads": 9173
           }
         }
       ]
@@ -36410,7 +36410,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 2264
+            "downloads": 2266
           }
         }
       ]
@@ -36451,7 +36451,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 1602
+            "downloads": 1604
           }
         }
       ]
@@ -36492,7 +36492,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-11",
-            "downloads": 1605
+            "downloads": 1606
           }
         }
       ]
@@ -36533,7 +36533,7 @@
             "status": "available",
             "currentVersion": "0.7.0",
             "firstPublishedIn": "2025-01",
-            "downloads": 15645
+            "downloads": 15654
           }
         }
       ]
@@ -36581,7 +36581,7 @@
             "status": "available",
             "currentVersion": "0.24.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 731823
+            "downloads": 732249
           }
         }
       ]
@@ -36627,7 +36627,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-07",
-            "downloads": 168
+            "downloads": 169
           }
         }
       ]
@@ -36673,7 +36673,7 @@
             "status": "available",
             "currentVersion": "0.1.1",
             "firstPublishedIn": "2026-07",
-            "downloads": 320
+            "downloads": 321
           }
         }
       ]
@@ -36756,7 +36756,7 @@
             "status": "available",
             "currentVersion": "0.18.6",
             "firstPublishedIn": "2025-10",
-            "downloads": 415469
+            "downloads": 415672
           }
         }
       ]
@@ -36948,7 +36948,7 @@
             "status": "available",
             "currentVersion": "0.19.0",
             "firstPublishedIn": "2025-03",
-            "downloads": 363888
+            "downloads": 364134
           }
         }
       ]
@@ -37561,7 +37561,7 @@
             "status": "available",
             "currentVersion": "0.10.0",
             "firstPublishedIn": "2023-12",
-            "downloads": 534800
+            "downloads": 535134
           }
         }
       ]
@@ -38269,7 +38269,7 @@
             "status": "available",
             "currentVersion": "0.2.2",
             "firstPublishedIn": "2024-09",
-            "downloads": 19969
+            "downloads": 19972
           }
         }
       ]
@@ -38554,7 +38554,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2024-07",
-            "downloads": 14859
+            "downloads": 14876
           }
         }
       ]
@@ -38630,7 +38630,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2024-05",
-            "downloads": 9902
+            "downloads": 9917
           }
         }
       ]
@@ -39335,7 +39335,7 @@
             "status": "available",
             "currentVersion": "3.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 4960
+            "downloads": 4962
           }
         }
       ]
@@ -39569,7 +39569,7 @@
             "status": "available",
             "currentVersion": "0.1.0",
             "firstPublishedIn": "2026-11",
-            "downloads": 33
+            "downloads": 34
           }
         }
       ]
@@ -39910,7 +39910,7 @@
             "status": "available",
             "currentVersion": "0.6.2",
             "firstPublishedIn": "2024-08",
-            "downloads": 33539
+            "downloads": 33544
           }
         }
       ]
@@ -40115,7 +40115,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2025-11",
-            "downloads": 9331
+            "downloads": 9333
           }
         }
       ]
@@ -40280,7 +40280,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 4036
+            "downloads": 4039
           }
         }
       ]
@@ -40364,7 +40364,7 @@
             "status": "available",
             "currentVersion": "1.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 5461
+            "downloads": 5463
           }
         }
       ]
@@ -40405,7 +40405,7 @@
             "status": "available",
             "currentVersion": "1.1.0",
             "firstPublishedIn": "2024-08",
-            "downloads": 5394
+            "downloads": 5396
           }
         }
       ]
@@ -41098,9 +41098,9 @@
           "moduleType": "utility",
           "moduleStatus": "Available",
           "moduleName": "avm-utl-interfaces",
-          "modulePath": ".",
-          "repository": "Azure/terraform-azure-avm-utl-interfaces",
-          "repoURL": "https://github.com/Azure/terraform-azure-avm-utl-interfaces",
+          "modulePath": "tf/utl/interfaces",
+          "repository": "Azure/avm",
+          "repoURL": "https://github.com/Azure/avm/tree/main/tf/utl/interfaces",
           "parentModule": null,
           "familyModule": ".",
           "provider": "azure",
@@ -41124,9 +41124,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-utl-interfaces",
           "registry": {
             "status": "available",
-            "currentVersion": "0.10.1",
+            "currentVersion": "0.10.2",
             "firstPublishedIn": "2025-01",
-            "downloads": 10334116
+            "downloads": 10349303
           }
         }
       ]
@@ -41254,7 +41254,7 @@
             "status": "available",
             "currentVersion": "0.4.1",
             "firstPublishedIn": "2025-11",
-            "downloads": 766165
+            "downloads": 766651
           }
         }
       ]
@@ -42117,7 +42117,7 @@
             "status": "available",
             "currentVersion": "0.5.0",
             "firstPublishedIn": "2025-04",
-            "downloads": 101802
+            "downloads": 101956
           }
         }
       ]
@@ -42158,7 +42158,7 @@
             "status": "available",
             "currentVersion": "0.3.0",
             "firstPublishedIn": "2026-09",
-            "downloads": 472874
+            "downloads": 474520
           }
         }
       ]
@@ -42201,7 +42201,7 @@
             "status": "available",
             "currentVersion": "0.3.1",
             "firstPublishedIn": "2025-03",
-            "downloads": 369899
+            "downloads": 370151
           }
         }
       ]
@@ -42242,7 +42242,7 @@
             "status": "available",
             "currentVersion": "0.1.6",
             "firstPublishedIn": "2024-06",
-            "downloads": 14382
+            "downloads": 14384
           }
         }
       ]
@@ -42316,7 +42316,7 @@
             "status": "available",
             "currentVersion": "0.13.2",
             "firstPublishedIn": "2024-09",
-            "downloads": 164610
+            "downloads": 164624
           }
         }
       ]
@@ -42396,7 +42396,7 @@
             "status": "available",
             "currentVersion": "0.24.0",
             "firstPublishedIn": "2024-06",
-            "downloads": 627133
+            "downloads": 627442
           }
         }
       ]
@@ -42477,7 +42477,7 @@
             "status": "available",
             "currentVersion": "0.14.1",
             "firstPublishedIn": "2023-09",
-            "downloads": 295263
+            "downloads": 295317
           }
         }
       ]
@@ -42846,7 +42846,7 @@
             "status": "available",
             "currentVersion": "0.2.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 1082
+            "downloads": 1084
           }
         }
       ]
@@ -43200,7 +43200,7 @@
             "status": "available",
             "currentVersion": "0.15.0",
             "firstPublishedIn": "2024-10",
-            "downloads": 5376779
+            "downloads": 5380157
           }
         }
       ]
@@ -43241,7 +43241,7 @@
             "status": "available",
             "currentVersion": "0.4.0",
             "firstPublishedIn": "2025-09",
-            "downloads": 1056975
+            "downloads": 1058147
           }
         }
       ]
@@ -43757,9 +43757,9 @@
           "moduleType": "utility",
           "moduleStatus": "Available",
           "moduleName": "avm-utl-sku-finder",
-          "modulePath": ".",
-          "repository": "Azure/terraform-azapi-avm-utl-sku-finder",
-          "repoURL": "https://github.com/Azure/terraform-azapi-avm-utl-sku-finder",
+          "modulePath": "tf/utl/sku-finder",
+          "repository": "Azure/avm",
+          "repoURL": "https://github.com/Azure/avm/tree/main/tf/utl/sku-finder",
           "parentModule": null,
           "familyModule": ".",
           "provider": "azapi",
@@ -43785,9 +43785,9 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-utl-sku-finder",
           "registry": {
             "status": "available",
-            "currentVersion": "0.4.2",
+            "currentVersion": "0.4.3",
             "firstPublishedIn": "2024-12",
-            "downloads": 62251
+            "downloads": 62258
           }
         }
       ]
@@ -44221,7 +44221,7 @@
             "status": "available",
             "currentVersion": "0.0.3",
             "firstPublishedIn": "2026-05",
-            "downloads": 667
+            "downloads": 668
           }
         }
       ]
@@ -44256,7 +44256,7 @@
             "status": "available",
             "currentVersion": "0.10.3",
             "firstPublishedIn": "2024-02",
-            "downloads": 274792
+            "downloads": 274877
           }
         }
       ]
