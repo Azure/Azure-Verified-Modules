@@ -18,9 +18,11 @@ Individuals can be members of multiple teams, at once, that are defined below.
 
 GitHub Team: [`@Azure/avm-core-team`](https://github.com/orgs/Azure/teams/avm-core-team)
 
+The AVM core team is part of the Azure Deployments team within Microsoft's Azure engineering organization.
+
 The AVM core team are responsible for:
 
-1. **Managing the AVM Solution**: Leading and managing AVM from a technical standpoint, ensuring the maintenance and growth of the Public Bicep Registry's repository and the Terraform Registry. Governing the lifecycle and support SLAs for all AVM modules, as well as providing overall governance and overseeing/facilitating the contribution process.
+1. **Managing the AVM Solution**: Leading and managing AVM from a technical standpoint, ensuring the maintenance and growth of the Public Bicep Registry's repository and the Terraform Registry. Governing the lifecycle and support model for all AVM modules, as well as providing overall governance and overseeing/facilitating the contribution process.
 2. **Testing and quality enforcement**: Developing, operating and enforcing the test framework and related tooling with all its quality gates. Providing initial reviews for all modules, making sure all standards are met.
 3. **Documentation**: Defining and refining principles, contribution and consumption guidelines, specifications and procedures related to AVM modules, maintaining and publishing all related documentation on the program's public website.
 4. **Community Engagement**: Organizing internal and external events, such as hackathons, office hours, community calls and training events for current and future module owners and contributors. Presenting in live events both publicly and internally; publishing blog posts and videos on YouTube, etc.
@@ -35,7 +37,7 @@ The team includes both technical and non-technical team members who are all Micr
 
 {{% notice style="important" %}}
 
-Today, module owners **MUST** be Microsoft FTEs. This is to ensure that within AVM the long-term support for each module can be upheld and honoured.
+Today, module owners **MUST** be Microsoft FTEs. This is to ensure that within AVM the long-term support for each module can be upheld and honored.
 
 {{% /notice %}}
 
@@ -54,7 +56,11 @@ Module owners are responsible for:
     - Module Feature Request Triage & Additions
 4. **Managing additional module contributors**
 
-Ideally there **SHOULD** be at least 2 module owners per module who **MUST** be added to a [GitHub Team in the `Azure` organization.]({{%siteparam base%}}/spec/SNFR20/)
+Ideally there **SHOULD** be at least 2 module owners per module. Every approved owner **MUST** be recorded in the root `metadata.json` file's `owners` array through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/).
+
+Each owner **MUST** also obtain access through the FTE [AVM Module Contributors access package]({{% siteparam base %}}/spec/SNFR20). Recording ownership in metadata does not grant access.
+
+AVM plans to introduce module ownership tiers in early 2027. See [Module Ownership Tiers]({{% siteparam base %}}/specs/shared/module-ownership-tiers/).
 
 ### Module Contributors
 
@@ -68,7 +74,7 @@ Module Contributors are responsible for:
 
 - Assisting the Module Owners with their responsibilities
 
-Module Contributors **MUST** be added to a separate [GitHub Team in the `Azure` organization]({{%siteparam base%}}/spec/SNFR20/) that the Module Owners manage and are maintainers of.
+Contributing to a module does not require a per-module GitHub team or AVM access package. Most contributors work in forks and submit changes for review. Eligible Microsoft non-FTE contributors who need recurring upstream access can request the [non-FTE access package]({{% siteparam base %}}/spec/SNFR20); that access does not confer module ownership.
 
 ### Product Groups
 
@@ -109,7 +115,7 @@ The below table defines a RACI to be adopted by all parties referenced in the ta
 | ------------------------------------------------------------------------------------------------ | ------------- | ------------------- | ------------- | -------------- | ----- |
 | Build/Construct an AVM Module                                                                    | R, A          | R, C                | C, I          | I              |       |
 | Publish a Bicep AVM Module to the Bicep Public Registry                                          | R, A          | C, I                | C, I          | I              |       |
-| Publish a Terraform AVM Module to the Terraform Registry                                         | C, I          | I                   | R, A          | I              | Publishing is managed by the AVM core team via HCP Terraform |
+| Publish a Terraform AVM Module to the Terraform Registry                                         | A             | C, I                | R          | I              | Publishing is managed by the AVM core team via HCP Terraform |
 | Manage and maintain tooling/testing frameworks pertaining to module quality                      | C, I          | C, I                | R, A          | C, I           |       |
 | Manage/run the AVM central backlog (module proposals, orphaned modules, test enhancements, etc.) | C, I          | C, I                | R, A          | C, I           |       |
 | Provide day-to-day (BAU) module support                                                          | R, A          | R, C                | I             | I              |       |

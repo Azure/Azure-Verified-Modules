@@ -25,7 +25,7 @@ A module owner **MUST** make the following GitHub teams in the Azure GitHub orga
 
 ### Bicep
 
-- [`@Azure/avm-core-team-technical-bicep`](https://github.com/orgs/Azure/teams/avm-core-team-technical-bicep) = AVM Core Team
+- [`@Azure/azure-verified-modules-tooling-contributors`](https://github.com/orgs/Azure/teams/azure-verified-modules-tooling-contributors) = AVM Core Team
 - [`@Azure/bicep-admins`](https://github.com/orgs/Azure/teams/bicep-admins) = Bicep PG team
 
 {{% notice style="note" %}}
@@ -34,11 +34,15 @@ These required GitHub teams are already associated to the [BRM](https://aka.ms/B
 
 ### Terraform
 
-- [`@Azure/avm-core-team-technical-terraform`](https://github.com/orgs/Azure/teams/avm-core-team-technical-terraform) = AVM Core Team
+- [`@Azure/azure-verified-modules-tooling-contributors`](https://github.com/orgs/Azure/teams/azure-verified-modules-tooling-contributors) = AVM Core Team
 - [`@Azure/terraform-avm`](https://github.com/orgs/Azure/teams/terraform-avm) = Terraform PG
 
 {{% notice style="important" %}}
 Module owners **MUST** assign these GitHub teams as admins on the GitHub repo of the module in question.
 
 For detailed steps, please follow this [guidance](https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository#inviting-a-team-or-person).
+{{% /notice %}}
+
+{{% notice style="note" %}}
+For modules developed in the [`Azure/avm`](https://github.com/Azure/avm) monorepo, these team permissions are managed centrally on the monorepo and its automation-managed publishing repositories, so module owners do not assign them.
 {{% /notice %}}

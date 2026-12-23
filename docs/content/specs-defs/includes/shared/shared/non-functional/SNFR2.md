@@ -28,6 +28,22 @@ Each test **MUST** run and complete without user inputs successfully, for automa
 
 Each test **MUST** also destroy/clean-up its resources and test dependencies following a run.
 
+### Required examples by module class
+
+| Module class | Bicep | Terraform |
+| --- | --- | --- |
+| Resource | Execute `defaults` and `waf-aligned` in `/tests/e2e/` | Execute `examples/defaults` and `examples/waf-aligned` |
+| Pattern | Execute `defaults` in `/tests/e2e/`; `waf-aligned` is optional | Execute `examples/defaults`; `examples/waf-aligned` is optional |
+| Utility | Execute `defaults` in `/tests/e2e/`; `waf-aligned` is optional | Execute `examples/defaults`; `examples/waf-aligned` is optional |
+
+Required examples must contain a real executable scenario. They must not be placeholders, documentation-only scaffolds, or ignored with `.e2eignore`.
+
+The defaults scenario relies on required and applicable conditional module inputs plus module defaults. It should not supply optional module inputs merely to change the scenario. Test-harness prerequisites, deployment scopes, dependency resources, and telemetry controls must be separate and explicit. Required location or telemetry inputs may be supplied by the harness, but must not be presented as evidence of a WAF-aligned module setting.
+
+For Terraform, submodules have no separate required example directory. Exercise submodule behavior through parent-module examples under direct `examples/<name>/` roots.
+
+The name `waf-aligned` is naming compatibility, not proof of semantic compliance. A resource module must implement the applicable WAF recommendations; optional pattern or utility WAF examples must not be inferred to satisfy such a claim.
+
 {{% notice style="tip" %}}
 
 To see a directory and file structure for a module, see the language specific contribution guide.
@@ -57,17 +73,29 @@ Module owners **MUST**:
 #### Terraform
 
 ```terraform
-resource "azurerm_resource_group" "example" {
-  name     = "rsg-test-001"
-  location = "West Europe"
+resource "azapi_resource" "resource_group" {
+  type      = "Microsoft.Resources/resourceGroups@2024-03-01"
+  name      = "rsg-test-001"
+  parent_id = "/subscriptions/${data.azapi_client_config.current.subscription_id}"
+  location  = "West Europe"
+  body      = {}
+  response_export_values = []
 }
 
-resource "azurerm_log_analytics_workspace" "example" {
-  name                = "law-test-001"
-  location            = azurerm_resource_group.example.location
-  resource_group_name = azurerm_resource_group.example.name
-  sku                 = "PerGB2018"
-  retention_in_days   = 30
+resource "azapi_resource" "log_analytics_workspace" {
+  type      = "Microsoft.OperationalInsights/workspaces@2023-09-01"
+  name      = "law-test-001"
+  parent_id = azapi_resource.resource_group.id
+  location  = azapi_resource.resource_group.location
+  body = {
+    properties = {
+      sku = {
+        name = "PerGB2018"
+      }
+      retentionInDays = 30
+    }
+  }
+  response_export_values = []
 }
 ```
 
@@ -101,7 +129,7 @@ A skipped test case is still added to the 'Usage Examples' section of the module
 
 You **MUST** add a note to the tests metadata description, which explains the excemption.
 
-If you require that a test is skipped and add an “.e2eignore” file (e.g. `\<module\>/tests/e2e/\<testname\>/.e2eignore`) to a pull request, a member of the AVM Core Technical Bicep Team must approve set pull request. The content of the file is logged the module's workflow runs and transparently communicates why the test case is skipped during the deployment validation stage. It iss hence important to specify the reason for skipping the deployment in this file.
+If you require that a test is skipped and add an “.e2eignore” file (e.g. `\<module\>/tests/e2e/\<testname\>/.e2eignore`) to a pull request, a member of the AVM Core Technical Bicep Team must approve set pull request. The content of the file is logged in the PR check runs and transparently communicates why the test case is skipped during the deployment validation stage. It iss hence important to specify the reason for skipping the deployment in this file.
 
 Sample filecontent:
 
@@ -110,13 +138,15 @@ The test is skipped, as only one instance of this service can be deployed to a s
 ```
 
 {{% notice style="note" %}}
-For resource modules, the 'defaults' and 'waf-aligned' tests can't be skipped.
+Required examples cannot be skipped. This is `defaults` for every module class and, for resource modules, `waf-aligned` in addition. Optional WAF or additional examples may be skipped under the language-specific rules below.
 {{% /notice %}}
 
   {{% /tab %}}
   {{% tab title="Terraform" %}}
 
 The deployment of a test can be skipped by adding a `.e2eignore` file into a test folder (e.g. /examples/\<testname\>).
+
+Required examples cannot contain `.e2eignore`. Optional examples may be skipped with a reason in the marker file.
 
   {{% /tab %}}
 {{% /tabs %}}

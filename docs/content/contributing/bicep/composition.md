@@ -2,6 +2,7 @@
 title: Bicep Composition
 linktitle: Composition
 description: Bicep Composition description for the Azure Verified Modules (AVM) program
+weight: 3
 ---
 
 {{% notice style="important" %}}
@@ -20,13 +21,14 @@ Before jumping on implementing your contribution, please review the AVM Module s
 
 Each Bicep AVM module of the [`Azure/bicep-registry-modules`](https://github.com/Azure/bicep-registry-modules) (BRM) repository must be implemented as per the structure described in [BCPNFR23]({{% siteparam base %}}/spec/BCPNFR23).
 
-For new modules, the files can be created automatically, once the parent folder exists. This example shows how to create a res module `res/compute/virtual-machine`.
+For an approved new module, run `avm init` from the root of the Bicep registry checkout. It creates the missing module and provider directories, metadata, Bicep source, version and changelog files, and root end-to-end test templates without overwriting existing files. For example, replace the path below with the approved resource module path:
 
 ```powershell
-Set-Location -Path ".\avm\"
-New-Item -ItemType Directory -Path ".\res\compute\virtual-machine"
-Set-AVMModule -ModuleFolderPath .\res\compute\virtual-machine
+$modulePath = 'avm/res/compute/<approved-module>'
+avm init -Ecosystem bicep -ModuleType resource -Path $modulePath
 ```
+
+Once you have implemented the source and tests, run `avm pre-commit` from the module directory to build `main.json` and generate the README. See [initializing and updating module files]({{% siteparam base %}}/contributing/bicep/contribution-flow/) for the full local workflow. To register an approved proposal **without** creating `main.bicep`, follow the [metadata-only proposal guide]({{% siteparam base %}}/contributing/module-metadata/#create-only-metadata-for-an-approved-bicep-proposal) instead.
 
 ## Code Styling
 
@@ -61,7 +63,7 @@ Modules enable you to reuse code from a Bicep file in other Bicep files. As such
 Make sure to review all specifications covering module properties and usage.
 
 {{% notice style="tip" %}}
-See examples in specifications [BCPFR1]({{% siteparam base %}}/spec/BCPFR1) for resource modules and [PMNFR2](/{{% siteparam base %}}/spec/PMNFR2) for pattern modules.
+See examples in specifications [BCPFR1]({{% siteparam base %}}/spec/BCPFR1) for resource modules and [PMNFR2]({{% siteparam base %}}/spec/PMNFR2) for pattern modules.
 {{% /notice %}}
 
 ### Outputs
@@ -184,7 +186,7 @@ resource <modulename> 'Microsoft.xy/yz@2024-01-01' = {
 }
 ```
 
-By choosing this order for the [Coalesce](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/operators-logical#coalesce-) operator, the new format takes precedence over the old syntax. Also note the [safe-dereference](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/operator-safe-dereference#safe-dereference) ensures that no null reference exception will occure if the property has optional parameters.
+By choosing this order for the [Coalesce](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/operators-logical#coalesce-) operator, the new format takes precedence over the old syntax. Also note the [safe-dereference](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/operator-safe-dereference#safe-dereference) ensures that no null reference exception will occur if the property has optional parameters.
 
 The tests can now be changed to adapt the new parameter structure for the new version of the module. They will not cover the old parameter structure anymore.
 

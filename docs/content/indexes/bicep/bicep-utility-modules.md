@@ -20,9 +20,9 @@ description: Bicep Utility Module Index showing all available, orphaned and plan
 
 This page contains various views of the module index (catalog) for **Bicep Utility Modules**. To see these views, **click on the expandable sections** with the "âž•" sign below.
 
-- {{% icon icon="fa-brands fa-github" %}} To see the **full, unfiltered, unformatted module index** on GitHub, click [here](https://github.com/Azure/Azure-Verified-Modules/blob/main/docs/static/module-indexes/BicepUtilityModules.csv).
+- {{% icon icon="fa-brands fa-github" %}} To see the **full, unfiltered, unformatted module catalog** on GitHub, click [here](https://github.com/Azure/Azure-Verified-Modules/blob/main/docs/static/module-indexes/v1/modules.json).
 
-- {{% icon icon="download" %}} To download the source CSV file, click [here]({{% siteparam base %}}/module-indexes/BicepUtilityModules.csv).
+- {{% icon icon="download" %}} To download the source catalog JSON file, click [here]({{% siteparam base %}}/module-indexes/v1/modules.json).
 
 {{% /notice %}}
 
@@ -38,7 +38,7 @@ Modules listed below that aren't shown with the status of **`Module Available ðŸ
 
 {{% expand title="âž• Published Modules - Module names, status and owners" expanded="true" %}}
 
-{{% moduleNameStatusOwners header=true csv="/static/module-indexes/BicepUtilityModules.csv" language="Bicep" moduleType="utility" include="Available,Orphaned" %}}
+{{% moduleNameStatusOwners header=true language="Bicep" moduleType="utility" include="Available,Orphaned" %}}
 
 {{% /expand %}}
 
@@ -46,7 +46,7 @@ Modules listed below that aren't shown with the status of **`Module Available ðŸ
 
 {{% expand title="âž• Proposed Modules - Module names, status and owners" expanded="false" %}}
 
-{{% moduleNameStatusOwners header=true csv="/static/module-indexes/BicepUtilityModules.csv" language="Bicep" moduleType="utility" include="Proposed" %}}
+{{% moduleNameStatusOwners header=true language="Bicep" moduleType="utility" include="Proposed" %}}
 
 {{% /expand %}}
 
@@ -54,7 +54,7 @@ Modules listed below that aren't shown with the status of **`Module Available ðŸ
 
 {{% expand title="âž• Deprecated Modules - Module names, status and owners" expanded="false" %}}
 
-{{% moduleNameStatusOwners header=true csv="/static/module-indexes/BicepUtilityModules.csv" language="Bicep" moduleType="utility" include="Deprecated" %}}
+{{% moduleNameStatusOwners header=true language="Bicep" moduleType="utility" include="Deprecated" %}}
 
 {{% /expand %}}
 
@@ -62,7 +62,7 @@ Modules listed below that aren't shown with the status of **`Module Available ðŸ
 
 {{% expand title="âž• All Modules - Module names, status and owners" expanded="false" %}}
 
-{{% moduleNameStatusOwners header=true csv="/static/module-indexes/BicepUtilityModules.csv" language="Bicep" moduleType="utility" include="Available,Orphaned,Proposed,Deprecated" %}}
+{{% moduleNameStatusOwners header=true language="Bicep" moduleType="utility" include="Available,Orphaned,Proposed,Deprecated" %}}
 
 {{% /expand %}}
 
@@ -70,7 +70,7 @@ Modules listed below that aren't shown with the status of **`Module Available ðŸ
 
 {{% expand title="âž• Module Publication History - Module names, status and owners" expanded="false" %}}
 
-{{% moduleHistory header=true csv="/static/module-indexes/BicepUtilityModules.csv" language="Bicep" moduleType="utility" exclude="Proposed" monthsToShow=9999 %}}
+{{% moduleHistory header=true language="Bicep" moduleType="utility" exclude="Proposed" monthsToShow=9999 %}}
 
 {{% /expand %}}
 
@@ -78,14 +78,18 @@ Modules listed below that aren't shown with the status of **`Module Available ðŸ
 
 {{% notice style="note" %}}
 
-This section is mainly intended **for module owners and contributors** as it contains information important for module development, such as **telemetry ID prefix, and GitHub Teams for Owners**.
+This section is mainly intended **for module owners and contributors** as it contains the **module names and telemetry ID prefixes** needed for module development.
+
+Module owners obtain access through the [AVM Module Contributors access package]({{% siteparam base %}}/spec/SNFR20#bicep), not per-module GitHub teams. Any `ModuleOwnersGHTeam` values in the source CSV are legacy metadata, not teams to create.
 
 {{% /notice %}}
 
-### Module name, Telemetry ID prefix, GitHub Teams for Owners
+<a id="module-name-telemetry-id-prefix-github-teams-for-owners"></a>
 
-{{% expand title="âž• All Modules - Module name, Telemetry ID prefix, GitHub Teams for Owners" expanded="false" %}}
+### Module name and Telemetry ID prefix
 
-{{% moduleNameTelemetryGHTeams header=true csv="/static/module-indexes/BicepUtilityModules.csv" language="Bicep" moduleType="utility" %}}
+{{% expand title="âž• All Modules - Module name and Telemetry ID prefix" expanded="false" %}}
+
+{{% moduleNameTelemetryId header=true language="Bicep" moduleType="utility" %}}
 
 {{% /expand %}}

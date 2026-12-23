@@ -27,12 +27,12 @@ Every module needs a module proposal to be created in the AVM repository.
 
 During the triage process, module owners are expected to check, complete and follow up on the items described in the sections below.
 
-Module owners **MUST** meet the SLAs defined on the [Module Support]({{% siteparam base %}}/help-support/module-support/) page! While there's automation in place to support meeting these SLAs, module owners **MUST** check for new issues on a regular basis.
+Module owners **MUST** follow the [Module Support]({{% siteparam base %}}/help-support/module-support/) statement. Automation supports issue triage, but module owners **MUST** check for new issues regularly.
 
 {{% notice style="tip" %}}
 
-- To look for items that **need triaging**, look for issue labled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;⬅️.
-- To look for items that **need attention**, look for issue labled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E99695;color:white;">Needs: Attention 👋</mark>&nbsp; ⬅️.
+- To look for items that **need triaging**, look for issues labeled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;⬅️.
+- To look for items that **need attention**, look for issues labeled with ➡️ &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E99695;color:white;">Needs: Attention 👋</mark>&nbsp; ⬅️.
 
 {{% /notice %}}
 
@@ -47,13 +47,13 @@ An issue is considered to be an "AVM module issue" if
 {{% notice style="note" %}}
 Module issues can only be opened for existing AVM modules. Module issues **MUST NOT** be used to file a module proposal.
 
-If the issue was opened as a misplaced module proposal, mention the `@Azure/AVM-core-team-technical-terraform` team in the comment section and ask them to move the issue to the AVM repository.
+If the issue was opened as a misplaced module proposal, mention the `@Azure/azure-verified-modules-engineering-owners` team in the comment section and ask them to move the issue to the AVM repository.
 {{% /notice %}}
 
 ### Triaging a Module Issue
 
 1. Check the Module issue:
-    - Use the AVM module indexes to identify the module owner(s) and make sure they are assigned/mentioned/informed.
+    - Use the AVM module indexes to locate the module and its root `metadata.json` for the full owner list. Make sure the owners are assigned/mentioned/informed. Submit corrections through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/).
     - If the module is orphaned (has no owner), make sure there's an orphaned module issue in the AVM repository.
     - Make sure the module's details are captured correctly in the description - i.e., name, classification (resource/pattern), language (Bicep/Terraform), etc.
     - Make sure the issue is categorized using one of the following type labels:
@@ -68,8 +68,13 @@ If the issue was opened as a misplaced module proposal, mention the `@Azure/AVM-
 
 ### Triaging a Module PR
 
-1. If the **PR is submitted by the module owner** and the **module is owned by a single person**, **the AVM core team or the owner of another Terraform module must review and approve the PR**, (as the module owner can't approve their on PR).
-    - To indicate that the PR needs the core team's attention, apply the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#DB4503;color:white;">Needs: Core Team 🧞</mark>&nbsp; label.
+PR approvals are **enforced** on all AVM Terraform module repositories. The following rules apply to who must approve:
+
+Changes to `metadata.json` require approval from an eligible member of either `@Azure/azure-verified-modules-engineering-owners` or `@Azure/azure-verified-modules-module-owners`, as described in the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/#submit-and-review-a-change). Approval from both teams is not required, and being named in `owners` alone does not qualify a reviewer. The code-review requirements below apply to other changes in the same pull request.
+
+1. If the **PR is submitted by the module owner** and the **module is owned by a single person**, **another Terraform module owner must review and approve the PR** (the module owner cannot approve their own PR).
+    - **First port of call:** find a friendly module owner from the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group and request a review.
+    - **If no owner is available**, assign the `@Azure/azure-verified-modules-engineering-owners` GitHub team as a reviewer.
 2. If the **PR is submitted by a contributor** (other than the module owner), or the **module is owned by at least 2 people**, **one of the module owners should review and approve the PR**.
 3. Apply relevant labels
     - Categorize the PR using applicable labels, such as:

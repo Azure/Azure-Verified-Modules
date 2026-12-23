@@ -1,0 +1,19 @@
+{{/* Renders a Terraform module's submodules (from the catalog JSON's "helper" entries) as an expandable bullet list. */}}
+{{- $submodules := .submodules -}}
+{{- $useLinks := .useLinks -}}
+{{- if $submodules -}}
+<details style="display: inline; cursor: pointer;">
+<summary style="display: inline-block; list-style: none; font-size: 0.7em; vertical-align: middle; opacity: 0.6; padding: 0; margin-left: 4px;">&#9654;</summary>
+<ul style="list-style-type: disc; padding-left: 20px; margin: 0;">
+    {{- range $submodule := $submodules -}}
+  <li>
+        {{- if $useLinks -}}
+    <a href="{{ $submodule.Link }}" title="modules/{{ $submodule.DisplayName }}">{{ $submodule.DisplayName }}</a>
+        {{- else -}}
+    {{ $submodule.DisplayName }}
+        {{- end -}}
+  </li>
+    {{- end -}}
+</ul>
+</details>
+  {{- end -}}

@@ -1,3 +1,5 @@
+This approval guidance applies to **Terraform module repositories**. See the [Terraform review and merge process](https://azure.github.io/Azure-Verified-Modules/contributing/terraform/contribution-flow/#8-review-and-merge-pr).
+
 <!-- markdownlint-disable -->
 <table>
   <tr>
@@ -7,7 +9,7 @@
   </tr>
   <tr>
     <td align="center"><b>Module has a <u>single</u> module owner</b></td>
-    <td align="center">AVM core team or in case of Terraform only, the owner of another module approves the PR</td>
+    <td align="center">An eligible AVM core team member or another Terraform module owner approves the PR</td>
     <td align="center">Module owner approves the PR</td>
   </tr>
   <tr>
@@ -17,3 +19,5 @@
   </tr>
 </table>
 <!-- markdownlint-restore -->
+
+Changes to `metadata.json` require approval from an eligible member of either [`@Azure/azure-verified-modules-engineering-owners`](https://github.com/orgs/Azure/teams/azure-verified-modules-engineering-owners) or [`@Azure/azure-verified-modules-module-owners`](https://github.com/orgs/Azure/teams/azure-verified-modules-module-owners). Either team is sufficient; approval from both is not required. Being listed in the module's `owners` array does not by itself authorize approval. Follow the [metadata review process](https://azure.github.io/Azure-Verified-Modules/contributing/module-metadata/); code changes in the same pull request still need the normal reviews described above.

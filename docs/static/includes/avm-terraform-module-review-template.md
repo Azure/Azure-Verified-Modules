@@ -14,7 +14,8 @@ Please use the comments columns to provide additional details especially if the 
 ### Tasks
 - [ ] Address comments on AVM-Review-PR if any
 - [ ] Ensure that all checks on AVM-Review-PR are passing
-- [ ] Make sure you have run [pre-commit](https://azure.github.io/Azure-Verified-Modules/contributing/terraform/contribution-flow/#3-run-avm-pre-commit).
+- [ ] Make sure you have run [`avm pre-commit`](https://azure.github.io/Azure-Verified-Modules/contributing/terraform/contribution-flow/#4-run-avm-pre-commit).
+- [ ] Confirm every control-plane resource and supported data-plane operation uses AzAPI across the root module, submodules, examples/e2e tests, Terraform tests, fixtures, and documentation snippets. Any AzureRM block must implement and document the narrow [TFFR3 unsupported data-plane exception](https://azure.github.io/Azure-Verified-Modules/spec/TFFR3).
 - [ ] Tick this to acknowledge specs with comment "Module Owner to action this spec post-publish as appropriate" in the table below.
 - [ ] Please update the _header.md file as it contains instructions which - once actioned - need to be replaced with Module Name and Description.
 
@@ -99,7 +100,6 @@ Please use the comments columns to provide additional details especially if the 
 | 77  | [ID: TFNFR29 - Category: Code Style - Sensitive Data Outputs](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR29)                                                 | Yes       | Yes if linting / avmfix check passed                                                    |
 | 78  | [ID: TFNFR30 - Category: Code Style - Handling Deprecated Outputs](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR30)                                            | NA        | Module Owner to action this spec post-publish as appropriate                            |
 | 79  | [ID: TFNFR31 - Category: Code Style - locals.tf for Locals Only](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR31)                                              |           |                                                                                         |
-| 80  | [ID: TFNFR32 - Category: Code Style - Alphabetical Local Arrangement](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR32)                                         | Yes       | Yes if linting / avmfix check passed                                                    |
 | 81  | [ID: TFNFR33 - Category: Code Style - Precise Local Types](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR33)                                                    |           |                                                                                         |
 | 82  | [ID: TFNFR34 - Category: Code Style - Using Feature Toggles](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR34)                                                  | NA        | Module Owner to action this spec post-publish as appropriate                            |
 | 83  | [ID: TFNFR35 - Category: Code Style - Reviewing Potential Breaking Changes](https://azure.github.io/Azure-Verified-Modules/spec/TFNFR35)                                   | NA        | Module Owner to action this spec post-publish as appropriate                            |

@@ -2,6 +2,7 @@ baseURL = 'https://azure.github.io/Azure-Verified-Modules/'
 languageCode = 'en-us'
 title = 'AVM'
 theme = 'hugo-theme-relearn'
+timeout = 240000
 
 images = ['images/avm_logo.png']
 
@@ -88,6 +89,30 @@ autoHeadingID = true
 #   name = 'Home'
 #   pageRef = '/'
 #   weight = 10
+
+[[menu.defined]]
+identifier = 'news'
+parent = 'home'
+name = 'News & Announcements'
+pageRef = '/news'
+weight = -1
+params = { alwaysopen = true, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'hcp-terraform-incident-hcsec-2026-64'
+  parent = 'news'
+  name = 'AVM Impact from the HCP Terraform Incident (HCSEC-2026-64)'
+  pageRef = '/news/hcp-terraform-incident-hcsec-2026-64'
+  weight = 1
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'whats-new'
+  parent = 'news'
+  name = "What's New"
+  pageRef = '/news/whats-new'
+  weight = 2
+  params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
 identifier = 'overview'
@@ -241,27 +266,19 @@ params = { alwaysopen = true, collapsibleMenu = true }
   #   weight = 3
   #   params = { alwaysopen = false, collapsibleMenu = true }
 
-[[menu.defined]]
-identifier = 'experimental'
-parent = 'home'
-name = 'Experimental'
-pageRef = '/experimental'
-weight = 4
-params = { alwaysopen = true, collapsibleMenu = true }
-
   [[menu.defined]]
     identifier = 'ai-assisted-iac'
-    parent = 'experimental'
-    name = 'AI-Assisted IaC'
-    pageRef = '/experimental/ai-assisted-sol-dev'
-    weight = 1
+    parent = 'usage'
+    name = 'AI-Assisted Solution Dev'
+    pageRef = '/usage/ai-assisted-sol-dev'
+    weight = 3
     params = { alwaysopen = false, collapsibleMenu = true }
 
   [[menu.defined]]
     identifier = 'sdd'
     parent = 'ai-assisted-iac'
     name = 'Spec-Driven Development'
-    pageRef = '/experimental/ai-assisted-sol-dev/sdd'
+    pageRef = '/usage/ai-assisted-sol-dev/sdd'
     weight = 1
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -269,7 +286,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'spec-kit'
     parent = 'ai-assisted-iac'
     name = 'Spec Kit'
-    pageRef = '/experimental/ai-assisted-sol-dev/spec-kit'
+    pageRef = '/usage/ai-assisted-sol-dev/spec-kit'
     weight = 2
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -277,7 +294,7 @@ params = { alwaysopen = true, collapsibleMenu = true }
     identifier = 'spec-kit-example'
     parent = 'spec-kit'
     name = 'AVM Example'
-    pageRef = '/experimental/ai-assisted-sol-dev/spec-kit/avm-example'
+    pageRef = '/usage/ai-assisted-sol-dev/spec-kit/avm-example'
     weight = 1
     params = { alwaysopen = false, collapsibleMenu = true }
 
@@ -314,11 +331,19 @@ weight = 3
 params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
+identifier = 'module-ownership-tiers'
+parent = 'specs-defs'
+name = 'Module Ownership Tiers'
+pageRef = '/specs-defs/module-ownership-tiers'
+weight = 4
+params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
 identifier = 'module-specs'
 parent = 'specs-defs'
 name = 'Module Specifications'
 pageRef = '/specs-defs/specs'
-weight = 4
+weight = 5
 params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
@@ -569,68 +594,36 @@ weight = 1
 params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
+identifier = 'bicep-contribution-flow'
+parent = 'bicep-module-contribution'
+name = 'Contribution Flow'
+pageRef = '/contributing/bicep/contribution-flow'
+weight = 2
+params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
 identifier = 'bicep-contribution-composition'
 parent = 'bicep-module-contribution'
 name = 'Composition'
 pageRef = '/contributing/bicep/composition'
-weight = 2
-params = { alwaysopen = false, collapsibleMenu = false }
-
-[[menu.defined]]
-identifier = 'bicep-contribution-flow'
-parent = 'bicep-module-contribution'
-name = 'Contribution Flow'
-pageRef = '/contributing/bicep/bicep-contribution-flow'
 weight = 3
-params = { alwaysopen = true, collapsibleMenu = true }
+params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
-identifier = 'bicep-owner-contribution-flow'
-parent = 'bicep-contribution-flow'
-name = 'Owner Contribution Flow'
-pageRef = '/contributing/bicep/bicep-contribution-flow/owner-contribution-flow'
-weight = 1
-params = { alwaysopen = true, collapsibleMenu = true }
-
-[[menu.defined]]
-identifier = 'update-module-files'
-parent = 'bicep-contribution-flow'
-name = 'Update Module Files'
-pageRef = '/contributing/bicep/bicep-contribution-flow/generate-bicep-module-files'
-weight = 2
-params = { alwaysopen = true, collapsibleMenu = true }
+identifier = 'bicep-advanced'
+parent = 'bicep-module-contribution'
+name = 'Advanced Topics & FAQ'
+pageRef = '/contributing/bicep/advanced'
+weight = 5
+params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
 identifier = 'child-module-publishing'
-parent = 'bicep-contribution-flow'
+parent = 'bicep-module-contribution'
 name = 'Child Module Publishing'
-pageRef = '/contributing/bicep/bicep-contribution-flow/child-module-publishing'
-weight = 3
-params = { alwaysopen = true, collapsibleMenu = true }
-
-[[menu.defined]]
-identifier = 'validate-module-locally'
-parent = 'bicep-contribution-flow'
-name = 'Validate Module Locally'
-pageRef = '/contributing/bicep/bicep-contribution-flow/validate-bicep-module-locally'
-weight = 4
-params = { alwaysopen = true, collapsibleMenu = true }
-
-[[menu.defined]]
-identifier = 'enable-disable-workflows'
-parent = 'bicep-contribution-flow'
-name = 'Enable or Disable Workflows'
-pageRef = '/contributing/bicep/bicep-contribution-flow/enable-or-disable-workflows'
-weight = 5
-params = { alwaysopen = true, collapsibleMenu = true }
-
-[[menu.defined]]
-identifier = 'custom-ci-secrets'
-parent = 'bicep-contribution-flow'
-name = 'Custom CI Secrets'
-pageRef = '/contributing/bicep/bicep-contribution-flow/custom-ci-secrets'
+pageRef = '/contributing/bicep/child-module-publishing'
 weight = 6
-params = { alwaysopen = true, collapsibleMenu = true }
+params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
 identifier = 'terraform-module-contribution'
@@ -681,11 +674,91 @@ weight = 5
 params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
+identifier = 'terraform-tflint-rules'
+parent = 'terraform-module-contribution'
+name = 'TFLint Rules'
+pageRef = '/contributing/terraform/tflint-rules'
+weight = 6
+params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
 identifier = 'terraform-repository-creation-process'
 parent = 'terraform-module-contribution'
 name = 'Repository Setup'
 pageRef = '/contributing/terraform/repository-setup'
-weight = 6
+weight = 7
+params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
+identifier = 'terraform-monorepo-module-contribution'
+parent = 'contributing'
+name = 'Terraform Monorepo Modules'
+pageRef = '/contributing/terraform-monorepo'
+weight = 3
+params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-prerequisites'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Prerequisites'
+  pageRef = '/contributing/terraform-monorepo/prerequisites'
+  weight = 1
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-contribution-flow'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Contribution Flow'
+  pageRef = '/contributing/terraform-monorepo/contribution-flow'
+  weight = 2
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-composition'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Composition'
+  pageRef = '/contributing/terraform-monorepo/composition'
+  weight = 3
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-review'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Review'
+  pageRef = '/contributing/terraform-monorepo/review'
+  weight = 4
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-advanced'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Advanced Topics & FAQ'
+  pageRef = '/contributing/terraform-monorepo/advanced'
+  weight = 5
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-new-module'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'New Module Setup'
+  pageRef = '/contributing/terraform-monorepo/new-module'
+  weight = 6
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+  identifier = 'terraform-monorepo-onboarding'
+  parent = 'terraform-monorepo-module-contribution'
+  name = 'Moving to the Monorepo'
+  pageRef = '/contributing/terraform-monorepo/onboarding'
+  weight = 7
+  params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
+identifier = 'module-metadata'
+parent = 'contributing'
+name = 'Module Metadata'
+pageRef = '/contributing/module-metadata'
+weight = 4
 params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
@@ -693,7 +766,7 @@ identifier = 'contribution-qna'
 parent = 'contributing'
 name = 'Contribution Q&A'
 pageRef = '/contributing/q-and-a'
-weight = 4
+weight = 5
 params = { alwaysopen = false, collapsibleMenu = true }
 
 
@@ -702,9 +775,33 @@ identifier = 'website-contribution'
 parent = 'contributing'
 name = 'Website'
 pageRef = '/contributing/website'
-weight = 5
+weight = 6
 params = { alwaysopen = false, collapsibleMenu = true }
 
+
+[[menu.defined]]
+identifier = 'ai-assisted-module-dev'
+parent = 'contributing'
+name = 'AI-Assisted Module Dev'
+pageRef = '/contributing/ai-assisted-module-dev'
+weight = 7
+params = { alwaysopen = false, collapsibleMenu = true }
+
+  [[menu.defined]]
+    identifier = 'ai-assisted-module-dev-bicep-assets'
+    parent = 'ai-assisted-module-dev'
+    name = 'AVM Bicep AI Assets'
+    pageRef = '/contributing/ai-assisted-module-dev/avm-bicep-ai-assets'
+    weight = 1
+    params = { alwaysopen = false, collapsibleMenu = true }
+
+  # [[menu.defined]]
+  #   identifier = 'ai-assisted-module-dev-terraform-assets'
+  #   parent = 'ai-assisted-module-dev'
+  #   name = 'AVM Terraform AI Assets'
+  #   pageRef = '/contributing/ai-assisted-module-dev/avm-terraform-ai-assets'
+  #   weight = 2
+  #   params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
 identifier = 'code-of-conduct'
@@ -712,7 +809,17 @@ parent = 'contributing'
 pre = '<i class="fa-solid fa-globe"></i> '
 name = 'Code of Conduct'
 url = 'https://opensource.microsoft.com/codeofconduct/'
-weight = 6
+weight = 8
+params = { alwaysopen = false, collapsibleMenu = true }
+
+[[menu.defined]]
+identifier = 'onboarding'
+parent = 'contributing'
+pre = '<i class="fa-solid fa-globe"></i> '
+name = 'Module Owner Onboarding'
+url = 'https://aka.ms/AVM/Onboarding'
+weight = 9
+params = { alwaysopen = false, collapsibleMenu = true }
 
 [[menu.defined]]
 identifier = 'resources'

@@ -12,7 +12,7 @@ tags: [
   Language-Bicep, # MULTIPLE VALUES: this can be "Language-Bicep" AND/OR "Language-Terraform"
   Language-Terraform, # MULTIPLE VALUES: this can be "Language-Bicep" AND/OR "Language-Terraform"
   Severity-MUST, # SINGLE VALUE: this can be "Severity-MUST" OR "Severity-SHOULD" OR "Severity-MAY"
-  Persona-Owner, # MULTIPLE VALUES: this can be "Persona-Owner" AND/OR "Persona-Contributor"
+  Persona-Owner, Persona-Contributor, # MULTIPLE VALUES: this can be "Persona-Owner" AND/OR "Persona-Contributor"
   Lifecycle-Initial, # SINGLE VALUE: this can be "Lifecycle-Initial" OR "Lifecycle-BAU" OR "Lifecycle-EOL"
   Validation-TBD # SINGLE VALUE (PER LANGUAGE): for Bicep, this can be "Validation-BCP/Manual" OR "Validation-BCP/CI/Informational" OR "Validation-BCP/CI/Enforced" and for Terraform, this can be "Validation-TF/Manual" OR "Validation-TF/CI/Informational" OR "Validation-TF/CI/Enforced"
 ]
@@ -21,116 +21,58 @@ priority: 1110
 
 ## ID: SNFR20 - Category: Contribution/Support - GitHub Teams Only
 
-All GitHub repositories that AVM module are published from and hosted within **MUST** only assign GitHub repository permissions to GitHub teams only.
+All GitHub repositories that AVM modules are published from and hosted within **MUST** only assign GitHub repository permissions to GitHub teams.
 
-Each module **MUST** have a GitHub team assigned for module owners. This team **MUST** be created in the [Azure organization](https://github.com/orgs/Azure/teams) in GitHub.
+Module ownership **MUST** be recorded separately from access permissions. Maintain owners in the root `metadata.json` through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Contributor access is managed through the access packages described below.
 
 There **MUST NOT** be any GitHub repository permissions assigned to individual users.
 
 {{% notice style="info" %}}
-Non-FTE / external contributors (subject matter experts that aren't Microsoft employees) can't be members of the teams described in this chapter, hence, they won't gain any extra permissions on AVM repositories, therefore, they need to work in forks.
+Most external contributors do not need repository permissions and work in forks. Eligible Microsoft non-FTE contributors who need recurring upstream access can request the [AVM Module Contributors - Non-FTE access package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d). Approval grants the same AVM group-based access as the FTE package but does not make the contributor a module owner.
 {{% /notice %}}
 
 ### Bicep
 
-{{% notice style="important" %}}
-
-As part of the module proposal process, the name of the GitHub team for each approved module is already defined in the respective [Module Indexes]({{% siteparam base %}}/indexes/) (or [CSV file](https://github.com/Azure/Azure-Verified-Modules/tree/main/docs/static/module-indexes)). This team **MUST** be created (and used) for each module.
-
-**Module owners don't need to construct the name of the GitHub team for their module themselves, instead they need use the name prescribed in the related CSV file, at the time of approval.**
-
-For a direct link, see the list of related index pages:
-
-- [Bicep Resource Modules]({{% siteparam base %}}/indexes/bicep/bicep-resource-modules/#module-name-telemetry-id-prefix-github-teams-for-owners)
-- [Bicep Pattern Modules]({{% siteparam base %}}/indexes/bicep/bicep-pattern-modules/#module-name-telemetry-id-prefix-github-teams-for-owners)
-- [Bicep Utility Modules]({{% siteparam base %}}/indexes/bicep/bicep-utility-modules/#module-name-telemetry-id-prefix-github-teams-for-owners)
-
-The `@Azure` prefix in the last column of the tables linked above represents the "Azure" GitHub organization all AVM-related repositories exist in. **DO NOT** include this segment in the team's name!
-
-{{% /notice %}}
-
-
-
-#### Naming Convention
-
-The naming convention for the GitHub teams **MUST** follow the below pattern:
-
-- `<hyphenated module name>-module-owners-bicep` - to grant permissions for module owners on Bicep modules
-
-Segments:
-
-- `<hyphenated module name>` == the AVM Module's name, with each segment separated by dashes, i.e., `avm-res-<resource provider>-<ARM resource type>`
-  - See [RMNFR1]({{% siteparam base %}}/spec/RMNFR1) for AVM Resource Module Naming
-  - See [PMNFR1]({{% siteparam base %}}/spec/PMNFR1) for AVM Pattern Module Naming
-- `module-owners` == the role the GitHub Team is assigned to
-- `<bicep` == the language the module is written in
-
-Examples:
-
-- `avm-res-compute-virtualmachine-module-owners-bicep`
-
 {{% notice style="note" %}}
-The naming convention for Bicep modules is slightly different than the naming convention for their respective GitHub teams.
+Access management for Bicep module owners and other approved contributors is governed centrally through Microsoft Entra. Per-module GitHub teams and parent-team assignments are no longer required.
 {{% /notice %}}
 
-#### Add Team Members
+All Bicep module owners, including primary and secondary owners, **MUST** request and obtain approval through the **[Azure Verified Modules (AVM) Module Contributors access package](https://aka.ms/avm/id/access-package/module-contributor)**. Eligible Microsoft non-FTE contributors who need upstream access use the [non-FTE package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d) instead.
 
-All officially documented module owner(s) **MUST** be added to the `-module-owners-` team. The `-module-owners-` team **MUST NOT** have any other members.
+To receive this access, a Microsoft employee, intern, or vendor must use a personal public GitHub account with 2FA enabled, add their `@microsoft.com` email address, [link the account](https://repos.opensource.microsoft.com/link) to their corporate identity, and separately [join the Azure organization](https://repos.opensource.microsoft.com/orgs/Azure). See the [Microsoft Open Source account-linking guidance](https://docs.opensource.microsoft.com/github/opensource/accounts/linking).
 
-Unless explicitly requested and agreed, members of the AVM core team or any PG teams **MUST NOT** be added to the `-module-owners-` teams as permissions for them are granted through the teams described in [SNFR9]({{% siteparam base %}}/spec/SNFR9).
+Once approved, access is granted through the [`azure-verified-modules-module-contributors`](https://aka.ms/avm/id/groups/module-contributors) Entra group and the corresponding [`@Azure/azure-verified-modules-module-contributors`](https://github.com/orgs/Azure/teams/azure-verified-modules-module-contributors) GitHub team. Both access packages grant the same AVM group memberships. This shared access does not establish module ownership or replace individual module ownership and review responsibilities. Adding a handle to metadata does not grant access.
 
-#### Grant permissions through team memberships
-
-{{% notice style="note" %}}
-
-In case of Bicep modules, permissions to the [BRM](https://aka.ms/BRM) repository (the repo of the Bicep Registry) are granted via assigning the `-module-owners-` teams to parent teams that already have the required level access configured. While it is the module owner's responsibility to initiate the addition of their team to the respective parent, only the AVM core team can approve this parent-child relationship.
-
-{{% /notice %}}
-
-Module owners **MUST** create their `-module-owners-` team and as part of the provisioning process, they **MUST** request the addition of this team to its respective parent team (see the table below for details).
-
-| GitHub Team Name                                     | Description                                    | Permissions | Permissions granted through                                        | Where to work?          |
-|------------------------------------------------------|------------------------------------------------|-------------|--------------------------------------------------------------------|-------------------------|
-| `<hyphenated module name>-module-owners-bicep`       | AVM Bicep Module Owners - \<module name>       | **Write**   | Assignment to the **`avm-technical-reviewers-bicep`** parent team. | Need to work in a fork. |
-
-Example - GitHub team required for the Bicep resource module of Azure Virtual Network (`avm/res/network/virtual-network`):
-
-- `avm-res-network-virtualnetwork-module-owners-bicep` --> assign to the `avm-technical-reviewers-bicep` parent team.
-
-{{% notice style="tip" %}}
-Direct link to create a new GitHub team and assign it to its parent: [Create new team](https://github.com/orgs/Azure/new-team)
-
-Fill in the values as follows:
-
-- **Team name**: Following the naming convention described above, use the value defined in the module indexes.
-- **Description**: Follow the guidance above (see the Description column in the table above).
-- **Parent team**: Follow the guidance above (see the Permissions granted through column in the table above).
-- **Team visibility**: `Visible`
-- **Team notifications**: `Enabled`
-{{% /notice %}}
+Microsoft FTE Bicep module owners **MUST** create branches in the upstream [BRM repository](https://aka.ms/BRM) and **MUST NOT** work in forks. Other approved upstream contributors can also use upstream branches. External contributors without upstream write access **MUST** work in a fork and submit a pull request to the upstream repository.
 
 #### CODEOWNERS file
 
-As part of the "initial Pull Request" (that publishes the first version of the module), module owners **MUST** add an entry to the `CODEOWNERS` file in the BRM repository ([here](https://github.com/Azure/bicep-registry-modules/blob/main/.github/CODEOWNERS)).
+The BRM [`CODEOWNERS` file](https://github.com/Azure/bicep-registry-modules/blob/main/.github/CODEOWNERS) retains the repository-wide `@Azure/azure-verified-modules-tooling-contributors` default and its `*avm.core.team.tests.ps1` and `*.e2eignore` overrides. Its `/avm/` entry intentionally has no owners, and it has no per-module entries. Change module ownership in the root `metadata.json`, not by adding `CODEOWNERS` entries.
 
-{{% notice style="note" %}}
-Through this approach, the AVM core team will grant review permission to module owners as part of the standard PR review process.
+The last rule in `CODEOWNERS` assigns `metadata.json` changes to `@Azure/azure-verified-modules-engineering-owners` and `@Azure/azure-verified-modules-module-owners`. An eligible member of **either** team can approve a metadata change; both teams are not required. This special rule still applies to module metadata despite the ownerless `/avm/` entry.
+
+The [Bicep reviewer-routing workflow](https://github.com/Azure/azure-verified-modules-tools/blob/main/.github/workflows/repository-management-pr-reviewer-routing.yml) uses each root module's `owners` array to request reviewers for code changes; children inherit those owners. When a module has no owners, it requests `@Azure/azure-verified-modules-module-owners` and applies an orphaned-module triage label. These are notifications, not code-owner approvals: ordinary Bicep module code changes may be approved and merged by any eligible repository team member under repository rules. Authors cannot approve their own changes. Being listed in metadata does not grant review permission.
+
+For Bicep and Terraform, both metadata code-owner teams must be visible and have repository write access. Access administration and environment approvals remain separate responsibilities.
+
+{{% notice style="tip" %}}
+For onboarding and ownership handover, see [Bicep module owner responsibilities]({{% siteparam base %}}/contributing/bicep/advanced/#module-owner-responsibilities).
 {{% /notice %}}
-
-Every `CODEOWNERS` entry (line) **MUST** include the following segments separated by a single whitespace character:
-
-- Path of the module, relative to the repo's root, e.g.: `/avm/res/network/virtual-network/`
-- The `-module-owners-`team, with the `@Azure/` prefix, e.g., `@Azure/avm-res-network-virtualnetwork-module-owners-bicep`
-- The GitHub team of the AVM Bicep reviewers, with the `@Azure/` prefix, i.e., `@Azure/avm-module-reviewers-bicep`
-
-Example - `CODEOWNERS` entry for the Bicep resource module of Azure Virtual Network (`avm/res/network/virtual-network`):
-
-- `/avm/res/network/virtual-network/ @Azure/avm-res-network-virtualnetwork-module-owners-bicep @Azure/avm-module-reviewers-bicep`
 
 ### Terraform
 
 {{% notice style="note" %}}
-Access management for Terraform repositories now uses a single team, membership of which is managed using an internal entitlement management tool (Core Identity).
+Access management for Terraform repositories is governed centrally through Microsoft Entra. Module owner and approved contributor access is granted via an Entra **access package** — it is no longer managed through a per-module GitHub team or the legacy Core Identity entitlement.
 {{% /notice %}}
 
-All module owners **MUST** request access to the [`avm-module-owners-terraform`](https://github.com/orgs/Azure/teams/avm-module-owners-terraform) GitHub team via the `Azure Verified Module Owners Terraform` entitlement in Core Identity (Microsoft internal tool).
+All module owners **MUST** request access via the **Azure Verified Modules (AVM) Module Contributors** Entra access package:
+
+- [Azure Verified Modules (AVM) Module Contributors — Access Package](https://aka.ms/avm/id/access-package/module-contributor)
+
+Eligible Microsoft non-FTE module contributors who need recurring upstream access request the [non-FTE package](https://myaccess.microsoft.com/@microsoft.onmicrosoft.com#/access-packages/9ec82cee-0e7e-4539-9fbf-a3cd0a79414d). Both packages grant the same AVM group memberships and day-to-day repository access is granted through those groups together with just-in-time (JIT) elevation where applicable.
+
+Group membership provides access but does not establish module ownership. Module ownership remains limited to Microsoft FTEs and must be recorded separately in module metadata.
+
+{{% notice style="tip" %}}
+For the full onboarding process, see the Terraform [Prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/) and [Repository Setup]({{% siteparam base %}}/contributing/terraform/repository-setup/) pages.
+{{% /notice %}}

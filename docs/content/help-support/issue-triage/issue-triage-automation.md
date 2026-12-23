@@ -6,6 +6,12 @@ description: Issue Triage Automation for the Azure Verified Modules (AVM) progra
 
 This page details the automation that is in place to help with the triage of issues and PRs raised against the AVM modules.
 
+{{% notice style="note" %}}
+
+**Some of these automation rules are currently disabled or reduced.** A number of the comment-based automations — the recurring "chase" scheduled searches, and the per-issue/PR triage comment previously posted by [ITA06](#ita06) — have been disabled, or had their commenting removed, to avoid notification fatigue for everyone involved. In their current form they are too noisy, are largely filtered out and ignored by most, and are not having the desired impact.
+
+{{% /notice %}}
+
 ## Schedule based automation
 
 This section details all automation rules that are based on a schedule.
@@ -14,166 +20,15 @@ This section details all automation rules that are based on a schedule.
 When calculating the number of business days in the issue/triage automation, the built-in logic considers Monday-Friday as business days. The logic doesn't consider any holidays.
 {{% /notice %}}
 
-### ITA01BCP.1 & ITA01BCP.2
-
-If a bug/feature/request/general question that has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; is not responded to after 3 business days, then the issue will be marked with the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label and the AVM Core team will be mentioned in a comment on the issue to reach out to the module owner.
-
-**Schedule:**
-
-- Triggered every Monday-Friday, at 12:00.
-
-**Trigger criteria:**
-
-- Is an open issue.
-- Had no activity in the last 3 business days.
-- Has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp; labels added.
-- Does not have the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label added.
-
-**Action(s):**
-
-- Add a reply, mentioning the `Azure/avm-core-team-technical-bicep` team.
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label.
-
-{{% notice style="tip" %}}
-
-- To prevent further actions to take effect, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label must be removed, once this issue has been responded to.
-- To avoid this rule being (re)triggered, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; must be removed as part of the triage process (when the issue is first responded to).
-{{% /notice %}}
-
----
-
-### ITA01TF.1 & ITA01TF.2
-
-If a bug/feature/request/general question that has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; label added is not responded to after 3 business days, then the issue will be marked with the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label and the AVM Core team will be mentioned in a comment on the issue to reach out to the module owner.
-
-**Schedule:**
-
-- Triggered every Monday-Friday, at 12:00.
-
-**Trigger criteria:**
-
-- Is an open issue.
-- Had no activity in the last 3 business days.
-- Has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; label added.
-
-**Action(s):**
-
-- Add a reply, mentioning the `Azure/avm-core-team-technical-bicep` team.
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label.
-
-{{% notice style="tip" %}}
-
-- To prevent further actions to take effect, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label must be removed, once this issue has been responded to.
-- To avoid this rule being (re)triggered, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; must be removed as part of the triage process (when the issue is first responded to).
-{{% /notice %}}
-
----
-
-### ITA02BCP.1 & ITA02BCP.2
-
-If after an additional 3 business days there's still no update to the issue that has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp;, the AVM core team will be mentioned on the issue and a further comment stating module owner is unresponsive will be added. The &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label will also be added.
-
-**Schedule:**
-
-- Triggered every Monday-Friday, at 12:00.
-
-**Trigger criteria:**
-
-- Is an open issue.
-- Had no activity in the last 3 business days.
-- Has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp; labels added.
-- Does not have the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label added.
-
-**Action(s):**
-
-- Add a reply, mentioning the `Azure/avm-core-team-technical-bicep` team.
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label.
-
-{{% notice style="tip" %}}
-
-- To avoid this rule being (re)triggered, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; labels must be removed when the issue is first responded to!
-- Remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label once the issue has been responded to.
-{{% /notice %}}
-
----
-
-### ITA02TF.1 & ITA02TF.2
-
-If after an additional 3 business days there's still no update to the issue that has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label added, the AVM core team will be mentioned on the issue and a further comment stating module owner is unresponsive will be added. The &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label will also be added.
-
-**Schedule:**
-
-- Triggered every Monday-Friday, at 12:00.
-
-**Trigger criteria:**
-
-- Is an open issue.
-- Had no activity in the last 3 business days.
-- Has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; label added.
-
-**Action(s):**
-
-- Add a reply, mentioning the `Azure/avm-core-team-technical-bicep` team.
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label.
-
-{{% notice style="tip" %}}
-
-- To avoid this rule being (re)triggered, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; labels must be removed when the issue is first responded to!
-- Remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label once the issue has been responded to.
-{{% /notice %}}
-
----
-
-### ITA03BCP
-
-If there's still no response after 5 days (total from start of issue being raised) on an issue that has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp;, &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;, &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FFFF00;">Type: Security Bug 🔒</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp;, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label will be added.
-
-**Schedule:**
-
-- Triggered every Monday-Friday, at 12:00.
-
-**Trigger criteria:**
-
-- Is an open issue.
-- Had no activity in the last 5 business days.
-- Has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FFFF00;">Type: Security Bug 🔒</mark>&nbsp;, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp;,  and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#F0FFFF;">Type: AVM 🅰️ ✌️ ⓜ️</mark>&nbsp; labels added.
-
-**Action(s):**
-
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label.
-
-{{% notice style="tip" %}}
-
-- To avoid this rule being (re)triggered, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; labels must be removed when the issue is first responded to!
-- Remove the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label once the issue has been responded to.
-{{% /notice %}}
-
----
-
-### ITA03TF
-
-If there's still no response after 5 days (total from start of issue being raised) on an issue that has the labels of &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;, &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FFFF00;">Type: Security Bug 🔒</mark>&nbsp; and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp;, the Terraform PG GitHub Team will be mentioned on the issue to assist. The &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label will also be added.
-
-**Schedule:**
-
-- Triggered every Monday-Friday, at 12:00.
-
-**Trigger criteria:**
-
-- Is an open issue.
-- Had no activity in the last 5 business days.
-- Has the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp;, the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FFFF00;">Type: Security Bug 🔒</mark>&nbsp;, and &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#850000;color:white;">Status: Response Overdue 🚩</mark>&nbsp; labels added.
-
-**Action(s):**
-
-- Add a reply, mentioning the `Azure/terraform-avm` team.
-- Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FF0000;color:white;">Needs: Immediate Attention ‼️</mark>&nbsp; label.
-
----
-
 ### ITA04
 
-If an issue/PR has been labelled with &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#CB6BA2;color:white;">Needs: Author Feedback 👂</mark>&nbsp; and hasn't had a response in 4 days, label with &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#808080;color:white;">Status: No Recent Activity 💤</mark>&nbsp; and add a comment.
+{{% notice style="warning" %}}
+
+This rule is currently disabled in all AVM repositories.
+
+{{% /notice %}}
+
+If an issue/PR has been labeled with &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#CB6BA2;color:white;">Needs: Author Feedback 👂</mark>&nbsp; and hasn't had a response in 4 days, label with &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#808080;color:white;">Status: No Recent Activity 💤</mark>&nbsp; and add a comment.
 
 **Schedule:**
 
@@ -205,11 +60,11 @@ To prevent further actions to take effect, one of the following conditions must 
 
 {{% notice style="warning" %}}
 
-This rule is currently disabled in the AVM and BRM repositories.
+This rule is currently disabled in the AVM Core and BRM repositories, and is not present in the Terraform repositories.
 
 {{% /notice %}}
 
-If an issue/PR has been labelled with &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#808080;color:white;">Status: No Recent Activity 💤</mark>&nbsp; and hasn't had any update in 3 days from that point, automatically close it and comment, unless the issue/PR has a &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#B60205;color:white;">Status: Long Term ⏳</mark>&nbsp; - in which case, do not close it.
+If an issue/PR has been labeled with &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#808080;color:white;">Status: No Recent Activity 💤</mark>&nbsp; and hasn't had any update in 3 days from that point, automatically close it and comment, unless the issue/PR has a &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#B60205;color:white;">Status: Long Term ⏳</mark>&nbsp; - in which case, do not close it.
 
 **Schedule:**
 
@@ -235,6 +90,12 @@ If an issue/PR has been labelled with &nbsp;<mark style="background-image:none;w
 ---
 
 ### ITA24
+
+{{% notice style="warning" %}}
+
+This rule is currently disabled in the AVM Core repository.
+
+{{% /notice %}}
 
 Remind module owner(s) to start or continue working on this module if there was no activity on the Module Proposal issue for more than 3 weeks. Add &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#E99695;color:white;">Needs: Attention 👋</mark>&nbsp; label.
 
@@ -270,6 +131,12 @@ This chapter details all automation rules that are based on an event.
 
 When a new issue or PR of any type is created add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; label.
 
+{{% notice style="warning" %}}
+
+The comment (reply) previously posted by this rule has been **removed** to reduce notification fatigue; the rule now only applies the label. See the note at the top of this page.
+
+{{% /notice %}}
+
 **Trigger criteria:**
 
 - An issue or PR is opened.
@@ -277,7 +144,6 @@ When a new issue or PR of any type is created add the &nbsp;<mark style="backgro
 **Action(s):**
 
 - Add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#FBCA04;">Needs: Triage 🔍</mark>&nbsp; label.
-- Add a reply to explain the action(s).
 
 ---
 
@@ -604,20 +470,6 @@ Remove the &nbsp;<mark style="background-image:none;white-space: nowrap;backgrou
 
 ---
 
-### ITA25
-
-Inform module owners that they need to add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#DB4503;color:white;">Needs: Core Team 🧞</mark>&nbsp; label to their PR if they're the sole owner of their module.
-
-**Trigger criteria:**
-
-- A PR is opened.
-
-**Action(s):**
-
-- Inform module owners that they need to add the &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#DB4503;color:white;">Needs: Core Team 🧞</mark>&nbsp; label to their PR if they're the sole owner of their module.
-
----
-
 ### ITA26
 
 Add a label for the AVM Core Team to query called &nbsp;<mark style="background-image:none;white-space: nowrap;background-color:#136A41;color:white;">Status: Ready For Repository Creation 📝</mark>&nbsp; when a module owner adds a comment to the issue to tell them.
@@ -632,32 +484,6 @@ Add a label for the AVM Core Team to query called &nbsp;<mark style="background-
 
 ---
 
-### ITA27
-
-Add a comment to a PR that modifies these files based on the regex pattern, advising to disable GitHub Actions prior to merging:
-
-- ".github/actions/templates/avm-**"
-- ".github/workflows/avm.template.module.yml"
-- "utilities/pipelines/**"
-- "!utilities/pipelines/platform/**"
-
-
-**Trigger criteria:**
-
-- A comment is added to an PR that modifies these files (above)
-
-**Action(s):**
-
-- A comment is added to an PR that modifies these files as per below
-
-  ```txt
-  [!WARNING]
-  **FAO: AVM Core Team**
-  When merging this PR it will trigger **all** AVM modules to be triggered! Please consider disabling the GitHub actions prior to merging and then re-enable once merged.
-  ```
-
----
-
 ## Where to apply these rules?
 
 The below table details which repositories the above rules are applied to.
@@ -666,19 +492,13 @@ The below table details which repositories the above rules are applied to.
 
 | ID                          | AVM Core repository | BRM repository | TF repositories |
 |-----------------------------|:-------------------:|:--------------:|:---------------:|
-| [ITA01BCP1-2](#ita01bcp1--ita01bcp2) |                     |       ✔️       |                 |
-| [ITA01TF1-2](#ita01tf1--ita01tf2)   |                     |                |       ✔️        |
-| [ITA02BCP1-2](#ita02bcp1--ita02bcp2) |                     |       ✔️       |                 |
-| [ITA02TF1-2](#ita02tf1--ita02tf2)   |                     |                |       ✔️        |
-| [ITA03BCP](#ita03bcp)       |                     |       ✔️       |                 |
-| [ITA03TF](#ita03tf)         |                     |                |       ✔️        |
-| [ITA04](#ita04)             |         ✔️          |       ✔️       |       ✔️        |
-| [ITA05](#ita05)             |         [✔️]          |       [✔️]       |       ✔️        |
-| [ITA24](#ita24)             |          ✔️         |                |                 |
+| [ITA04](#ita04)             |         [✔️]          |       [✔️]       |       [✔️]        |
+| [ITA05](#ita05)             |         [✔️]          |       [✔️]       |                 |
+| [ITA24](#ita24)             |          [✔️]         |                |                 |
 
 {{% notice style="warning" %}}
 
-The ITA05 rule is currently disabled in the AVM and BRM repositories.
+A check mark in brackets (e.g., [✔️]) indicates that the rule exists in that repository but is currently **disabled**. The following schedule-based rules are currently disabled: ITA04 (in all the repositories it applies to), ITA05 (in the AVM Core and BRM repositories), and ITA24 (in the AVM Core repository).
 
 {{% /notice %}}
 
@@ -703,6 +523,4 @@ The ITA05 rule is currently disabled in the AVM and BRM repositories.
 | [ITA21](#ita21)             |                     |       ✔️       |        ✔️       |
 | [ITA22](#ita22)             |                     |       ✔️       |        ✔️       |
 | [ITA23](#ita23)             |          ✔️         |                |        ✔️       |
-| [ITA25](#ita25)             |                    |        ✔️        |               |
 | [ITA26](#ita26)             |              ✔️      |                 |              |
-| [ITA27](#ita27)             |                    |         ✔️        |              |

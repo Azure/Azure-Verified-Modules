@@ -78,11 +78,19 @@ If the relevant AVM module isn't available to use to assist the Landing Zone Acc
 
 ---
 
-### Does/will AVM cover Microsoft 365, Azure DevOps, GitHub, etc.?
+### Does/will AVM cover other Microsoft cloud products such as Entra ID, Microsoft 365, GitHub, Azure DevOps, or Microsoft Fabric?
 
-While the principles and practices of AVM are largely applicable to other clouds and services such as, Microsoft 365 & Azure DevOps, the AVM program (today) only covers Azure cloud resources and architectures.
+Today, the AVM program is scoped specifically to **Azure cloud resources** and does not produce standalone modules for other Microsoft cloud products such as Entra ID, Microsoft 365, GitHub, Azure DevOps, or Microsoft Fabric.
 
-However, if you think this program, or a similar one, should exist to cover these other Microsoft Cloud offerings, please give a 👍 or leave a comment on this [GitHub Issue #71](https://github.com/Azure/Azure-Verified-Modules/issues/71) in the AVM repository.
+AVM's core value is the **standardization of Azure resource configurations** via Bicep and Terraform, providing consistent interfaces for things like WAF alignment, RBAC, diagnostic settings, and private networking. We have investigated whether this standardization model can be applied to other Microsoft cloud products (for example, we have spoken to relevant product group teams on Entra ID) and, for today, we have concluded there is no meaningful impact to be had by creating standalone modules for objects such as an Entra ID group.
+
+This is not a permanent decision. Generally speaking, the AVM team is open to any conversation about expanding scope to cover other Microsoft cloud products. If there are valid reasons to wrap these assets inside AVM modules and a recognized standardization surface can be defined (comparable to what AVM provides for Azure resources today), we are open to that conversation. We encourage the community to raise proposals via a [GitHub Issue](https://github.com/Azure/Azure-Verified-Modules/issues).
+
+**What about pattern modules?** Assets/objects and their configuration from other Microsoft cloud products may still be included in **pattern modules** as native asset/object declarations (e.g., via a supported [Terraform provider](https://registry.terraform.io/search/providers?q=microsoft) or [Bicep extension](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-extension)), where they add meaningful value to the overall architecture pattern being described. Per the AVM specifications ([PMNFR2]({{% siteparam base %}}/spec/PMNFR2)), pattern modules may use native "resource" code where necessary. The restriction above applies specifically to **standalone resource modules** for these platforms.
+
+{{% notice style="note" %}}
+If you believe AVM should define a standardization layer for one of these platforms, please open a [GitHub Issue](https://github.com/Azure/Azure-Verified-Modules/issues) with your proposal and rationale.
+{{% /notice %}}
 
 ---
 
@@ -122,7 +130,7 @@ In the upcoming period, existing "vanilla" modules will be retired or migrated t
 
 AVM - with its modules published in the Public Bicep Registry (backed by the [BRM repository](https://aka.ms/BRM)) - represents the only standard from Microsoft for Bicep modules in the Public Registry.
 
-Bicep private registries and TemplateSpecs are different ways of inner-sourcing, sharing and internally leveraging Bicep modules within an organization. We're planning to provide guidance for theses scenarios in the future.
+Bicep private registries and TemplateSpecs are different ways of inner-sourcing, sharing and internally leveraging Bicep modules within an organization. We're planning to provide guidance for these scenarios in the future.
 
 AVM has nothing to do with Radius (yet), but the AVM core team is constantly looking for additional synergies inside Microsoft.
 
@@ -150,6 +158,8 @@ For security recommendations we will also utilize the following frameworks and r
 #### Will all AVM modules be 100% "WAF Aligned" out of the box and good to go?
 
 Not quite, but they'll certainly be on the right path. By default, modules will only have to set defaults for input parameters/variables to values that align to high impact/priority recommendations, as detailed above.
+
+For examples, resource modules require executable `defaults` and `waf-aligned` scenarios, while pattern and utility modules require only `defaults`. A WAF-named scenario is not proof of semantic WAF compliance. These class requirements apply during the pre-v1 lifecycle.
 
 To understand this further you first must understand that some of the "WAF Aligned" recommendations, from the sources above are more than just setting a string or boolean value to something particular to meet the recommendation; some will require additional resources to be created and exist and then linked together to help satisfy the recommendation.
 
@@ -216,6 +226,8 @@ If you're not a Microsoft FTE or don't want to be a module owner, you can still 
 - You can contact the current owner of any existing module and offer to contribute to it. You can find the current owners of all AVM modules in the [module indexes]({{% siteparam base %}}/indexes/).
 - You can look for [orphaned modules](https://aka.ms/AVM/OrphanedModules) and use the comment section to indicate that you'd be interested in contributing to this module, once a new owner is found.
 
+Most external contributors submit pull requests from forks and do not need AVM repository access. Eligible Microsoft non-FTE contributors, including vendors, who need recurring upstream access can follow the [Bicep prerequisites]({{% siteparam base %}}/contributing/bicep/prerequisites/#upstream-contributor-access) or [Terraform prerequisites]({{% siteparam base %}}/contributing/terraform/prerequisites/#upstream-contributor-access) to request the non-FTE access package. Access does not confer module ownership.
+
 ---
 
 ### Are there different ways to contribute to AVM?
@@ -271,7 +283,9 @@ If any of these queries don't return any results, it means that no module in the
 
 ### I want to become the owner of XYZ modules, where can I indicate this, and what are the expected actions from me?
 
-If exists, you can comment on the [Module Proposal issue](https://aka.ms/AVM/ModuleProposals) of the module that you are interested in and the AVM Core Team will do the triage providing information about next steps.
+For a proposed module, comment on its open [Module Proposal issue](https://aka.ms/AVM/ModuleProposals). For an existing module, follow the [ownership-change process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#changing-module-owners), using the orphaned module issue when adopting an orphaned module. Do not reopen a closed module proposal.
+
+The AVM core team confirms eligibility and acceptance of the role. Add, remove, or transfer owners through a pull request to the root `metadata.json` using the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Editing metadata does not grant access or review permission; follow [SNFR20]({{% siteparam base %}}/spec/SNFR20) separately.
 
 Having an understanding of roles & responsibilities is useful as well, you can find this information on the [Team Definitions & RACI | Azure Verified Modules]({{% siteparam base %}}/specs/shared/team-definitions/) page.
 
@@ -331,11 +345,21 @@ However, a module does not need to be at version `1.0.0` to be considered produc
 
 ---
 
-### Why did the AVM team change the support statements and targets in June 2025?
+### Why did the AVM team remove day-based support targets?
 
-The AVM team has updated the support statements and targets to better align with the current state of the AVM initiative and to ensure that module owners can provide meaningful responses and resolutions to issues raised by consumers. The changes were made to improve clarity, set realistic expectations, and enhance the overall support experience for AVM modules and their consumers.
+AVM moved into the Azure Deployments team within Azure engineering in October 2026. This move added dedicated engineers who maintain modules and improve the shared tooling, automation, and framework.
 
-More information about the changes can be found in the blog post, [Tech Community: Azure Verified Modules: Support Statement & Target Response Times Update](https://techcommunity.microsoft.com/blog/azuretoolsblog/azure-verified-modules-support-statement--target-response-times-update/4421489), we published on this topic.
+AVM removed targets that it could not meet consistently. It now follows the support model used by Azure CLI, Azure PowerShell, Bicep, AzAPI, and the AzureRM Terraform provider.
+
+For more information, read [Azure Verified Modules (AVM) is now owned by Azure engineering](https://techcommunity.microsoft.com/blog/azuretoolsblog/azure-verified-modules-avm-is-now-owned-by-azure-engineering/4563822).
+
+---
+
+### What are AVM module ownership tiers?
+
+AVM plans to classify modules by owner in early 2027. Tier 1 modules are owned by the AVM Core Team. Tier 2 modules are owned by any Microsoft FTE or team. A Tier 3 for vetted external owners is an idea, not a commitment.
+
+Every module in every tier is built to the same AVM specifications and passes the same CI checks. See [Module Ownership Tiers]({{% siteparam base %}}/specs/shared/module-ownership-tiers/) for details.
 
 ## Technical questions
 
@@ -362,16 +386,9 @@ Entra objects - May come as new modules if/when the Graph provider will be relea
 
 ### How does AVM ensure code quality?
 
-AVM utilizes a number of validation pipelines for both Bicep and Terraform. These pipelines are run on every PR and ensure that the code is compliant with the AVM specifications and that the module is working as expected.
+AVM uses shared PR checks for Bicep and Terraform to validate module conventions and run applicable tests. Credentialed end-to-end deployment tests run when requested or applicable, not on every PR.
 
-For example, in case of Bicep, as part of the [PR process]({{% siteparam base %}}/contributing/bicep/bicep-contribution-flow/#6-create-a-pull-request-to-the-public-bicep-registry), we're asking contributors to provide a workflow status badge as a proof of successful validation using our testing pipelines.
-
-The validation includes 2 main stages run in sequence:
-
-- Static validation: to ensure that the module complies to AVM specifications.
-- Deployment validation: to ensure all test examples are working from a deployment perspective.
-
-These same validations are also run in the [BRM](https://aka.ms/BRM) repository after merge. The new version of the contributed module is published to the Public Bicep Registry only if all validations are successful.
+After the updated workflows are rolled out, an authorized maintainer applies `PR: Run Required E2E Tests` or `PR: Run All E2E Tests` to a same-repository PR. Fork contributions require a maintainer-operated release-branch handoff for authenticated validation. See the [Bicep CI guidance]({{% siteparam base %}}/contributing/bicep/contribution-flow/#7-approve-and-monitor-ci-tests) and [Terraform CI guidance]({{% siteparam base %}}/contributing/terraform/contribution-flow/#7-approve-and-monitor-ci-tests).
 
 ---
 
@@ -432,8 +449,8 @@ Resource modules are multi-purpose; therefore, they contain a lot of dynamic exp
 
 You can reference Bicep child modules that have been explicitly published to the public bicep registry.
 
-Today, publishing child-modules separately from their parents does not happen by default, and follows an on-demand process. Only child modules explicitly allowed for publishing can be referenced from the registy.
-The process is currently in a pilot phase, and documented [here]({{% siteparam base %}}/contributing/bicep/bicep-contribution-flow/child-module-publishing).
+Today, publishing child-modules separately from their parents does not happen by default, and follows an on-demand process. Only child modules explicitly allowed for publishing can be referenced from the registry.
+The process is currently in a pilot phase, and documented [here]({{% siteparam base %}}/contributing/bicep/child-module-publishing).
 
 If not directly, you can still reference child modules via their parents. You can reference e.g. a `avm/res/key-vault/vault/key` through its parent `avm/res/key-vault/vault`'s `keys` parameter. Alternatively, you can grab the module folder locally, although this is a workaround and not recommended.
 

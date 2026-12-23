@@ -74,7 +74,7 @@ You can propose a new module [here](https://aka.ms/AVM/ModuleProposal).
 
 ### How long will it take for someone to respond and a module to be created/updated and published?
 
-While there are SLAs defined for providing [support]({{% siteparam base %}}/help-support/module-support/) for existing modules, there are currently no SLAs in place for the creation of new modules. The AVM core team is a small team and is currently working on automating the module creation process to make it as easy as possible for module owners to create and publish modules on their own.
+AVM does not provide fixed response or delivery targets for existing modules or new module proposals. The AVM Core Team improves the automation that module owners use to create and publish modules.
 
 Beside of providing program level governance, the [AVM core team]({{% siteparam base %}}/specs/shared/team-definitions/#avm-core-team) is mainly responsible for defining the module specifications, providing tooling (such as test frameworks and pipelines), guidance and support to module owners, as well as facilitating the creation of new modules by maintaining the module catalog and identifying volunteers for owning the modules. However, modules will be created and maintained by a broader community of [module owners]({{% siteparam base %}}/specs/shared/team-definitions/#module-owners).
 
@@ -88,9 +88,13 @@ Beside of providing program level governance, the [AVM core team]({{% siteparam 
 
 The AVM core team will then triage the request and get back to you with next steps. You can accelerate the process of creating the module by volunteering to be a [module owner]({{% siteparam base %}}/specs/shared/team-definitions/#module-owners).
 
-<!-- ### How will the AVM module index (catalog) be updated?
+### How will the AVM module index (catalog) be updated?
 
-The [AVM core team]({{% siteparam base %}}/specs/shared/team-definitions/#avm-core-team) will maintain the module catalog and update it as new modules are created and published or existing ones are updated or retired. -->
+Submit module details and ownership changes to the module repository's `metadata.json` through the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Ownership is maintained in the root file and requires approval from either metadata code-owner team.
+
+A catalog sync then regenerates the indexes and publishes them automatically every four hours, so a merged metadata change normally appears in the published index within about four hours.
+
+For deprecation, follow the [retirement process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-module-becomes-deprecated). The catalog derives `Deprecated` from Bicep's `DEPRECATED.md` or Terraform's repository `archived` flag.
 
 ## Developing a module
 
@@ -152,7 +156,7 @@ There is also a [PowerShell script]({{% siteparam base %}}/spec/SNFR23) that the
 
 For Bicep, both Resource and Pattern, AVM Modules will be homed in the Azure/bicep-registry-modules repository and live within an avm directory that will be located at the root of the repository.
 
-If you are module owner, it is expected that you will fork the Azure/bicep-registry-modules repository and work on a branch from within their fork, before then creating a Pull Request (PR) back into the Azure/bicep-registry-modules repositories main branch. In Bice contribution guide, you can discover [Directory and File structure that will be used and examples]({{% siteparam base %}}/contributing/bicep/#directory-and-file-structure).
+Microsoft FTE module owners create a branch in the upstream Azure/bicep-registry-modules repository; they must not fork it. External contributors without write access may contribute from a fork and open a PR to upstream `main`; an authorized FTE must perform the [release-branch handoff]({{% siteparam base %}}/contributing/bicep/contribution-flow/#running-e2e-for-external-contributions) for authenticated validation. See the [Bicep contribution flow]({{% siteparam base %}}/contributing/bicep/contribution-flow/) and the [directory and file structure]({{% siteparam base %}}/contributing/bicep/#directory-and-file-structure).
 
 #### Terraform
 
@@ -162,11 +166,9 @@ To read more about how to start, navigate to [Terraform AVM contribution guide.]
 
 ---
 
-### I get the error 'The repository ********** already exists on this account' when I try to create a new repository, what should I do?
+### What if a Terraform module repository already exists?
 
-If you get this error, it means that the repository already exists in the Azure GitHub Organization. This can happen if someone has already created a repository with the same name in the past and then archived it.
-
-To determine if this is the case you'll need to navigate to the [Microsoft Open Source Management Portal](https://repos.opensource.microsoft.com/orgs/Azure/repos?q=), then search for the repository name you are trying to create. Click on the repository and you will find the owner. Reach out the owner to ask them to transfer the repo to you or delete it. You'll want them to delete it if it was not created from the template.
+Contact the AVM engineering team through the [repository creation request process]({{% siteparam base %}}/contributing/terraform/repository-setup/) so they can investigate.
 
 ---
 
@@ -186,10 +188,10 @@ You should use GitHub issues to propose changes or improvements for specific mod
 
 ### I am using module without owner. What will happened if I need update?
 
-[AVM core team]({{% siteparam base %}}/specs/shared/team-definitions/#avm-core-team) will work to assign owner for every module, but it can happen during a time that there are modules without owner. If you would like to own that module, feel free to ask to take ownership. At this moment, only Microsoft FTEs can be module owners.
+[AVM core team]({{% siteparam base %}}/specs/shared/team-definitions/#avm-core-team) will work to assign owner for every module, but it can happen during a time that there are modules without owner. To volunteer, comment on the module's [orphaned module issue](https://aka.ms/AVM/OrphanedModules) and follow the [adoption process]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-new-owner-is-identified). At this moment, only Microsoft FTEs can be module owners. Add approved owners through a pull request to the root metadata file and complete access approval separately.
 
 ---
 
-### How will the support SLAs be automatically enforced?
+### How is module support triage automated?
 
-All issues created in a module repo will be automatically be picked up and tracked by the GitHub Policy Service. This service will take the necessary steps when escalation is needed as per the SLAs defined in the [Module Support]({{% siteparam base %}}/help-support/module-support/) chapter.
+The GitHub Policy Service tracks issues created in module repositories. It applies triage and escalation workflows that support the [Module Support]({{% siteparam base %}}/help-support/module-support/) statement.

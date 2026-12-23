@@ -8,11 +8,15 @@ weight: 4
 
 The AVM module review is a critical step before an AVM Terraform module gets published to the [Terraform Registry](https://registry.terraform.io/) and made publicly available for customers, partners and wider community to consume and contribute to. It serves as a quality assurance step to ensure that the AVM Terraform module complies with the [Terraform specifications]({{% siteparam base %}}/specs/tf/) of AVM. The below process outlines the steps that both the module owner and module reviewer need to follow.
 
+{{% notice style="important" %}}
+A new module is not eligible for review or publication unless it uses AzAPI for every control-plane resource and supported data-plane operation. Reviewers **MUST** reject any AzureRM block that does not implement and document the narrow unsupported data-plane/non-ARM API exception in [TFFR3]({{% siteparam base %}}/spec/TFFR3). Review the root module, submodules, examples/end-to-end tests, Terraform tests, fixtures, and documentation snippets; all supporting control-plane resources must use AzAPI.
+{{% /notice %}}
+
 1. The module owner completes the development of the module in their branch or fork.
 
 2. The module owner submits a pull request (PR) titled `AVM-Review-PR` and ensures that all checks are passing on that PR as that is a pre-requisite to request a review.
 
-3. The module owner assigns the `avm-core-team-technical-terraform` GitHub team as reviewer on the PR.
+3. The module owner assigns the `@Azure/azure-verified-modules-engineering-owners` GitHub team as reviewer on the PR.
 
 4. The module owner leaves the following comment as it is on the module proposal in the [AVM - Module Triage](https://github.com/orgs/Azure/projects/529) project by searching for their module proposal by name there.
 
@@ -77,4 +81,5 @@ GitHub Repo Link: <REPLACE WITH THE LINK OF THE MODULE IN GITHUB>"
 13. Once the module owner perform the requested action in the previous step, the module reviewer updates the module proposal by performing the following steps:
 
 - Assign label Status: Module Available :green_circle: to the module proposal.
-- Update the module index excel file and CSV file by creating a PR to update the module index and links the module proposal as an issue that gets closed once the PR is merged which will move the module proposal from "In Review" to "Done" in the [AVM - Module Triage](https://github.com/orgs/Azure/projects/529) project.
+- Verify the module's root `metadata.json`, including all approved owners. Correct metadata through a pull request to the module repository using the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/).
+- Confirm publication to the Terraform Registry. The four-hourly [catalog sync]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates) publishes the module index automatically once the module is published and its metadata is correct. Close the module proposal after the index shows the module as `Available`, which moves it from "In Review" to "Done" in the [AVM - Module Triage](https://github.com/orgs/Azure/projects/529) project.

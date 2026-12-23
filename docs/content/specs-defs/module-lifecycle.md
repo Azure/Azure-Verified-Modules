@@ -4,7 +4,9 @@ url: /specs/shared/module-lifecycle/
 description: Module Lifecycle description for the Azure Verified Modules (AVM) program
 ---
 
-This section outlines the different stages of a module's lifecycle:
+This section outlines the different stages of a module's lifecycle. For who owns modules, see [Module Ownership Tiers]({{% siteparam base %}}/specs/shared/module-ownership-tiers/).
+
+The stages are:
 
 {{< mermaid zoom="false">}}
 flowchart LR
@@ -53,7 +55,7 @@ To **propose a new module**, submit a [module proposal](https://aka.ms/AVM/Modul
 
 ## 2. Available modules
 
-Once a module has been fully developed, tested and published in the main branch of the repository and the corresponding public registry (Bicep or Terraform), it is then considered to be "available" and can be used by the community. The module is maintained by the module owner(s). Feature or bug fix requests and related pull requests can be submitted by anyone to the module owner(s) for review.
+Once a module has been fully developed, tested and published in the main branch of the repository and the corresponding public registry (Bicep or Terraform), it is then considered to be "available" and can be used by the community. The module is maintained by the module owner(s). Feature or bug fix requests and related pull requests can be submitted by anyone for review.
 
 {{% notice style="info" %}}
 
@@ -61,13 +63,15 @@ To **publish a new version of an existing module** (i.e., anything that is not b
 
 {{% expand title="➕ Who needs to approve the PR?" %}}
 
-The PR approval logic for existing modules is the following:
+Approval for changes to existing modules depends on the language:
+
+**Bicep:** Module owners are requested for review based on their root `metadata.json`, but ordinary code changes may be approved and merged by any eligible BRM repository team member under repository rules. Authors cannot approve their own changes. Changes to `metadata.json` require [metadata code-owner review]({{% siteparam base %}}/contributing/module-metadata/#submit-and-review-a-change); other protected paths follow their `CODEOWNERS` rules.
+
+**Terraform:** Module-owner approval remains required in Terraform module repositories:
 
 {{% include file="/static/includes/PR-approval-guidance.md" %}}
 
-This behavior is assisted by bots, through automatic assignment of the expected reviewer(s) and supporting labels.
-
-In case of Bicep modules, if the PR includes any changes outside of the "modules/" folder, it first needs the module related code changes need to be reviewed and approved as per the above table, and only then does the PR need to be approved by a member of the core team. This way the core team's approval does not act as a bypass from the actual code review perspective.
+Reviewer notifications and triage labels help find reviewers; they do not replace either language's repository rules.
 
 {{% /expand %}}
 
@@ -75,7 +79,7 @@ In case of Bicep modules, if the PR includes any changes outside of the "modules
 
 ## 3. Orphaned Modules
 
-It is critical to the consumers experience that modules continue to be maintained. In the case where a module owner cannot continue in their role or do not respond to issues as per the defined timescale in the [Module Support page]({{% siteparam base %}}/help-support/module-support/) , the following process will apply:
+It is critical to the consumer experience that modules continue to be maintained. If a module owner cannot continue in their role or becomes inactive, the following process applies:
 
 1. The module owner is responsible for finding a replacement owner and providing a handover.
 2. If no replacement can be found or the module owner leaves Microsoft without giving warning to the AVM core team, the AVM core team will provide essential maintenance (critical bug and security fixes), as per the [Module Support page]({{% siteparam base %}}/help-support/module-support/)
@@ -87,6 +91,8 @@ It is critical to the consumers experience that modules continue to be maintaine
 
 To **orphan a module**, submit an [orphaned module](https://aka.ms/AVM/OrphanedModule) issue in the AVM repository. For the required steps, review the related article: [When a module becomes orphaned]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-module-becomes-orphaned).
 
+Set `"owners": []` in the root `metadata.json` to remove all individual and team handles, following the [metadata review process]({{% siteparam base %}}/contributing/module-metadata/). Keep the tracking issue open until ownership is confirmed; the four-hourly [catalog sync]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates) publishes the status in the public index.
+
 [When a new owner is identified]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-new-owner-is-identified), follow the related guidance.
 
 {{% /notice %}}
@@ -94,20 +100,11 @@ To **orphan a module**, submit an [orphaned module](https://aka.ms/AVM/OrphanedM
 ### Notification of a Module Becoming Orphaned
 
 {{% notice style="important" %}}
-When a module becomes orphaned, the AVM core team will communicate this through an information notice to be placed as follows.
-
-- In case of a Bicep module, the information notice will be placed in an `ORPHANED.md` file and in the header of the module's `README.md` - both residing in the module's root.
-- In case of a Terraform module, the information notice will be placed in the header of the `README.md` file, in the module's root.
-
-The information notice will include the following statement:
-
-{{< highlight lineNos="false" type="markdown" wrap="true" title="ORPHANED.md" >}}
-{{% include file="/static/includes/orphaned-module-notice.md" %}}
-{{< /highlight >}}
+The tracking issue and generated module index communicate the module's orphaned status. For both Bicep and Terraform, no `ORPHANED.md` file or manual `README.md` notice is required. Orphaning and adoption are metadata-only ownership changes; do not regenerate the README or release a module version for them.
 
 {{% /notice %}}
 
-Also, the AVM core team will amend the issue automation to auto reply stating that the repo is orphaned and only security/bug fixes are being handled until a new module owner is found.
+Issue-routing automation reads module ownership data; no per-module automation change is required when a module becomes orphaned.
 
 ## 4. Deprecated Modules
 
@@ -140,6 +137,14 @@ The information notice **MUST** include the following statement:
 
 To **deprecate a module**, submit a [deprecated module](https://aka.ms/AVM/DeprecatedModule) issue in the AVM repository. For the required steps, review the related article: [When a module becomes deprecated]({{% siteparam base %}}/help-support/issue-triage/avm-issue-triage/#when-a-module-becomes-deprecated).
 
+The catalog derives `Deprecated` from Bicep's `DEPRECATED.md` or the Terraform repository's `archived` flag. Complete the notices and other retirement steps above; the four-hourly [catalog sync]({{% siteparam base %}}/contributing/module-metadata/#catalog-updates) then publishes the change.
+
+A Bicep marker deprecates its module and all descendants. A child marker does not deprecate the parent or siblings. Archiving a Terraform repository deprecates every module entry in that repository.
+
+A module deprecated before it was ever published to the registry is removed from the indexes rather than listed as `Deprecated`.
+
+Changing owners does not deprecate or reactivate a module.
+
 {{% /notice %}}
 
 {{% expand title="➕ Retrieve the available versions of a deprecated module" %}}
@@ -152,7 +157,7 @@ To find all previous versions of a Bicep module, the following steps need to be 
     3. OR clone the [Bicep Public Registry repository](https://aka.ms/BRM) and run the following command in the root of the repository: `git tag -l 'avm/ptn/finops-toolkit/finops-hub/*'`. This will list all the tags that match the module's name.
 2. Identify the available versions of the module, e.g., `0.1.0`, `0.1.1`, etc.
 3. To download the content, construct and navigate to the following URL: [https://github.com/Azure/bicep-registry-modules/releases/tag/avm/ptn/finops-toolkit/finops-hub/0.1.0](https://github.com/Azure/bicep-registry-modules/releases/tag/avm/ptn/finops-toolkit/finops-hub/0.1.0)
-4. To see the content in the folder hierarchy, construct and navigate to the following URL: [https://github.com/Azure/bicep-registry-modules/tree/avm/ptn/finops-toolkit/finops-hub/0.1.0/avm/ptn/finops-toolkit/finops-hu](https://github.com/Azure/bicep-registry-modules/tree/avm/ptn/finops-toolkit/finops-hub/0.1.0/avm/ptn/finops-toolkit/finops-hu)
+4. To see the content in the folder hierarchy, construct and navigate to the following URL: [https://github.com/Azure/bicep-registry-modules/tree/avm/ptn/finops-toolkit/finops-hub/0.1.0/avm/ptn/finops-toolkit/finops-hub](https://github.com/Azure/bicep-registry-modules/tree/avm/ptn/finops-toolkit/finops-hub/0.1.0/avm/ptn/finops-toolkit/finops-hub)
 
 Terraform modules will be listed in the HashiCorp Terraform Registry indefinitely.
 
