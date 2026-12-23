@@ -24,7 +24,7 @@ priority: 1260
 
 Modules **MUST** **not** contain references to external resources that pull in data at runtime unless the data source or external reference is explicitly passed to the module via a parameter or variable.
 
-For example, you may not have a hardcoded reference to a custom Azure Container Registry `<regName>.myReg.azurecr.io`.
+For example, you may not have a hardcoded reference to a custom Azure Container Registry `<regName>.azurecr.io` that pulls in an image for deploying a container app like `image: '${registryName}.azurecr.io/${repositoryName}:${imageVersion}'`.
 
 This requirement applies to any external reference that can retrieve and execute or use content while the module is being deployed, including external scripts, templates, data sources, or remote modules. Module consumers **MUST** be able to review and control these references, preventing bad actors from silently injecting malicious code or data into a deployment. This also reduces the risk of a module breaking due to a stale/removed reference.
 
