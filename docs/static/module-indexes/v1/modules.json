@@ -25386,7 +25386,7 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-network-privateendpoint",
           "registry": {
             "status": "available",
-            "currentVersion": "0.3.1",
+            "currentVersion": "0.3.2",
             "firstPublishedIn": "2024-09",
             "downloads": 970783
           }
@@ -25463,10 +25463,10 @@
           ],
           "telemetryIdPrefix": "46d3xtrf.res.8df0f1a",
           "alternativeTelemetryIdPrefixes": [],
-          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-network-privateendpoint/azurerm/0.3.1/submodules/private-dns-zone-group",
+          "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-network-privateendpoint/azurerm/0.3.2/submodules/private-dns-zone-group",
           "registry": {
             "status": "available",
-            "currentVersion": "0.3.1",
+            "currentVersion": "0.3.2",
             "firstPublishedIn": "2026-10",
             "downloads": null
           }
