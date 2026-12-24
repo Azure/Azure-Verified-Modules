@@ -36579,7 +36579,7 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-ptn-alz",
           "registry": {
             "status": "available",
-            "currentVersion": "0.24.0",
+            "currentVersion": "0.24.1",
             "firstPublishedIn": "2024-10",
             "downloads": 742092
           }
