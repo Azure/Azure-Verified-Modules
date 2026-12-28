@@ -9290,7 +9290,7 @@
           "publicRegistryReference": "https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster",
           "registry": {
             "status": "available",
-            "currentVersion": "0.10.0",
+            "currentVersion": "0.11.0",
             "firstPublishedIn": "2025-10",
             "downloads": 1149207
           }
